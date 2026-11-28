@@ -12,7 +12,7 @@
   'nav.gallery': 'Gallery',
 
   'hero.jumpAria': 'Jump to section',
-  'hero.appAria': 'Download the FT8CN KR Android APK — Korean &amp; multilingual edition, modified &amp; released by DS2YTO (v0.93-kr19 final · Korean, English and Chinese UI follows the device language · phone &amp; tablet auto-optimised · 22 MB)',
+  'hero.appAria': 'Download the FT8CN KR Android APK — Korean & multilingual edition, modified & released by DS2YTO (v0.93-kr19 final · Korean, English and Chinese UI follows the device language · phone & tablet auto-optimised · 22 MB)',
   'hero.appTitle': 'FT8CN KR <span class="hero-app-tag">Multilingual</span> — FT8 for Android',
   'hero.appSub': 'v0.93-kr19 final · English · Korean · 中文, by device language · APK 22 MB',
   'hero.appNote': 'Allow \'unknown sources\' once when installing',
