@@ -394,5 +394,10 @@
   'vstats.error': '訪問記録を読み込めませんでした。',
   'vstats.updated': '最終記録 {time}',
   'vstats.recent': '最近7日',
-  'vstats.hits': '{date} · {n}回'
+  'vstats.hits': '{date} · {n}回',
+  'vstats.dlTitle': 'アプリのダウンロード',
+  'vstats.dlLatest': '最新版',
+  'vstats.dlSimple': 'シンプル版',
+  'vstats.dlToday': '今日 +{n}',
+  'toTop.aria': 'ページの先頭へ'
 };

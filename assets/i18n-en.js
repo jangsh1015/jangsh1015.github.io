@@ -395,5 +395,10 @@
   'vstats.error': 'Could not load the visitor log.',
   'vstats.updated': 'Last recorded {time}',
   'vstats.recent': 'Last 7 days',
-  'vstats.hits': '{date} · {n} visits'
+  'vstats.hits': '{date} · {n} visits',
+  'vstats.dlTitle': 'App downloads',
+  'vstats.dlLatest': 'latest',
+  'vstats.dlSimple': 'simple',
+  'vstats.dlToday': '+{n} today',
+  'toTop.aria': 'Back to top'
 };

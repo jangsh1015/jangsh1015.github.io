@@ -13,6 +13,8 @@
   1. 존재의 이유 `hHGEo5aMbAw` · 2. 존재의 이유 2 `EZhNP8KJJ38` · 3. 존재의 이유 3 `vaEWv-x9xqs` · 4. 존재의 이유 4 `9eA09xh-PnU` · 5. 고백 `WU9AnKDIZRk` · 6. 존재의 이유 6 `iMZUQy_E-6k` · 7. 사랑하니까 `8jQmiVco0jA` · 8. 세상에 저려진 나를 `GyUInZwxt_U`.
   1·2·3·6·7·8은 `KIM JONGHWAN - Topic`(공식 음원)이고, 4·5는 그 채널에 음원이 없어 KBS `Again 가요톱10 : KBS KPOP Classic` 공식 무대(2000 이소라의 프로포즈 / 2004 윤도현의 러브레터)로 걸었습니다. 나중에 공식 음원이 나오면 `data-video`와 `data-len`만 바꾸면 됩니다.
 - **방문자 카운터(비공개)** — 화면에는 아무 표시도 없이 조용히 방문 수를 기록합니다. 확인은 주소 끝에 `?stats`를 붙이거나(`https://jangsh1015.github.io/?stats`) 푸터의 `© 2026`을 5번 연속 탭하면 누적·오늘·최근 7일이 작은 창으로 뜹니다. 같은 브라우저 세션에서는 한 번만 기록합니다(`sessionStorage`). 값은 구글 Apps Script 웹 앱(`홈페이지 방문자 카운터 API`, `doGet?a=hit`·`?a=get`)이 스크립트 속성에 보관합니다. 카운터를 0으로 되돌리려면 그 프로젝트 편집기에서 `resetCounter`를 실행합니다.
+- **앱 다운로드 카운터(비공개)** — K-FT8·FT8CN KR(최신 kr17)·FT8CN KR(단순판 kr1) 내려받기 단추를 누를 때 `?a=dl&k=<키>`로 조용히 1회 셉니다(`data-dl` 속성 + `fetch(keepalive)`, 허용 키는 `kft8`·`ft8cn_kr17`·`ft8cn_kr1`). 일반 방문자 화면에는 숫자가 보이지 않고, 같은 `?stats` 창의 `앱 다운로드` 칸에만 누적과 오늘 수가 나옵니다. 다운로드 숫자만 0으로 되돌리려면 Apps Script 편집기에서 `resetDownloads`를 실행합니다(방문 기록은 그대로).
+- **맨 위로(플로팅 ↑)** — 화면을 400px 넘게 내리면 오른쪽 아래에 반투명 원형 단추가 은은하게 나타나고, 누르면 `scrollTo({top:0, behavior:'smooth'})`로 올라갑니다(`#to-top`, 46px·모바일 42px, `aria-label` 5개국어).
 
 정적 페이지입니다. `index.html`을 고치고 `main`에 푸시하면 GitHub Pages가 바로 반영합니다.
 

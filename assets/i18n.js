@@ -27,7 +27,10 @@
     'vstats.error': '방문 기록을 불러오지 못했습니다.',
     'vstats.updated': '마지막 기록 {time}',
     'vstats.recent': '최근 7일',
-    'vstats.hits': '{date} · {n}회'
+    'vstats.hits': '{date} · {n}회',
+    'vstats.dlLatest': '최신',
+    'vstats.dlSimple': '단순판',
+    'vstats.dlToday': '오늘 +{n}'
   };
 
   /* 한국어 원문 보관 */

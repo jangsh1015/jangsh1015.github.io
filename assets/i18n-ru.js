@@ -393,5 +393,10 @@
   'vstats.error': 'Не удалось загрузить журнал посещений.',
   'vstats.updated': 'Последняя запись {time}',
   'vstats.recent': 'Последние 7 дней',
-  'vstats.hits': '{date} · {n} посещений'
+  'vstats.hits': '{date} · {n} посещений',
+  'vstats.dlTitle': 'Загрузки приложений',
+  'vstats.dlLatest': 'последняя',
+  'vstats.dlSimple': 'простая',
+  'vstats.dlToday': 'сегодня +{n}',
+  'toTop.aria': 'Наверх'
 };

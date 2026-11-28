@@ -393,5 +393,10 @@
   'vstats.error': '没能加载访问记录。',
   'vstats.updated': '最后记录 {time}',
   'vstats.recent': '最近 7 天',
-  'vstats.hits': '{date} · {n} 次'
+  'vstats.hits': '{date} · {n} 次',
+  'vstats.dlTitle': '应用下载',
+  'vstats.dlLatest': '最新版',
+  'vstats.dlSimple': '精简版',
+  'vstats.dlToday': '今天 +{n}',
+  'toTop.aria': '回到顶部'
 };

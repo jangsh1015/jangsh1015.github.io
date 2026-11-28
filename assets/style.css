@@ -2498,6 +2498,104 @@ html.vs-open { overflow: hidden; }
 .vstats-close:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
 .vstats-close:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
+.vstats-dl {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+}
+.vstats-dl-head {
+  margin: 0 0 9px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.vstats-dl-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vstats-dl-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 12px;
+}
+.vstats-dl-list li:last-child { border-bottom: 0; }
+.vstats-dl-name { color: var(--ink-soft); }
+.vstats-dl-tag {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border: 1px solid rgba(127, 216, 255, 0.28);
+  border-radius: 999px;
+  font-size: 9.5px;
+  letter-spacing: 0.01em;
+  color: rgba(127, 216, 255, 0.9);
+}
+.vstats-dl-num {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  white-space: nowrap;
+}
+.vstats-dl-plus {
+  margin-left: 6px;
+  font-size: 9.5px;
+  font-weight: 500;
+  color: rgba(127, 216, 255, 0.78);
+}
+
+/* ── 맨 위로 (플로팅 ↑ · 화면을 400px 넘게 내렸을 때만) ──────── */
+.to-top {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  z-index: 90;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(127, 216, 255, 0.26);
+  border-radius: 50%;
+  background: rgba(9, 14, 28, 0.72);
+  color: var(--cyan);
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s;
+  -webkit-tap-highlight-color: transparent;
+}
+.to-top.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.to-top .ico { width: 20px; height: 20px; }
+.to-top:hover {
+  border-color: rgba(127, 216, 255, 0.55);
+  background: rgba(15, 23, 42, 0.86);
+}
+.to-top:active { transform: scale(0.94); }
+.to-top:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+@media (max-width: 520px) {
+  .to-top { width: 42px; height: 42px; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .to-top .ico { width: 18px; height: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .to-top { transition: none; }
+}
+
 #site-copy { cursor: default; -webkit-tap-highlight-color: transparent; }
 
 /* ── footer ───────────────────────────────────────────────── */
