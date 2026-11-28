@@ -1926,7 +1926,19 @@
 
   function tidy(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
   function t(key) {
-    return window.Lang5 ? window.Lang5.t(key) : key;
+    if (window.Lang5) return window.Lang5.t(key);
+    // 사전(i18n.js)이 아직 읽히기 전(?stats로 바로 들어온 순간)에는 한국어 기본값을 쓴다.
+    var ko = {
+      'vstats.loading': '불러오는 중…',
+      'vstats.error': '방문 기록을 불러오지 못했습니다.',
+      'vstats.updated': '마지막 기록 {time}',
+      'vstats.recent': '최근 7일',
+      'vstats.hits': '{date} · {n}회',
+      'vstats.dlLatest': '최신',
+      'vstats.dlSimple': '단순판',
+      'vstats.dlToday': '오늘 +{n}'
+    };
+    return ko[key] != null ? ko[key] : key;
   }
 
   function render(d) {
