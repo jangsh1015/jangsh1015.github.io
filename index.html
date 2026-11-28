@@ -49,7 +49,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=49">
+<link rel="stylesheet" href="assets/style.css?v=50">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
@@ -127,17 +127,17 @@
 
         <div class="hero-video" id="ft8-demo">
           <button class="hero-video-btn" type="button" id="hero-video-btn" aria-expanded="false" aria-controls="hero-video-panel">
-            <span class="hv-open"><span class="hv-play" aria-hidden="true">▶</span><span data-i18n="hero.videoBtn">실기 영상 보기 — 태블릿 3분할 교신 · 1분 36초</span></span>
+            <span class="hv-open"><span class="hv-play" aria-hidden="true">▶</span><span data-i18n="hero.videoBtn">실기 영상 보기 — 한국어·다국어 버전 · 2분 4초</span></span>
             <span class="hv-close" data-i18n="hero.videoClose">영상 접기</span>
           </button>
           <div class="hero-video-panel" id="hero-video-panel" hidden>
-            <video controls playsinline preload="none" width="1920" height="1080"
-                   poster="assets/ft8cn-kr-poster-kr14.jpg"
-                   aria-label="FT8CN KR 실기 영상 (1분 36초, 한국어 · 태블릿 3분할)" data-i18n-aria="hero.videoAria">
-              <source src="assets/ft8cn-kr-demo-kr14.mp4" type="video/mp4">
+            <video controls playsinline preload="none" width="1280" height="800" class="video-8x5"
+                   poster="assets/videos/ft8cn-kr-poster.jpg"
+                   aria-label="FT8CN KR 한국어·다국어 버전 실기 영상 (2분 4초, 한국어 · 태블릿 3분할 교신 · 도시명 표시 · PSK 지도)" data-i18n-aria="hero.videoAria">
+              <source src="assets/videos/ft8cn-kr-demo.mp4" type="video/mp4">
             </video>
           </div>
-          <p class="hero-video-note" data-i18n="hero.videoNote">영상은 태블릿 가로 화면 실기 모습입니다 · 지금 내려받는 APK는 오늘 마무리한 v0.93-kr19</p>
+          <p class="hero-video-note" data-i18n="hero.videoNote">태블릿 가로 화면으로 그대로 찍은 한국어·다국어 버전 실기 모습입니다 · 지금 내려받는 APK는 v0.93-kr19 최종판</p>
         </div>
 
         <nav class="hero-jump" aria-label="섹션 바로가기" data-i18n-aria="hero.jumpAria">
@@ -653,6 +653,15 @@
               휴대폰에서도 그대로 쓰지만 넓은 화면의 태블릿에서 운용하기가 가장 편하고, 무전기와는 USB 데이터
               케이블로 붙이는 것이 가장 좋습니다. 네트워크(Wi-Fi)나 블루투스로 연결해도 됩니다.
             </p>
+            <figure class="project-video">
+              <video controls playsinline preload="metadata" width="1280" height="800" class="video-8x5"
+                     poster="assets/videos/ft8cn-kr-poster.jpg"
+                     aria-label="FT8CN KR 한국어·다국어 버전 실기 영상 (2분 4초 · 태블릿 3분할 교신 · 도시명 표시 · PSK 지도)" data-i18n-aria="proj.app.videoAria">
+                <source src="assets/videos/ft8cn-kr-demo.mp4" type="video/mp4">
+                실기 영상을 재생할 수 없는 브라우저입니다.
+              </video>
+              <figcaption data-i18n="proj.app.videoCap">FT8CN KR 한국어·다국어 버전 실기 화면 — 태블릿 3분할 교신, 도시명이 붙은 디코드 목록, PSK 리포터 지도까지 2분 4초에 담았습니다.</figcaption>
+            </figure>
             <div class="project-prep">
               <div class="project-prep-head">
                 <span class="project-prep-ico" aria-hidden="true">📦</span>
@@ -2098,10 +2107,10 @@
   }
 })();
 </script>
-<script src="assets/i18n-en.js?v=32"></script>
-<script src="assets/i18n-ja.js?v=32"></script>
-<script src="assets/i18n-zh.js?v=32"></script>
-<script src="assets/i18n-ru.js?v=32"></script>
+<script src="assets/i18n-en.js?v=33"></script>
+<script src="assets/i18n-ja.js?v=33"></script>
+<script src="assets/i18n-zh.js?v=33"></script>
+<script src="assets/i18n-ru.js?v=33"></script>
 <script src="assets/i18n.js?v=4"></script>
 <script>
   /* 김종환 〈존재의 이유〉 1~8 — 번호를 누르면 위 플레이어가 그 곡으로 바뀐다 */

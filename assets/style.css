@@ -1453,7 +1453,7 @@ a { color: inherit; text-decoration: none; }
   .project-tablet-list { padding-left: 40px; }
 }
 
-/* 다음 버전 테스트 중 안내 (0.93-kr14 · 업데이트 예정) */
+/* 지금 내려받는 판 안내 (v0.93-kr19 최종판) */
 .project-prep {
   margin-top: 14px;
   padding: 13px 14px 14px;
@@ -1524,7 +1524,7 @@ a { color: inherit; text-decoration: none; }
   .project-prep-list li { font-size: 12px; }
 }
 
-/* 첫 화면 영상 아래 한 줄 안내 (0.93-kr14 테스트) */
+/* 첫 화면 실기 영상 아래 한 줄 안내 */
 .hero-video-note {
   margin: 8px 0 0;
   font-size: 11.8px;
@@ -2965,6 +2965,9 @@ html[lang="zh"] body { word-break: normal; }
 }
 .project-video { margin: 16px 0 6px; }
 .project-video video { max-width: 720px; border: 1px solid var(--line-strong); }
+/* 태블릿 8:5 실기 영상 — 16:9 틀에 넣으면 위아래 검은 띠가 생겨 비율을 그대로 둡니다 */
+.hero-video-panel video.video-8x5,
+.project-video video.video-8x5 { aspect-ratio: 8 / 5; }
 .project-video figcaption {
   margin-top: 8px;
   font-size: 12.5px;
