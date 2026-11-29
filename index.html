@@ -49,7 +49,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=50">
+<link rel="stylesheet" href="assets/style.css?v=51">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
@@ -69,6 +69,7 @@
     <div class="nav-right">
       <nav class="nav-links" aria-label="주요 섹션" data-i18n-aria="nav.aria">
         <a href="#radio" data-i18n="nav.radio">무선</a>
+        <a href="#logbook" data-i18n="nav.logbook">로그북</a>
         <a href="#story" data-i18n="nav.story">별빛교신</a>
         <a href="#projects" data-i18n="nav.projects">프로젝트</a>
         <a href="#gallery" data-i18n="nav.gallery">갤러리</a>
@@ -378,10 +379,90 @@
     </div>
   </section>
 
+  <section class="section" id="logbook">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="eyebrow">02 — Logbook</p>
+        <h2 data-i18n="log.h2">교신 일지 · <span class="mono">LOGBOOK</span></h2>
+        <p class="sec-desc" data-i18n="log.desc">
+          하늘에서 만난 콜사인을 그때그때 적어 둡니다. FT8CN KR로 교신이 끝나면
+          이 표에 한 줄이 바로 붙고, 잠시 뒤 QRZ 로그북에도 같은 기록이 올라갑니다.
+          시각은 한국 시간(KST)입니다.
+        </p>
+      </header>
+
+      <div class="log-sum">
+        <div class="glass log-stat">
+          <span class="log-stat-num" id="log-total">—</span>
+          <span class="log-stat-label" data-i18n="log.total">총 교신</span>
+        </div>
+        <div class="glass log-stat">
+          <span class="log-stat-num" id="log-today">—</span>
+          <span class="log-stat-label" data-i18n="log.today">오늘</span>
+        </div>
+        <div class="glass log-stat">
+          <span class="log-stat-num" id="log-countries">—</span>
+          <span class="log-stat-label" data-i18n="log.countries">교신 국가</span>
+        </div>
+        <div class="glass log-stat log-stat-bands">
+          <span class="log-stat-label" data-i18n="log.bands">밴드별 현황</span>
+          <ul class="log-band-list" id="log-band-list"></ul>
+        </div>
+      </div>
+
+      <article class="glass log-card">
+        <div class="log-tools">
+          <label class="log-search">
+            <span class="log-search-ico" aria-hidden="true"><svg viewBox="0 0 24 24" class="ico"><circle cx="10.5" cy="10.5" r="6.3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.4 15.4 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+            <input id="log-search" type="search" autocomplete="off" spellcheck="false"
+                   placeholder="콜사인 · 국가 · 도시 검색"
+                   aria-label="콜사인 · 국가 · 도시 검색" data-i18n-aria="log.searchAria">
+          </label>
+          <div class="log-bands" id="log-bands" role="group" aria-label="밴드 선택" data-i18n-aria="log.bandsAria"></div>
+        </div>
+
+        <div class="log-table-wrap">
+          <table class="log-table">
+            <caption class="log-cap" data-i18n="log.caption">DS2YTO 최근 교신 기록</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="log.colTime">일시 (KST)</th>
+                <th scope="col" data-i18n="log.colCall">상대 콜사인</th>
+                <th scope="col" data-i18n="log.colBand">밴드</th>
+                <th scope="col" data-i18n="log.colRst">RST</th>
+                <th scope="col" data-i18n="log.colDist">거리</th>
+              </tr>
+            </thead>
+            <tbody id="log-body"></tbody>
+          </table>
+          <p class="log-empty" id="log-empty" hidden>찾는 기록이 없습니다.</p>
+        </div>
+
+        <div class="log-foot">
+          <p class="log-note" id="log-note">불러오는 중…</p>
+          <div class="log-pager">
+            <button class="log-page-btn" id="log-prev" type="button" data-i18n="log.prev">이전</button>
+            <span class="log-page-now" id="log-page">1 / 1</span>
+            <button class="log-page-btn" id="log-next" type="button" data-i18n="log.next">다음</button>
+          </div>
+        </div>
+        <p class="log-stale" id="log-stale" hidden></p>
+      </article>
+
+      <div class="log-more">
+        <p class="log-more-text" data-i18n="log.moreText">전체 기록은 QRZ.com 로그북에 그대로 있습니다.</p>
+        <a class="btn btn-ghost btn-sm" href="https://www.qrz.com/db/DS2YTO">
+          <span data-i18n="log.qrz">QRZ.com에서 보기</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="story">
     <div class="wrap">
       <header class="sec-head">
-        <p class="eyebrow">02 — Writing</p>
+        <p class="eyebrow">03 — Writing</p>
         <h2 data-i18n="story.h2">별빛교신 · 우주와 인생 이야기</h2>
       </header>
 
@@ -627,7 +708,7 @@
   <section class="section" id="projects">
     <div class="wrap">
       <header class="sec-head">
-        <p class="eyebrow">03 — Projects</p>
+        <p class="eyebrow">04 — Projects</p>
         <h2 data-i18n="proj.h2">직접 기획한 웹앱</h2>
         <p class="sec-desc" data-i18n="proj.desc">
           현장에서 필요한 순간마다, 아이디어를 그대로 프로그램으로 옮겨 만들었습니다.
@@ -990,7 +1071,7 @@
   <section class="section" id="gallery">
     <div class="wrap">
       <header class="sec-head">
-        <p class="eyebrow">04 — Gallery</p>
+        <p class="eyebrow">05 — Gallery</p>
         <h2 data-i18n="gal.h2">소소한 일상 · <span class="mono">갤러리</span></h2>
         <p class="sec-desc" data-i18n="gal.desc">
           무전기 앞의 밤, 은하수가 쏟아지던 호수, 당구대 위의 공 몇 개.
@@ -1290,7 +1371,7 @@
   <section class="section" id="song">
     <div class="wrap">
       <header class="sec-head">
-        <p class="eyebrow">05 — Music</p>
+        <p class="eyebrow">06 — Music</p>
         <h2 data-i18n="song.h2">오늘의 노래 · <span class="mono">네 곡</span></h2>
         <p class="sec-desc" data-i18n="song.desc">
           이 자리에 네 곡 걸어 둡니다. 이찬원의 <strong>〈시절인연 (時節因緣)〉</strong>,
@@ -1642,6 +1723,16 @@
     <div class="vstats-dl">
       <p class="vstats-dl-head" data-i18n="vstats.dlTitle">앱 다운로드</p>
       <ul class="vstats-dl-list" id="vstats-dl-list"></ul>
+    </div>
+    <div class="vstats-dl">
+      <p class="vstats-dl-head" data-i18n="vstats.logTitle">교신 일지</p>
+      <ul class="vstats-dl-list">
+        <li>
+          <span class="vstats-dl-name">DS2YTO LOGBOOK<span class="vstats-dl-tag">ADIF</span></span>
+          <a class="vstats-adi" id="log-adi" href="https://script.google.com/macros/s/AKfycbxFXHI-Ivzpr4R6j69l4hF6t1KoVoDBs-JHCORfVoM2mnL4DQBrc9wQxAhEltvdXadO/exec?action=logbook&amp;format=adi" data-i18n="vstats.adi">.adi 내려받기</a>
+        </li>
+      </ul>
+      <p class="vstats-dl-foot" data-i18n="vstats.adiHint">QRZ 로그북에 그대로 올릴 수 있는 ADIF 파일입니다.</p>
     </div>
     <p class="vstats-foot" id="vstats-foot">불러오는 중…</p>
   </div>
@@ -2107,11 +2198,12 @@
   }
 })();
 </script>
-<script src="assets/i18n-en.js?v=34"></script>
-<script src="assets/i18n-ja.js?v=34"></script>
-<script src="assets/i18n-zh.js?v=34"></script>
-<script src="assets/i18n-ru.js?v=34"></script>
+<script src="assets/i18n-en.js?v=35"></script>
+<script src="assets/i18n-ja.js?v=35"></script>
+<script src="assets/i18n-zh.js?v=35"></script>
+<script src="assets/i18n-ru.js?v=35"></script>
 <script src="assets/i18n.js?v=4"></script>
+<script src="assets/logbook.js?v=1"></script>
 <script>
   /* 김종환 〈존재의 이유〉 1~8 — 번호를 누르면 위 플레이어가 그 곡으로 바뀐다 */
   (function () {
