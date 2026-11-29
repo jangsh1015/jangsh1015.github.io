@@ -262,8 +262,8 @@
   'proj.note': 'The K-FT8 and FT8CN KR APKs, the radio toolbox, the ham radio helper, the CW trainer and Five and a Half are free for anyone to use; the timetable and the charging log are for internal use, so only those who know the password can see inside.',
 
   'gal.h2': 'The little everyday · <span class="mono">Gallery</span>',
-  'gal.desc': 'A night in front of the radio, a lake under a pouring Milky Way, a few balls on a billiard table. And a neighbour met on 15 m at dawn today, a tidy SWR curve on 20 m, a contact screen that flew in from Nauru in the South Pacific, the call sign sticker I keep on my rigs, a terminal pushing Gentoo Linux up, a lab screen that grades faint signals and tunes its decoder to the antenna at hand, the FT8 screen on my iPhone, a glass of carrot juice on the desk every morning. Swipe the photos sideways; tap one to see it large.',
-  'gal.hint': '<span class="mono">↔</span> swipe sideways · <span class="mono">16</span> photos',
+  'gal.desc': 'A night in front of the radio, a lake under a pouring Milky Way, a few balls on a billiard table. And a neighbour met on 15 m at dawn today, a tidy SWR curve on 20 m, a contact screen that flew in from Nauru in the South Pacific, the call sign sticker I keep on my rigs, a terminal pushing Gentoo Linux up, a lab screen that grades faint signals and tunes its decoder to the antenna at hand, a radio desk with two rigs in the newly arranged shack, the FT8 screen on my iPhone, a glass of carrot juice on the desk every morning. Swipe the photos sideways; tap one to see it large.',
+  'gal.hint': '<span class="mono">↔</span> swipe sideways · <span class="mono">17</span> photos',
   'gal.note': 'The photos are those I left on KakaoStory’s “Starlight Letters,” FT8 contact screens I shot myself at the shack, and one drawing I have kept in my heart for a long time.',
   'gal.btn': 'Browse KakaoStory',
   'gal.1.title': 'My shack room',
@@ -303,6 +303,11 @@
   'gal.16.cap': 'On a first-floor veranda at 5 W, a far-off signal that arrives at -22 dB or below drowns under a louder station and simply vanishes. To fish even one of them back out, the app strips the strong signals first, sweeps the weak ones once more in a second pass, and grades its own thresholds to pick the best values — a lab feature.',
   'gal.16.long': 'On a first-floor flat, sending 5 W out from the veranda, a far-off signal that arrives at -22 dB or below sinks under a loud station nearby and simply disappears. This lab feature was built to fish even one more of those out. The app first decodes the big voice — the strong signal — then cleanly subtracts that waveform from the audio, and the small whisper that was hiding behind it surfaces again: that extra sweep is the two-pass signal subtraction. Self-tuning is the other half. The app keeps its own pile of weak-signal WAV files at -22 dB or below, tries several combinations of subtraction passes and thresholds itself, scores them, and applies the values that pull in the most signals on my antenna and noise floor with no false decodes. On the bench it graded 12 WAV files in 5.8 seconds and added one station, taking the count from 38 to 39.',
   'gal.16.date': '2026.11.29 · FT8CN KR · Android tablet',
+
+  'gal.17.title': 'New shack room · IC-705 and Galaxy S10 FT8 station',
+  'gal.17.cap': 'Two radios on one desk. The IC-705 on its tripod sits on 7.074.00 while the Galaxy S10 beside it draws the FT8 waterfall, and the IC-2730A on the right stands by on 145.000 / 146.600.',
+  'gal.17.long': 'The shack room, arranged anew. Two radios on a single desk. The IC-705 on the tripod is set to 7.074.00, and the Galaxy S10 on the stand beside it draws the FT8 waterfall. On the right the IC-2730A stands on 145.000 / 146.600, waiting for the mic. One UGREEN PD hub carries both the charging and the CAT link, which cuts down the cables on the desk, and wherever 5G reaches I can look in on this spot from outside and run it just as it is. An astronomy documentary runs on the tablet behind, with the grey-and-orange mechanical keyboard in front.',
+  'gal.17.date': '2026.11.30 · New shack room',
 
   'song.h2': 'Today’s song · <span class="mono">four tracks</span>',
   'song.desc': 'Four songs are set out here. Lee Chan-won’s <strong>“Seasonal Ties (時節因緣)”</strong>, Third Base’s <strong>“Shaken (진동)”</strong>, Cha Ji-yeon’s <strong>“Where Are You (Feat. Lim Jae-beom)”</strong>, and <strong>“She Taught Me To Yodel”</strong> by the Ukrainian girl Sofia Shkidchenko. Press play and the video streams right here.',
