@@ -306,8 +306,8 @@
   'proj.note': 'K-FT8 和 FT8CN KR（APK）以及电台工具箱、火腿电波助手、CW 练习器和五点半谁都能直接用；运行时刻表和充电记录簿是内部运营用，只有知道密码的人才能看到内容。',
 
   'gal.h2': '小小的日常 · <span class="mono">相册</span>',
-  'gal.desc': '电台前的夜、银河倾泻的湖、台球台上的几颗球。还有今天凌晨在 15m 遇见的街坊、20m 频段那条笔直的 SWR 曲线、从南太平洋瑙鲁飞来的通联画面、贴在电台上的呼号贴纸、把 Gentoo Linux 装起来的终端画面、iPhone 的 FT8 画面、每天早上桌上一杯胡萝卜汁。照片可以左右滑动，点开就能放大。',
-  'gal.hint': '<span class="mono">↔</span> 左右滑动 · 共 <span class="mono">15</span> 张',
+  'gal.desc': '电台前的夜、银河倾泻的湖、台球台上的几颗球。还有今天凌晨在 15m 遇见的街坊、20m 频段那条笔直的 SWR 曲线、从南太平洋瑙鲁飞来的通联画面、贴在电台上的呼号贴纸、把 Gentoo Linux 装起来的终端画面、把微弱信号自己打分找出最优值的实验室画面、iPhone 的 FT8 画面、每天早上桌上一杯胡萝卜汁。照片可以左右滑动，点开就能放大。',
+  'gal.hint': '<span class="mono">↔</span> 左右滑动 · 共 <span class="mono">16</span> 张',
   'gal.note': '照片是留在 KakaoStory《星光通信》里的那些、在电台小屋亲手拍的 FT8 通联画面，还有一张长久放在心里的画。',
   'gal.btn': '逛逛 KakaoStory',
   'gal.1.title': '我的电台小屋',
@@ -343,6 +343,9 @@
   'gal.14.cap': '银河之下，站在海边的人的背影。',
   'gal.15.title': '台球台上的球',
   'gal.15.cap': '绿色台球台上摆着的球和球杆。',
+  'gal.16.title': '弱信号自动调优解码器（实验室）',
+  'gal.16.cap': '-22 dB 以下的微弱信号会存成 WAV，应用自己给这些文件打分，找出在一楼阳台、以 5W 运用的当前环境里能擒起最多信号的解码参数，并立刻套用。实机上 12 个 WAV 只用 5.8 秒就评完，从 38 个台增加到 39 个。',
+  'gal.16.date': '2026.11.29 · FT8CN KR · Android 平板',
 
   'song.h2': '今天的歌 · <span class="mono">四首</span>',
   'song.desc': '在这里放上四首歌。李灿元的<strong>《时节因缘（時節因緣）》</strong>、Third Base 的<strong>《震动（Shaken）》</strong>、车智妍的<strong>《你在哪里（Feat. 林在范）》</strong>，以及乌克兰少女索菲亚·什基德琴科的<strong>《She Taught Me To Yodel》</strong>。按下播放，影片就会在这里流出。',

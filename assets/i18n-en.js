@@ -308,8 +308,8 @@
   'proj.note': 'The K-FT8 and FT8CN KR APKs, the radio toolbox, the ham radio helper, the CW trainer and Five and a Half are free for anyone to use; the timetable and the charging log are for internal use, so only those who know the password can see inside.',
 
   'gal.h2': 'The little everyday · <span class="mono">Gallery</span>',
-  'gal.desc': 'A night in front of the radio, a lake under a pouring Milky Way, a few balls on a billiard table. And a neighbour met on 15 m at dawn today, a tidy SWR curve on 20 m, a contact screen that flew in from Nauru in the South Pacific, the call sign sticker I keep on my rigs, a terminal pushing Gentoo Linux up, the FT8 screen on my iPhone, a glass of carrot juice on the desk every morning. Swipe the photos sideways; tap one to see it large.',
-  'gal.hint': '<span class="mono">↔</span> swipe sideways · <span class="mono">15</span> photos',
+  'gal.desc': 'A night in front of the radio, a lake under a pouring Milky Way, a few balls on a billiard table. And a neighbour met on 15 m at dawn today, a tidy SWR curve on 20 m, a contact screen that flew in from Nauru in the South Pacific, the call sign sticker I keep on my rigs, a terminal pushing Gentoo Linux up, a lab screen that grades faint signals and tunes its decoder to the antenna at hand, the FT8 screen on my iPhone, a glass of carrot juice on the desk every morning. Swipe the photos sideways; tap one to see it large.',
+  'gal.hint': '<span class="mono">↔</span> swipe sideways · <span class="mono">16</span> photos',
   'gal.note': 'The photos are those I left on KakaoStory’s “Starlight Letters,” FT8 contact screens I shot myself at the shack, and one drawing I have kept in my heart for a long time.',
   'gal.btn': 'Browse KakaoStory',
   'gal.1.title': 'My shack room',
@@ -345,6 +345,9 @@
   'gal.14.cap': 'The back of a person standing by the sea under the Milky Way.',
   'gal.15.title': 'Balls on the table',
   'gal.15.cap': 'Balls and a cue on a green billiard table.',
+  'gal.16.title': 'Weak-signal self-tuning decoder (Lab)',
+  'gal.16.cap': 'Signals that come in faint, at -22 dB or below, are saved as WAV files; the app then grades those files itself and finds the decoding values that pull the most stations out of the setup you have right now — in my case a first-floor veranda running 5 W — and applies them on the spot. On the bench it graded 12 WAV files in 5.8 seconds and the count went from 38 stations to 39.',
+  'gal.16.date': '2026.11.29 · FT8CN KR · Android tablet',
 
   'song.h2': 'Today’s song · <span class="mono">four tracks</span>',
   'song.desc': 'Four songs are set out here. Lee Chan-won’s <strong>“Seasonal Ties (時節因緣)”</strong>, Third Base’s <strong>“Shaken (진동)”</strong>, Cha Ji-yeon’s <strong>“Where Are You (Feat. Lim Jae-beom)”</strong>, and <strong>“She Taught Me To Yodel”</strong> by the Ukrainian girl Sofia Shkidchenko. Press play and the video streams right here.',
