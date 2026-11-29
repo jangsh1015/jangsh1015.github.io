@@ -2674,14 +2674,22 @@ html.vs-open { overflow: hidden; }
   cursor: pointer;
 }
 .vlog-btn::after {
-  content: "+";
+  content: "";
+  align-self: center;
+  flex: none;
+  width: 7px;
+  height: 7px;
   margin-left: auto;
-  font-family: var(--mono);
-  font-size: 12px;
-  line-height: 1;
-  color: rgba(136, 146, 176, 0.9);
+  margin-right: 3px;
+  border-right: 1.5px solid rgba(136, 146, 176, 0.9);
+  border-bottom: 1.5px solid rgba(136, 146, 176, 0.9);
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
 }
-.vlog-item.is-open .vlog-btn::after { content: "−"; }
+.vlog-item.is-open .vlog-btn::after {
+  transform: rotate(-135deg);
+  border-color: rgba(127, 216, 255, 0.9);
+}
 .vlog-btn:hover .vlog-name { color: #fff; }
 .vlog-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 6px; }
 .vlog-v {
