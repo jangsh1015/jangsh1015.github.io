@@ -49,7 +49,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=55">
+<link rel="stylesheet" href="assets/style.css?v=56">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
@@ -716,6 +716,7 @@
         <p class="sec-desc" data-i18n="proj.desc">
           현장에서 필요한 순간마다, 아이디어를 그대로 프로그램으로 옮겨 만들었습니다.
           여덟 가지 가운데 여섯은 이 자리에서 바로 열리고, FT8CN KR과 K-FT8은 안드로이드폰에 설치해 씁니다.
+          그 밖에 아직 공개하지 않고 혼자 쓰는 판이 하나 있습니다.
         </p>
       </header>
 
@@ -932,6 +933,41 @@
             </ul>
           </div>
         </a>
+
+        <!-- 개인 전용관: 겉면에는 궁금증만 남기고, APK는 이메일 요청 뒤에 개별로 보낸다 -->
+        <article class="glass project project-lab">
+          <div class="project-icon" aria-hidden="true">🔐</div>
+          <div class="project-main">
+            <span class="project-badge" data-i18n="proj.lab.badge">DS2YTO 개인 전용관 · 비공개</span>
+            <div class="project-head">
+              <h3 data-i18n="proj.lab.title">FT8CN KR 실험실판 — 아직 공개하지 않은 내 판</h3>
+            </div>
+            <p data-i18n="proj.lab.desc">
+              내가 쓰려고 계속 손보고 있는 판입니다. 공개판에 넣지 않은 기능이 몇 가지 들어 있어서,
+              써 보고 싶은 분은 이메일로 사용을 부탁해 주세요. 보내 드릴지 말지는 제가 보고 정합니다.
+            </p>
+            <ol class="project-lab-list">
+              <li data-i18n="proj.lab.f1"><b>자가 튜닝</b> — 1층 베란다의 약한 신호에 맞춰 디코더가 스스로 채점하고 조절합니다.</li>
+              <li data-i18n="proj.lab.f2"><b>실시간 원격 관제</b> — 밖에서도 집 무전기를 5G로 보고 조종합니다. 눈팅·음성·모스 소리까지.</li>
+              <li data-i18n="proj.lab.f3"><b>교신 일지 자동 전송</b> — 교신이 끝나면 이 홈페이지 교신 일지로 바로 올라갑니다.</li>
+              <li data-i18n="proj.lab.f4"><b>현장 실험 기능</b> — 먼 나라·미교신 국 우선 호출처럼 틈틈이 시험하는 기능.</li>
+            </ol>
+            <ul class="project-tags">
+              <li class="is-lab" data-i18n="proj.lab.t1">비공개 · 요청 시 개별 배포</li>
+              <li data-i18n="proj.lab.t2">안드로이드 APK</li>
+              <li data-i18n="proj.lab.t3">원작 FT8CN 기반</li>
+            </ul>
+            <div class="project-actions">
+              <a class="btn btn-primary btn-sm" href="mailto:jangsh1015@gmail.com?subject=%5B%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%5D%20FT8CN%20KR%20%EA%B0%9C%EC%9D%B8%ED%8C%90%20%EC%82%AC%EC%9A%A9%20%EC%9A%94%EC%B2%AD%20%2F%20personal%20build%20request&amp;body=%EC%95%88%EB%85%95%ED%95%98%EC%84%B8%EC%9A%94.%20%ED%99%88%ED%8E%98%EC%9D%B4%EC%A7%80%EC%97%90%EC%84%9C%20FT8CN%20KR%20%EA%B0%9C%EC%9D%B8%ED%8C%90%28%EC%8B%A4%ED%97%98%EC%8B%A4%ED%8C%90%29%EC%9D%84%20%EB%B3%B4%EA%B3%A0%20%EC%97%B0%EB%9D%BD%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.%20%EC%82%AC%EC%9A%A9%ED%95%B4%20%EB%B3%B4%EA%B3%A0%20%EC%8B%B6%EC%8A%B5%EB%8B%88%EB%8B%A4.%0AHello%20%E2%80%94%20I%20found%20the%20FT8CN%20KR%20lab%20build%20on%20your%20site%20and%20would%20like%20to%20try%20it.">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M4 6h16v12H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m4.6 6.8 7.4 6 7.4-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span data-i18n="proj.lab.btn">이메일로 사용 요청하기</span>
+              </a>
+            </div>
+            <p class="project-credit">
+              <span data-i18n="proj.lab.credit">원작 오픈소스: BG7YOZ / N0BOY — FT8CN (MIT License) · 수정·배포 DS2YTO</span>
+            </p>
+          </div>
+        </article>
       </div>
 
       <p class="project-note">
@@ -1616,6 +1652,17 @@
     <div class="vstats-dl">
       <p class="vstats-dl-head" data-i18n="vstats.dlTitle">앱 다운로드</p>
       <ul class="vstats-dl-list" id="vstats-dl-list"></ul>
+    </div>
+    <!-- 비공개: 개인판 APK (관리자 URL ?stats · ?admin 에서만 보인다) -->
+    <div class="vstats-dl vstats-priv">
+      <p class="vstats-dl-head" data-i18n="vstats.privTitle">개인판 (관리자)</p>
+      <ul class="vstats-dl-list">
+        <li>
+          <span class="vstats-dl-name">FT8CN KR 0.94.4-lab-logbook<span class="vstats-dl-tag" data-i18n="vstats.privTag">비공개</span></span>
+          <a class="vstats-adi" href="https://drive.google.com/file/d/1nRz6TwDTvTPQvzBFGoGvc-NXYC9UjQ-J/view" target="_blank" rel="noopener" data-i18n="vstats.privBtn">개인용 0.94.4 APK (Google Drive 비공개)</a>
+        </li>
+      </ul>
+      <p class="vstats-dl-foot" data-i18n="vstats.privFoot">jangsh1015@gmail.com으로 로그인한 브라우저에서만 열립니다. 파일 공유 권한은 처음 그대로 두었습니다.</p>
     </div>
     <div class="vstats-dl">
       <p class="vstats-dl-head" data-i18n="vstats.logTitle">교신 일지</p>
@@ -2594,10 +2641,10 @@
   }
 })();
 </script>
-<script src="assets/i18n-en.js?v=41"></script>
-<script src="assets/i18n-ja.js?v=41"></script>
-<script src="assets/i18n-zh.js?v=41"></script>
-<script src="assets/i18n-ru.js?v=41"></script>
+<script src="assets/i18n-en.js?v=42"></script>
+<script src="assets/i18n-ja.js?v=42"></script>
+<script src="assets/i18n-zh.js?v=42"></script>
+<script src="assets/i18n-ru.js?v=42"></script>
 <script src="assets/i18n.js?v=7"></script>
 <script src="assets/logbook.js?v=1"></script>
 <script>

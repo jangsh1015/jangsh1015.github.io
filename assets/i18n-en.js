@@ -180,7 +180,7 @@
   'letter.1.link': 'Read the original on KakaoStory <span aria-hidden="true">↗</span>',
 
   'proj.h2': 'Apps I planned and built myself',
-  'proj.desc': 'Whenever something was needed on site, I turned the idea straight into a program. Six of the eight open right here; FT8CN KR and K-FT8 you install on an Android phone.',
+  'proj.desc': 'Whenever something was needed on site, I turned the idea straight into a program. Six of the eight open right here; FT8CN KR and K-FT8 you install on an Android phone. One more I keep for myself and have not published.',
   'proj.app.badge': "0.93-kr1.1 simple stable build · Korean &amp; multilingual",
   'proj.app.title': 'FT8CN KR — Multilingual FT8 for Android (EN / KO / 中文)',
   'proj.app.desc': "A plain build of the original FT8CN 0.93 for using it on the first-floor veranda: a Korean UI (multilingual), intermittent CQ and a steadier ICOM Wi-Fi connection, nothing more. It sends CQ only one to five times every set period (5 to 60 minutes) and listens in between, and jumps straight into an automatic QSO when someone calls your call sign. Allow installing from unknown sources once when you open the APK.",
@@ -193,6 +193,19 @@
   'proj.app.source': 'Source code (GitHub)',
   'proj.app.credit': 'Original open source: BG7YOZ / N0BOY — FT8CN (MIT License)',
   'proj.app.credit2': 'This version is a Korean translation with feature changes, modified and released by DS2YTO.',
+
+  'proj.lab.badge': 'DS2YTO private lab · not public',
+  'proj.lab.title': 'FT8CN KR lab build — the one I have not published yet',
+  'proj.lab.desc': 'This is the build I keep tuning for my own use. A few things in it never went into the public build, so if you would like to try it, ask by email. Whether I send it or not is my call.',
+  'proj.lab.f1': '<b>Self-tuning</b> — the decoder scores and adjusts itself for the faint signals on my first-floor veranda.',
+  'proj.lab.f2': '<b>Live remote control</b> — watch and steer the home radio from anywhere over 5G: waterfall, voice and Morse audio.',
+  'proj.lab.f3': '<b>Logbook on its own</b> — when a contact ends, it goes straight up to the logbook on this site.',
+  'proj.lab.f4': '<b>Field experiments</b> — calling far-off countries and new ones first, and other things I keep testing.',
+  'proj.lab.t1': 'private · sent on request',
+  'proj.lab.t2': 'Android APK',
+  'proj.lab.t3': 'based on the original FT8CN',
+  'proj.lab.btn': 'Request it by email',
+  'proj.lab.credit': 'Original open source: BG7YOZ / N0BOY — FT8CN (MIT License) · modified and released by DS2YTO',
 
   'proj.kft8.badge': 'K-FT8 v1.8 · dark cockpit edition (APK)',
   'proj.kft8.title': 'K-FT8 — an Android FT8 app shaped like a cockpit',
@@ -383,5 +396,9 @@
   'vstats.logTitle': 'Contact log',
   'vstats.adi': 'Download .adi',
   'vstats.adiHint': 'An ADIF file you can upload to the QRZ logbook as it is.',
+  'vstats.privTitle': 'Private build (admin)',
+  'vstats.privTag': 'private',
+  'vstats.privBtn': '0.94.4 personal APK (private on Google Drive)',
+  'vstats.privFoot': 'Opens only in a browser signed in to jangsh1015@gmail.com. The file sharing settings are left as they were.',
   'toTop.aria': 'Back to top'
 };

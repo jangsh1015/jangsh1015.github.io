@@ -179,7 +179,7 @@
   'letter.1.link': '在 KakaoStory 看原文 <span aria-hidden="true">↗</span>',
 
   'proj.h2': '自己策划的应用',
-  'proj.desc': '每当现场需要，就把想法原样变成了程序。八件当中六件可以在这里直接打开，FT8CN KR 和 K-FT8 则是装到安卓手机上用的。',
+  'proj.desc': '每当现场需要，就把想法原样变成了程序。八件当中六件可以在这里直接打开，FT8CN KR 和 K-FT8 则是装到安卓手机上用的。另外还有一个没有公开、只自己用的版本。',
   'proj.app.badge': "0.93-kr1.1 简朴稳定版 · 韩语·多语言",
   'proj.app.title': 'FT8CN KR — 多语言 FT8 for Android（EN / KO / 中文）',
   'proj.app.desc': "为了在一楼阳台上随手使用，在原作 FT8CN 0.93 上只淡淡地加了韩语化(多语言界面)、间歇 CQ 和 ICOM 电台 Wi-Fi 连接稳定。设定周期(5~60 分钟)内只发 1~5 次 CQ，其余时间只接收；有人呼叫你的呼号时立刻转入自动通联。在手机上打开安装时请允许一次“未知来源应用”。",
@@ -192,6 +192,19 @@
   'proj.app.source': '源代码（GitHub）',
   'proj.app.credit': '原作开源：BG7YOZ / N0BOY — FT8CN（MIT 许可证）',
   'proj.app.credit2': '本版本由 DS2YTO 进行韩语翻译和功能修改后修改并发布。',
+
+  'proj.lab.badge': 'DS2YTO 个人实验室 · 非公开',
+  'proj.lab.title': 'FT8CN KR 实验版 — 还没公开的自用版',
+  'proj.lab.desc': '这是我自己一直在打磨、自己用的版本。里面有几项没有放进公开版的功能，想试用的话请发邮件申请。寄不寄由我自己决定。',
+  'proj.lab.f1': '<b>自动调优</b> — 针对一楼阳台上微弱的信号，解码器会自己打分并调整。',
+  'proj.lab.f2': '<b>实时远程操控</b> — 在外面也能用 5G 查看并操作家里的电台，瀑布图、语音、摩尔斯声都有。',
+  'proj.lab.f3': '<b>通信日志自动上传</b> — 通联一结束，就直接上传到本站的通信日志。',
+  'proj.lab.f4': '<b>现场实验功能</b> — 优先呼叫远方国家和未通联国家之类，随手在试的功能。',
+  'proj.lab.t1': '非公开 · 申请后单独发送',
+  'proj.lab.t2': 'Android APK',
+  'proj.lab.t3': '基于原版 FT8CN',
+  'proj.lab.btn': '用邮件申请使用',
+  'proj.lab.credit': '原版开源：BG7YOZ / N0BOY — FT8CN (MIT License) · 修改·发布 DS2YTO',
   'proj.kft8.badge': 'K-FT8 v1.8 · 暗色驾驶舱版（APK）',
   'proj.kft8.title': 'K-FT8 — 像驾驶舱一样的安卓 FT8',
   'proj.kft8.desc': '只是闲来无事做着玩的，随便用用就好。界面重新做得简单了，开机就能直接通联，可以和 FT8CN KR 并排安装。v1.8 把调谐、功率这些操作收进 [操作 ▾] 抽屉，让通联窗口更宽；每条信号在国名旁边多显示最近的城市名，埋在噪声下的弱信号会悄悄存成 15 秒的 WAV。',
@@ -381,5 +394,9 @@
   'vstats.logTitle': '通联日志',
   'vstats.adi': '下载 .adi',
   'vstats.adiHint': '可以直接上传到 QRZ 日志的 ADIF 文件。',
+  'vstats.privTitle': '个人版（管理员）',
+  'vstats.privTag': '非公开',
+  'vstats.privBtn': '0.94.4 个人 APK（Google Drive 非公开）',
+  'vstats.privFoot': '只有在登录 jangsh1015@gmail.com 的浏览器里才能打开。文件共享权限保持原样。',
   'toTop.aria': '回到顶部'
 };
