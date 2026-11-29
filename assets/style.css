@@ -2392,13 +2392,25 @@ html.vs-open { overflow: hidden; }
 
 .vstats-card {
   position: relative;
-  width: min(330px, 100%);
-  padding: 28px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  width: min(560px, 100%);
+  max-height: calc(100vh - 32px);
+  max-height: calc(100dvh - 32px);
+  overflow: hidden;
+  padding: 0;
   border: 1px solid rgba(255, 255, 255, 0.13);
   border-radius: 22px;
   background: rgba(10, 15, 30, 0.97);
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
   text-align: center;
+}
+/* 카드 안쪽만 스크롤한다 — 닫기 단추는 늘 같은 자리에 둔다 */
+.vstats-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 28px 24px 22px;
 }
 .vstats-kicker {
   margin: 0;
@@ -2493,6 +2505,8 @@ html.vs-open { overflow: hidden; }
   background: rgba(255, 255, 255, 0.05);
   color: var(--ink-soft);
   cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 .vstats-close .ico { width: 13px; height: 13px; }
 .vstats-close:hover { background: rgba(255, 255, 255, 0.12); color: #fff; }
@@ -2549,6 +2563,177 @@ html.vs-open { overflow: hidden; }
   font-size: 9.5px;
   font-weight: 500;
   color: rgba(127, 216, 255, 0.78);
+}
+
+/* ── 비공개 버전 일지 (관리자 URL ?stats · ?admin) ────────── */
+.vstats-log {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+}
+.vlog-lead {
+  margin: 0 0 14px;
+  font-size: 11.5px;
+  line-height: 1.62;
+  color: var(--ink-dim);
+}
+.vlog-now {
+  padding: 12px 13px 4px;
+  border: 1px solid rgba(127, 216, 255, 0.16);
+  border-radius: 13px;
+  background: rgba(127, 216, 255, 0.05);
+}
+.vlog-now-head {
+  margin: 0 0 9px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.vlog-now-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vlog-now-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 0 0 11px;
+  font-size: 11.5px;
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+.vlog-now-body { flex: 1 1 auto; }
+.vlog-now-body b { color: #fff; font-weight: 600; }
+.vlog-chip {
+  flex: none;
+  margin-top: 2px;
+  padding: 1px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.01em;
+  color: var(--ink-dim);
+}
+.vlog-chip.is-live {
+  border-color: rgba(127, 216, 255, 0.45);
+  background: rgba(127, 216, 255, 0.1);
+  color: rgba(127, 216, 255, 0.95);
+}
+.vlog-chip.is-lab {
+  border-color: rgba(255, 190, 110, 0.45);
+  background: rgba(255, 190, 110, 0.1);
+  color: rgba(255, 198, 128, 0.95);
+}
+.vlog-sub-head {
+  margin: 22px 0 4px;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.vlog-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  margin: 16px 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #fff;
+}
+.vlog-group-note {
+  font-weight: 400;
+  font-size: 10px;
+  color: var(--ink-dim);
+}
+.vlog-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+.vlog-item { border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.vlog-btn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  width: 100%;
+  padding: 10px 2px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.vlog-btn::after {
+  content: "+";
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1;
+  color: rgba(136, 146, 176, 0.9);
+}
+.vlog-item.is-open .vlog-btn::after { content: "−"; }
+.vlog-btn:hover .vlog-name { color: #fff; }
+.vlog-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 6px; }
+.vlog-v {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--cyan);
+  white-space: nowrap;
+}
+.vlog-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+.vlog-body { display: none; padding: 0 2px 12px; }
+.vlog-item.is-open .vlog-body { display: block; }
+.vlog-meta {
+  margin: 0 0 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 1.55;
+  color: rgba(136, 146, 176, 0.9);
+}
+.vlog-points {
+  margin: 0;
+  padding-left: 14px;
+}
+.vlog-points li {
+  margin: 0 0 6px;
+  font-size: 11.5px;
+  line-height: 1.66;
+  color: var(--ink-soft);
+}
+.vlog-points li:last-child { margin-bottom: 0; }
+.vlog-points b { color: #e7edff; font-weight: 600; }
+.vstats-log .mono {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  padding: 0 3px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #cfe6ff;
+  overflow-wrap: anywhere;
+}
+.vlog-foot {
+  margin: 18px 0 0;
+  font-size: 10.5px;
+  line-height: 1.6;
+  color: rgba(136, 146, 176, 0.82);
 }
 
 /* ── 맨 위로 (플로팅 ↑ · 화면을 400px 넘게 내렸을 때만) ──────── */

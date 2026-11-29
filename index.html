@@ -49,7 +49,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=52">
+<link rel="stylesheet" href="assets/style.css?v=53">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
@@ -1706,6 +1706,7 @@
     <button class="vstats-close" type="button" aria-label="닫기" data-i18n-aria="lb.closeText">
       <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
     </button>
+    <div class="vstats-scroll">
     <p class="vstats-kicker">VISITORS</p>
     <h2 id="vstats-title" data-i18n="vstats.title">방문 기록</h2>
     <div class="vstats-nums">
@@ -1734,6 +1735,500 @@
       <p class="vstats-dl-foot" data-i18n="vstats.adiHint">QRZ 로그북에 그대로 올릴 수 있는 ADIF 파일입니다.</p>
     </div>
     <p class="vstats-foot" id="vstats-foot">불러오는 중…</p>
+
+    <!-- 비공개: 버전 일지 (관리자 URL ?stats · ?admin 에서만 보인다) -->
+    <div class="vstats-log">
+      <p class="vstats-dl-head">VERSION LOG</p>
+      <p class="vlog-lead">FT8CN KR과 K-FT8의 지금 적용 상태와 버전별 수정 일지입니다. 최신순이고, 버전 줄을 누르면 펼쳐집니다.</p>
+
+      <div class="vlog-now">
+        <p class="vlog-now-head">지금 적용 상태</p>
+        <ul class="vlog-now-list">
+          <li>
+            <span class="vlog-chip is-live">공개</span>
+            <span class="vlog-now-body"><b>FT8CN KR v0.93-kr19</b> — 홈페이지가 내려 주는 정식판(versionCode 19 · APK 22MB). 첫 화면 배너와 프로젝트 카드가 이 판을 가리킵니다.</span>
+          </li>
+          <li>
+            <span class="vlog-chip is-live">공개</span>
+            <span class="vlog-now-body"><b>FT8CN KR v0.93-kr1</b> — 한국어 번역 단순판. 같은 카드의 '간단한 판'에서 내려받습니다.</span>
+          </li>
+          <li>
+            <span class="vlog-chip is-live">공개</span>
+            <span class="vlog-now-body"><b>K-FT8 v1.8</b> — <span class="mono">assets/downloads/K-FT8-v1.8.apk</span>(23MB)로 배포 중. 저장소에는 v1.9까지 올라가 있으나 홈페이지가 내려 주는 파일은 아직 v1.8입니다.</span>
+          </li>
+          <li>
+            <span class="vlog-chip is-lab">실험실</span>
+            <span class="vlog-now-body"><b>FT8CN KR 0.94-lab-logbook</b> — <span class="mono">feat/auto-tune-decoder</span> 최신판(versionCode 23). 원격 관제 <span class="mono">/remote</span> + 자가 튜닝 디코더 <span class="mono">libft8lab</span> + 개인 로그북 자동 전송·대기열이 모두 들어 있습니다. 배포하지 않는 시험판이고, <span class="mono">main</span>은 0.93-kr20 그대로입니다.</span>
+          </li>
+        </ul>
+      </div>
+
+      <p class="vlog-sub-head">버전별 수정 일지</p>
+
+      <p class="vlog-group">FT8CN KR <span class="vlog-group-note">원작 N0BOY / FT8CN · 한국어·다국어 수정 DS2YTO</span></p>
+      <ul class="vlog-list">
+        <li class="vlog-item is-open">
+          <button class="vlog-btn" type="button" aria-expanded="true">
+            <span class="vlog-v">0.94-lab-logbook</span>
+            <span class="vlog-name">개인 로그북 자동 전송 · 대기열</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">실험실 · feat/auto-tune-decoder · versionCode 23 · 2026-11-29</p>
+            <ul class="vlog-points">
+              <li>설정의 <b>[개인 로그북 자동 전송]</b> 스위치를 켜 두면, 교신이 끝날 때마다 그 한 줄을 홈페이지 LOGBOOK 표로 조용히 보냅니다(<span class="mono">log/PersonalLogbook.java</span>).</li>
+              <li>무전기 Wi-Fi에 붙어 인터넷이 없으면 앱 안 대기열(<span class="mono">pending_qsos</span>, 최대 500건)에 쌓아 두었다가 ① 다음 교신이 끝날 때 ② 앱이 다시 앞으로 나올 때 ③ 앱을 새로 켤 때 몰아서 보냅니다(한 번에 40건).</li>
+              <li>같은 교신은 서버가 걸러 냅니다(콜사인·날짜·시각·밴드가 같으면 건너뜀). 전송은 따로 만든 스레드에서 하므로 서버가 느리거나 꺼져 있어도 교신 저장·화면·송신에 영향이 없습니다.</li>
+              <li><span class="mono">README_KR.md</span> 맨 위 '개인 로그북 자동 전송' 절에 같은 내용이 정리되어 있습니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">0.94-lab-remote</span>
+            <span class="vlog-name">원격 관제 + 자가 튜닝 통합판</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">실험실 · versionCode 22 · 2026-11-29</p>
+            <ul class="vlog-points">
+              <li><span class="mono">feat/remote-webapp</span>(0.93-kr21-remote)과 실험실 자가 튜닝 디코더 갈래를 한 앱으로 합친 판입니다(병합 <span class="mono">4066f7f</span>).</li>
+              <li>아이폰 사파리에서 <span class="mono">http://&lt;태블릿 IP&gt;:7050/remote</span> 를 열고 PIN(기본 <span class="mono">849500</span>)으로 들어가면, 무전기 연결·밴드·송신 상태·SWR/Po/ALC·최근 디코드 100건을 보고 자동 CQ·송신 중지·밴드 바꾸기·콜사인 지정 호출만 할 수 있습니다.</li>
+              <li>집 밖에서 쓰려면 Tailscale이나 공유기 포트포워딩으로 태블릿까지 다리를 놓습니다. http(암호화 없음)라서 공용 Wi-Fi에서는 열지 않습니다.</li>
+              <li>실험실 디코더는 설정의 [약신호 자가 튜닝 디코더 (실험실)]에서 켜고 끄며, 끄면 기존 교신 흐름에 아무 영향이 없습니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">0.94-lab</span>
+            <span class="vlog-name">약신호 자가 튜닝 디코더 (갈래 시작)</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">실험실 갈래 · feat/auto-tune-decoder · 코드 표기는 0.93-kr20에서 갈라짐</p>
+            <ul class="vlog-points">
+              <li>닫힌 <span class="mono">libft8cn.so</span> 대신 kgoba/ft8_lib(MIT)을 안드로이드 라이브러리 <span class="mono">libft8lab.so</span>로 붙여, 같은 15초 슬롯을 설정 파라미터로 한 번 더 훑고 기존 디코더가 놓친 약신호만 덧붙입니다.</li>
+              <li>파라미터는 패스 1~3 · 동기 후보 문턱 0~20 · 후보 10~600 · LDPC 반복 1~200 · 신호 감산입니다.</li>
+              <li>최근 WAV 12개로 다섯 조합을 채점해 더 많이 잡는 조합일 때만 그 값을 적용하고, '앱을 열 때 하루 한 번' 자동 실행을 고를 수 있습니다.</li>
+              <li>실측(2026-11-29 · 17슬롯 · 7.074 MHz): 기존 조건 51국 → 2패스 감산·문턱 8에서 57국(+11.8%). 순수 잡음 20슬롯에서는 0건이라 오탐이 없습니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">0.93-kr21-remote</span>
+            <span class="vlog-name">원격 관제 웹앱 /remote</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">실험실 갈래 · feat/remote-webapp · versionCode 21 · 2026-11-29</p>
+            <ul class="vlog-points">
+              <li>아이폰 사파리(홈 화면에 추가)로 쓰는 원격 관제 화면과 JSON 제어 API를 넣은 판입니다.</li>
+              <li><span class="mono">POST /api/remote/login</span>(PIN → 30일 토큰) · <span class="mono">GET /api/remote/state</span> · <span class="mono">POST /api/remote/action</span>(<span class="mono">cq_toggle</span>·<span class="mono">stop_tx</span>·<span class="mono">set_band</span>·<span class="mono">call_station</span>). PIN을 5분에 8번 틀리면 잠시 막습니다.</li>
+              <li>기존 로그 조회 웹페이지(/debug·/message·/QSOLogs)는 그대로입니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">0.93-kr20</span>
+            <span class="vlog-name">실시간 목록 상한 · 오류 기록 자동 저장</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">main 최종판 · versionCode 20 · 2026-11-29 · 공개 배포는 kr19</p>
+            <ul class="vlog-points">
+              <li>오래 켜 두어도 메모리가 계속 차지 않도록 실시간 목록에 상한을 두었습니다 — 디코드 500개, 호출·스펙트럼 200개. 넘치는 만큼 오래된 줄부터 밀려납니다. 저장된 QSO와 이미 교신한 국 판별은 그대로 남습니다.</li>
+              <li>앱이 갑자기 꺼지면 까닭을 <span class="mono">Download/ft8cn_crash.txt</span>에, 무전기 연결·오디오·시리얼 오류는 <span class="mono">Download/ft8cn_diag.txt</span>에 시각과 함께 자동으로 남깁니다(500KB가 넘으면 오래된 기록부터 지움).</li>
+              <li>추적 목록에서 줄을 골라도 다른 국이 잡히던 문제를 고쳤습니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">0.93-kr19</span>
+            <span class="vlog-name">공개 배포판 — 간헐 CQ 유지 · 도시 이름</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">공개 · versionCode 19 · 2026-11-29 · 홈페이지 배너·프로젝트 카드·릴리스가 이 판</p>
+            <ul class="vlog-points">
+              <li>간헐 CQ 남은 시간이 교신 중에 0으로 돌아가지 않고 원래 목표 시각을 향해 계속 줄어듭니다. 교신 중에도 '간헐 30분 12:05'처럼 보이고, 목표 시각을 교신 중에 지나쳤다면 교신이 끝난 다음 송신 차례에 대기 없이 CQ를 냅니다.</li>
+              <li>상대 그리드로 가까운 도시를 찾아 '일본 · 도쿄'처럼 붙입니다 — 316곳, 350 km 안, 인터넷 없이. 이름은 화면 언어를 따라 한국어·중국어·영어로 나옵니다.</li>
+              <li>교신 성공 음성 안내가 도시까지 읽습니다('JA1ABC, 일본 도쿄와 교신에 성공하였습니다').</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">0.93-kr18</span>
+            <span class="vlog-name">약신호 WAV 저장 · 자동 저장</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">versionCode 18 · 2026-11-28 · 홈페이지 기능 설명에는 kr18분이 함께 적혀 있음</p>
+            <ul class="vlog-points">
+              <li>스펙트럼 위 [WAV] 단추가 직전 15초 슬롯을 WSJT-X 호환 WAV(12 kHz·16-bit·모노)로 <span class="mono">Download/FT8CN_WAV/</span>에 저장합니다. 파일 이름에 최저 SNR·디코드 국 수·주파수·UTC 시각이 들어갑니다.</li>
+              <li>설정의 [약신호(-22 dB 이하) WAV 자동 저장]을 켜 두면 그런 슬롯은 저절로 저장되고 최근 20개만 보관합니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">0.93-kr17</span>
+            <span class="vlog-name">커서 미세 감속 · [새 교신만 공유]</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">versionCode 17 · 2026-11-28</p>
+            <ul class="vlog-points">
+              <li>워터폴·스펙트럼 커서가 손가락 이동의 0.35배만 따라가 미세 조정이 되고, 손을 뗄 때 가리키는 Hz를 다시 계산해 저장합니다.</li>
+              <li>QSO 로그 아래 [새 교신만 공유] — 마지막으로 내보낸 뒤 저장된 교신만 ADIF로 만들어 같은 기록을 다시 올리지 않게 합니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">0.93-kr16</span>
+            <span class="vlog-name">교신 성공 음성·알림 · ADIF 불러오기</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">versionCode 16 · 2026-11-28</p>
+            <ul class="vlog-points">
+              <li>교신이 기록으로 저장되면 "HL5NTR, 일본과 교신에 성공하였습니다"처럼 읽어 줍니다. USB 오디오로 붙였을 때 읽는 소리가 전파로 나가지 않도록 읽을 말을 파일로 만들어 스피커로만 들려줍니다.</li>
+              <li>QSO 로그 탭에 [ADIF 불러오기] — QRZ·LotW·N1MM·JTDX의 .adi를 골라 넣고, 같은 콜사인·시각·모드는 건너뜁니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">0.93-kr15</span>
+            <span class="vlog-name">휴대폰 하단 무전기 상태 줄</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">versionCode 15 · 2026-11-28</p>
+            <ul class="vlog-points">
+              <li>어느 탭에 있든 하단 탭 바로 위에 SWR 값이 늘 보이고, 송신 중에는 Po·ALC가 %로 붙습니다. 오른쪽 TUNE·PWR 단추로 화면을 옮기지 않고 바로 튜닝하고 출력을 바꿉니다.</li>
+              <li>스펙트럼·태블릿 3분할·설정 화면에서는 같은 단추가 두 번 보이지 않게 감춥니다. 줄 높이는 38dp.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">0.93-kr14</span>
+            <span class="vlog-name">TUNE이 튜너 먼저 켬 · Po/ALC · PWR</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">versionCode 14 · 2026-11-28</p>
+            <ul class="vlog-points">
+              <li>TUNE 한 번이면 무전기 안테나 튜너를 먼저 켜고(1C 01 01) 약 0.12초 뒤 오토튠을 시작합니다(1C 01 02). 튜너가 도는 8초 동안은 ALC 경고를 내지 않습니다.</li>
+              <li>송신 중 SWR 아래 줄에 'Po 95% · ALC 35%'를 함께 보여 줍니다(0.5초마다, ICOM). 송신이 끝나면 마지막 값을 흐리게 남깁니다.</li>
+              <li>PWR 단추로 10 / 25 / 50 / 75 / 100% 가운데 골라 무전기에 바로 설정합니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">0.93-kr13</span>
+            <span class="vlog-name">송신 중 실시간 SWR · TUNE</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">versionCode 13 · 2026-11-28</p>
+            <ul class="vlog-points">
+              <li>워터폴 맨 위에 SWR 표가 생겨 송신하는 동안 0.5초마다 값이 바뀝니다(1.5 이하 초록 · 2.0까지 호박 · 그 위 빨강). 송신이 끝나면 마지막 값을 흐리게 남깁니다.</li>
+              <li>옆의 TUNE 단추로 IC-705·AH-705 오토튠을 돌리고, 도는 8초 동안 SWR이 내려가는 것을 그 자리에서 봅니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">0.93-kr12</span>
+            <span class="vlog-name">목록 5색 분리 · 워터폴 신호 밝기</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">versionCode 12 · 2026-11-28</p>
+            <ul class="vlog-points">
+              <li>나를 부른 수신은 노랑, 내 CQ 송신은 호박(이때 새로 넣음), 내 교신 송신은 빨강, 남의 CQ는 초록, 그 밖은 다크 네이비로 갈립니다.</li>
+              <li>잡음은 그대로 두고 실제 신호만 25~30% 밝고 선명하게 올렸습니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">0.93-kr11</span>
+            <span class="vlog-name">표시 옵션 창 · 첫 설정 · [미교신만]</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">versionCode 11 · 2026-11-27</p>
+            <ul class="vlog-points">
+              <li>[그리드·PSK] 표시 옵션 창이 화면 밖으로 잘리고 [X]가 먹히지 않던 문제를 고쳤습니다.</li>
+              <li>첫 실행에 지도 그리드·SNR 표시를 한 번만 켜고, 조회 기본값을 40m 밴드·FT8 모드로 맞춥니다(직접 바꾸면 그 값을 기억).</li>
+              <li>디코드 화면 위쪽 [미교신만] 단추로 아직 교신하지 않은 국만 봅니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">0.93-kr10</span>
+            <span class="vlog-name">그리드·PSK 지도만 크게 · 나라 배지</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">2026-11-27 이전 · 0.93-kr11 바로 앞 판</p>
+            <ul class="vlog-points">
+              <li>PSK 지도가 화면 세로의 90% 이상을 차지하도록 툴바를 40dp 한 줄로 접고, 지도 라벨·표시 옵션·안내를 한국어로 바꿨습니다.</li>
+              <li>디코드·호출 목록 상대 콜사인 옆에 한국어 나라 배지(CTY.DAT 기반)를 붙였습니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">0.93-kr9</span>
+            <span class="vlog-name">3분할 복구 · 도구 버튼 · 하단 탭 정리</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">kr11 이전 판</p>
+            <ul class="vlog-points">
+              <li>kr8에서 칸 높이 비율 단위가 어긋나 디코드 칸이 1%로 접히던 문제를 고쳐 3분할을 되돌렸습니다.</li>
+              <li>호출·그리드·PSK·설정 화면 위로 따라다니던 도구 버튼(전체화면·주파수·볼륨·지구본)을 스펙트럼 화면에서만 보이게 했습니다.</li>
+              <li>하단 [QSO 로그] 탭을 [그리드·PSK] 탭으로 바꾸고, 내 콜사인·그리드·밴드와 PSK Reporter 지도를 앱 안에서 엽니다. 인터넷 접근 권한을 더했습니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">0.93-kr8</span>
+            <span class="vlog-name">로그 실시간 갱신 · 송신 감시 기본 '무시'</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">kr11 이전 판</p>
+            <ul class="vlog-points">
+              <li>교신이 저장되는 순간 QSO 로그가 그 자리에서 새로 그려집니다(자동 교신·웹 UI·공유 로그 모두).</li>
+              <li>송신 감시(자동 송신 제한 시간) 기본값을 '무시'로 바꿔, 켜 두면 직접 끌 때까지 계속 송신합니다.</li>
+              <li>QSO 로그 위 지도(핀) 버튼을 [PSK] 버튼(내 콜사인·그리드·PSK Reporter 열기)으로 바꿨습니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">0.93-kr7</span>
+            <span class="vlog-name">원터치 호출·응답 · 무응답 횟수 정확히</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">kr11 이전 판</p>
+            <ul class="vlog-points">
+              <li>목록의 줄을 한 번 톡 누르면 그 국을 바로 부르거나 받은 단계에 맞춰 응답합니다. 길게 누르면 예전 메뉴 그대로입니다.</li>
+              <li>딥 디코드로 풀린 '나를 부른 국'을 놓치지 않고 잡습니다.</li>
+              <li>'무응답 N회 중단'이 설정한 횟수대로 확실히 동작하고, 포기한 국은 30분 재호출에서 뺍니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">0.93-kr6</span>
+            <span class="vlog-name">태블릿 디코드 2열 · 호출 탭 2분할 · 화면 기억</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">kr11 이전 판</p>
+            <ul class="vlog-points">
+              <li>태블릿 가로에서 디코드 목록을 2열로, [호출] 탭은 왼쪽 호출 창 + 오른쪽 QSO 로그 2분할로 엽니다(30~70% 비율을 기억).</li>
+              <li>마지막에 보던 화면으로 다시 시작합니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">0.93-kr5</span>
+            <span class="vlog-name">끝없는 재호출 방지 · 목록 색 · 태블릿 탭</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">kr11 이전 판</p>
+            <ul class="vlog-points">
+              <li>같은 메시지를 정한 횟수만큼 보내면 자동 호출을 멈추고 CQ/대기로 돌아갑니다. 상대가 RR73·RRR이면 73을 한 번만 보내고 끝냅니다.</li>
+              <li>목록 색을 아이폰 FT8-Improved식(초록·핑크·빨강·네이비)으로 바꾸고, 워터폴 위 세로 막대를 없애 워터폴이 화면 아래까지 차게 했습니다.</li>
+              <li>태블릿 가로에서 하단 탭으로 3분할·단독 화면을 고르고, 시각 동기화 실패를 한국어로 안내합니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">0.93-kr4</span>
+            <span class="vlog-name">태블릿 가로 3분할 · 워터폴 색감 · IC-705 초기값</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">kr11 이전 판</p>
+            <ul class="vlog-points">
+              <li>태블릿을 가로로 두면 스펙트럼·디코드·호출을 세 칸으로 나눠 씁니다. 경계선을 끌어 비율을 바꾸고 그 값을 기억합니다.</li>
+              <li>잡음은 딥 네이비로 낮추고 신호는 청록 → 노랑 → 주황 → 빨강으로 뚜렷하게 바꿨습니다.</li>
+              <li>IC-705(CI-V A4 · 115200 · 무응답 3회) 기준 초기값을 처음 한 번만 넣습니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">0.93-kr3</span>
+            <span class="vlog-name">30분 쿨다운 · 기본 40m</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">kr11 이전 판</p>
+            <ul class="vlog-points">
+              <li>무응답으로 중단된 국은 30분간 추적 자동 호출에서 빠집니다(직접 부르거나 상대가 먼저 부르면 그대로 응답).</li>
+              <li>처음 설치할 때 기본 주파수를 40m(7.074 MHz)로 바꿨습니다 — 대한민국 3급은 14 MHz 대역이 수신만 가능해서.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">0.93-kr2</span>
+            <span class="vlog-name">정보 창·모델 목록 한국어 · 확성기 표시</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">kr11 이전 판</p>
+            <ul class="vlog-points">
+              <li>[정보] 창을 <span class="mono">readme_ko.txt</span>로 연결해 원작·수정자 크레딧과 사용 안내를 한국어로 넣었습니다.</li>
+              <li>간헐 CQ로 대기하는 동안에는 송신 감시 시간을 세지 않아, 대기 중에 자동 송신이 꺼지지 않습니다.</li>
+              <li>확성기 아이콘을 송신 중 빨강 깜빡임 · 자동 송신 대기 주황 · 꺼짐 X로 구분합니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">0.93-kr1</span>
+            <span class="vlog-name">한국어 번역 + 간헐 CQ (단순판)</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">공개 · 한국어 번역 단순판으로 계속 배포 중</p>
+            <ul class="vlog-points">
+              <li>화면과 도움말 전체를 한국어로 번역했습니다(문자열 502개, 도움말·안내문 26개).</li>
+              <li>간헐 CQ(5~60분 주기, 1회 1~5회 송신)를 더했습니다. 이 두 가지만 들어 있는 판을 홈페이지 '간단한 판'에서 내려받습니다.</li>
+              <li>원본 FT8CN 0.93(2025-01-04)이 바탕입니다.</li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+
+      <p class="vlog-group">K-FT8 <span class="vlog-group-note">비공개 소스 · APK만 배포</span></p>
+      <ul class="vlog-list">
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">v1.9</span>
+            <span class="vlog-name">태블릿 가로 3등분 조종석</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">저장소 최신 · versionCode 10 · 2026-11-28 · 홈페이지 배포는 아직 v1.8</p>
+            <ul class="vlog-points">
+              <li>태블릿 가로는 화면을 셋으로 나눠 왼쪽 워터폴(〰) · 가운데 교신 기록 · 오른쪽 교신 조종석을 한 화면에 띄웁니다. 휴대폰·좁은 화면은 v1.8 화면 그대로입니다.</li>
+              <li>칸 안에서는 화면 폭이 아니라 실제 칸 폭을 보고 카드 목록을 1열로 그립니다.</li>
+              <li>워터폴 커서를 손에서 뗀 순간 Hz를 다시 계산해 한 칸 전 주파수가 남지 않게 했습니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">v1.8</span>
+            <span class="vlog-name">제어 서랍 · 도시 이름 · 약신호 WAV</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">공개 배포판 · 2026-11-28 · 2026-11-29 APK 교체 · 23 MB</p>
+            <ul class="vlog-points">
+              <li>-22 dB 이하 약신호는 15초 WAV로 자동 저장하고, [WAV] 단추로 직접 저장합니다.</li>
+              <li>[제어 ▾] 서랍에 CQ·튠·출력·자동교신·짝/홀수를 접어 넣어 교신 창을 넓게 두었습니다. 그리드로 나라 옆 도시 이름, 15초 진행 게이지, 음성 안내 항상 켜짐, 넓은 화면 2~3열.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">v1.7</span>
+            <span class="vlog-name">화면 압축 — 한 화면 10국</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">2026-11-28</p>
+            <ul class="vlog-points">
+              <li>위쪽 CQ·오토튠·출력 단추를 36dp 한 줄로, '지금 교신 중'을 다섯 줄 120dp로, 신호 카드를 38dp로 줄여 한 화면에 10국 이상이 들어옵니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">v1.6</span>
+            <span class="vlog-name">S10 유선 연결 근본 수정</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">2026-11-28</p>
+            <ul class="vlog-points">
+              <li>시리얼 포트를 찾지 못하던 문제, 연결이 멈추던 문제, 앱이 그냥 꺼지던 문제, 디코드가 0으로 남던 문제(받은 샘플 수보다 큰 배열을 넘기던 것)를 고쳤습니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">v1.5</span>
+            <span class="vlog-name">다크 조종석 · 호출 중지</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">2026-11-28</p>
+            <ul class="vlog-points">
+              <li>교신하기 화면을 다크 조종석으로 바꾸고, [호출 중지] 단추·출력 5% 선택지·ADIF TX_PWR 기록을 더했습니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">v1.4</span>
+            <span class="vlog-name">케이블 꽂을 때 종료되던 문제</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">2026-11-28</p>
+            <ul class="vlog-points">
+              <li>S10 데이터 케이블을 꽂는 순간 앱이 꺼지던 문제를 고쳤습니다(플러그인 순간 USB 스택·오디오 재개방 제거).</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">v1.3</span>
+            <span class="vlog-name">시리얼 ANR 근본 수정</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">2026-11-28</p>
+            <ul class="vlog-points">
+              <li>시리얼 포트 '응답하지 않음'(ANR)을 근본 수정하고(포트 열기·닫기·CI-V 쓰기를 모두 전용 스레드로), 연결 지킴이(20초)와 화면 정리를 넣었습니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">v1.2</span>
+            <span class="vlog-name">자동 추적·크래시 수정</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">2026-11-28</p>
+            <ul class="vlog-points">
+              <li>자동 CQ를 꺼도 상대 CQ 자동 추적 호출이 동작하게 고치고, S10 포트 선택 크래시·USB 권한 문제를 잡았습니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">v1.1</span>
+            <span class="vlog-name">화면·안내 다듬기</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">2026-11-28</p>
+            <ul class="vlog-points">
+              <li>전체 신호 기본 보기, 3줄 교신 창, 교신 성공 음성·알림, ADIF 불러오기, CQ 간격·횟수 칩, 밴드를 바꾸면 목록 비우기를 넣었습니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
+            <span class="vlog-v">v1.0</span>
+            <span class="vlog-name">첫 배포</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">2026-11-28</p>
+            <ul class="vlog-points">
+              <li>항공기 조종석 스타일 화면, 탭 네 개, 한국어·영어·일본어·중국어, QRZ 로그북 자동 업로드, ADIF 공유로 시작했습니다.</li>
+            </ul>
+          </div>
+        </li>
+      </ul>
+
+      <p class="vlog-foot">고칠 때는 <span class="mono">charge-Public-</span>·<span class="mono">k-ft8</span> 저장소의 커밋과 <span class="mono">README_KR.md</span>·<span class="mono">readme_ko.txt</span>를 기준으로 이 일지를 함께 고칩니다.</p>
+    </div>
+    </div>
   </div>
 </div>
 
@@ -2138,7 +2633,7 @@
     document.documentElement.classList.remove('vs-open');
   }
 
-  if (hasFlag('stats')) {
+  if (hasFlag('stats') || hasFlag('admin')) {
     openStats();
   } else {
     var counted = false;
@@ -2157,6 +2652,16 @@
     });
     document.addEventListener('keydown', function (e) {
       if (!box.hidden && e.key === 'Escape') closeStats();
+    });
+  }
+
+  // ── 버전 일지 아코디언 (관리자 창 안에서만) ─────────────────
+  var vlogBtns = document.querySelectorAll('.vlog-btn');
+  for (var vi = 0; vi < vlogBtns.length; vi++) {
+    vlogBtns[vi].addEventListener('click', function () {
+      var item = this.parentNode;
+      var open = item.classList.toggle('is-open');
+      this.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
   }
 
