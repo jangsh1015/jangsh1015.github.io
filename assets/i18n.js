@@ -120,6 +120,7 @@
       if (tEl) tEl.textContent = (title == null) ? c.titleText : title;
       if (dEl) dEl.textContent = (cap == null) ? c.descText : cap;
       if (dtEl && (date != null || c.date)) dtEl.textContent = (date == null) ? c.date : date;
+      el.setAttribute('data-date', (date == null) ? (c.date || '') : date);
       el.setAttribute('data-title', (title == null) ? c.title : title);
       el.setAttribute('data-caption', (cap == null) ? c.cap : cap);
       el.setAttribute('data-long', (longText == null) ? (c.long || '') : longText);
