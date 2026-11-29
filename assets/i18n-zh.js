@@ -408,7 +408,7 @@
   'vstats.dlSimple': '精简版',
   'vstats.dlToday': '今天 +{n}',
   'log.h2': '通联日志 · <span class="mono">LOGBOOK</span>',
-  'log.desc': '每一次在天空中遇到的呼号都记下来。FT8CN KR 里通联结束，这张表就会立刻多出一行，稍后同一记录也会上传到 QRZ 日志。时间为韩国时间（KST）。',
+  'log.desc': '每一次在天空中遇到的呼号都记下来。FT8CN KR 里通联结束，这张表就会立刻多出一行。时间为韩国时间（KST）。',
   'log.total': '通联总数',
   'log.today': '今天',
   'log.countries': '通联国家',

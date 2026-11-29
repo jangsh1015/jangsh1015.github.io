@@ -410,7 +410,7 @@
   'vstats.dlSimple': 'simple',
   'vstats.dlToday': '+{n} today',
   'log.h2': 'Contact log · <span class="mono">LOGBOOK</span>',
-  'log.desc': 'Every call sign met in the air, written down as it happens. When a QSO finishes in FT8CN KR a new line appears here, and the same record goes to QRZ a moment later. Times are Korea Standard Time (KST).',
+  'log.desc': 'Every call sign met in the air, written down as it happens. When a QSO finishes in FT8CN KR a new line appears here right away. Times are Korea Standard Time (KST).',
   'log.total': 'Contacts',
   'log.today': 'Today',
   'log.countries': 'Countries',

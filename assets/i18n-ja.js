@@ -409,7 +409,7 @@
   'vstats.dlSimple': 'シンプル版',
   'vstats.dlToday': '今日 +{n}',
   'log.h2': '交信記録 · <span class="mono">LOGBOOK</span>',
-  'log.desc': '空で出会ったコールサインをその都度記録しています。FT8CN KR で交信が終わるとこの表に1行がすぐ加わり、少し後に QRZ ログブックにも同じ記録が載ります。時刻は韓国時間（KST）です。',
+  'log.desc': '空で出会ったコールサインをその都度記録しています。FT8CN KR で交信が終わるとこの表に1行がすぐ加わります。時刻は韓国時間（KST）です。',
   'log.total': '交信数',
   'log.today': '今日',
   'log.countries': '交信国',
