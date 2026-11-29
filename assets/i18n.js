@@ -61,6 +61,7 @@
       ko.card[n] = {
         title: el.getAttribute('data-title') || '',
         cap: el.getAttribute('data-caption') || '',
+        long: el.getAttribute('data-long') || '',
         aria: el.getAttribute('aria-label') || '',
         titleText: tEl ? tEl.textContent : '',
         descText: dEl ? dEl.textContent : '',
@@ -112,6 +113,7 @@
       var cap = tr('gal.' + n + '.cap');
       var date = tr('gal.' + n + '.date');
       var aria = tr('gal.' + n + '.aria');
+      var longText = tr('gal.' + n + '.long');
       var tEl = el.querySelector('.gallery-title');
       var dEl = el.querySelector('.gallery-desc');
       var dtEl = el.querySelector('.gallery-date');
@@ -120,6 +122,7 @@
       if (dtEl && (date != null || c.date)) dtEl.textContent = (date == null) ? c.date : date;
       el.setAttribute('data-title', (title == null) ? c.title : title);
       el.setAttribute('data-caption', (cap == null) ? c.cap : cap);
+      el.setAttribute('data-long', (longText == null) ? (c.long || '') : longText);
       el.setAttribute('aria-label', (aria == null) ? c.aria : ((title == null) ? c.titleText : title) + ARIA_SUFFIX[lang]);
     }
 

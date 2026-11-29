@@ -346,7 +346,8 @@
   'gal.15.title': 'Balls on the table',
   'gal.15.cap': 'Balls and a cue on a green billiard table.',
   'gal.16.title': 'Weak-signal self-tuning decoder (Lab)',
-  'gal.16.cap': 'Signals that come in faint, at -22 dB or below, are saved as WAV files; the app then grades those files itself and finds the decoding values that pull the most stations out of the setup you have right now — in my case a first-floor veranda running 5 W — and applies them on the spot. On the bench it graded 12 WAV files in 5.8 seconds and the count went from 38 stations to 39.',
+  'gal.16.cap': 'On a first-floor veranda at 5 W, a far-off signal that arrives at -22 dB or below drowns under a louder station and simply vanishes. To fish even one of them back out, the app strips the strong signals first, sweeps the weak ones once more in a second pass, and grades its own thresholds to pick the best values — a lab feature.',
+  'gal.16.long': 'On a first-floor flat, sending 5 W out from the veranda, a far-off signal that arrives at -22 dB or below sinks under a loud station nearby and simply disappears. This lab feature was built to fish even one more of those out. The app first decodes the big voice — the strong signal — then cleanly subtracts that waveform from the audio, and the small whisper that was hiding behind it surfaces again: that extra sweep is the two-pass signal subtraction. Self-tuning is the other half. The app keeps its own pile of weak-signal WAV files at -22 dB or below, tries several combinations of subtraction passes and thresholds itself, scores them, and applies the values that pull in the most signals on my antenna and noise floor with no false decodes. On the bench it graded 12 WAV files in 5.8 seconds and added one station, taking the count from 38 to 39.',
   'gal.16.date': '2026.11.29 · FT8CN KR · Android tablet',
 
   'song.h2': 'Today’s song · <span class="mono">four tracks</span>',

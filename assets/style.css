@@ -2300,6 +2300,14 @@ html.lb-open { overflow: hidden; }
   color: var(--ink-dim);
 }
 .lightbox-desc[hidden] { display: none; }
+/* 설명이 긴 사진(긴 글)은 읽기 좋게 왼쪽 정렬하고, 화면이 작으면 설명 칸 안에서 스크롤한다 */
+.lightbox-desc.is-long {
+  text-align: left;
+  max-height: min(38vh, 340px);
+  overflow-y: auto;
+  padding-right: 6px;
+  overscroll-behavior: contain;
+}
 .lightbox-date {
   font-family: var(--mono);
   font-size: 11px;
