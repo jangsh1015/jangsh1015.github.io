@@ -179,13 +179,13 @@
 
   /* ── 시작 ─────────────────────────────────────────── */
   function detect() {
-    var n = (navigator.language || 'ko').toLowerCase();
+    var n = (navigator.language || 'en').toLowerCase();
     if (n.indexOf('ko') === 0) return 'ko';
     if (n.indexOf('ja') === 0) return 'ja';
     if (n.indexOf('zh') === 0) return 'zh';
     if (n.indexOf('ru') === 0) return 'ru';
     if (n.indexOf('en') === 0) return 'en';
-    return 'ko';
+    return 'en';
   }
 
   var stored = null;

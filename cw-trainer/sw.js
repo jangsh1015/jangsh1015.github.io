@@ -1,5 +1,5 @@
 /* DS2YTO 모르스 부호(CW) 연습기 — 오프라인 캐시 */
-const CACHE = 'cw-trainer-v2';
+const CACHE = 'cw-trainer-v3';
 const ASSETS = [
   './',
   './index.html',
