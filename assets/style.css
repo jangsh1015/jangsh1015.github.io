@@ -3260,6 +3260,45 @@ html[lang="zh"] body { word-break: normal; }
   .project-video--portrait figcaption { max-width: 100%; }
 }
 
+/* ── 첫 화면 소개 영상 카드 (APK 배너 바로 위) ─────────────────────── */
+.hero-showcase {
+  margin: 20px 0 18px;
+  padding: 10px 10px 12px;
+  border-radius: 18px;
+  border: 1px solid var(--line-strong);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.42);
+}
+.hero-showcase-vid {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  background: #04060d;
+}
+.hero-showcase-cap { padding: 11px 5px 1px; }
+.hero-showcase-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.hero-showcase-desc {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.62;
+  color: var(--ink-dim);
+  word-break: keep-all;
+}
+@media (max-width: 640px) {
+  .hero-showcase { margin: 16px 0 14px; padding: 8px 8px 10px; border-radius: 15px; }
+  .hero-showcase-cap { padding: 9px 3px 0; }
+  .hero-showcase-title { font-size: 13.5px; }
+  .hero-showcase-desc { font-size: 12px; line-height: 1.6; }
+}
+
 /* ── 기기·연결 안내 (휴대폰·태블릿 / USB·Wi-Fi·블루투스) ─────────────── */
 .project-dev {
   margin-top: 14px;
