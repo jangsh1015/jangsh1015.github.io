@@ -12,11 +12,14 @@
   iframe { border: 0; width: 390px; height: 844px; display: block; background: #05070f; }
 </style>
 <pre id="out">running…</pre>
+<pre id="errs">ERRORS: []</pre>
 <div class="row" id="frames"></div>
 <script>
 (function () {
   var LANGS = ['ko', 'en', 'ja', 'zh', 'ru'];
   var res = {};
+
+  window.__ERRS = [];
 
   function measure(d, w) {
     var out = {};
@@ -77,6 +80,15 @@
       var d = null;
       try { d = f.contentDocument; } catch (e) { d = null; }
       if (!d) { res[lg] = { error: 'no access' }; done(); return; }
+      try {
+        var w = f.contentWindow;
+        w.addEventListener('error', function (ev) {
+          window.__ERRS.push({ lang: lg, kind: 'error', msg: String(ev.message || ev.type), src: String(ev.filename || '') + ':' + (ev.lineno || 0) });
+        });
+        w.addEventListener('unhandledrejection', function (ev) {
+          window.__ERRS.push({ lang: lg, kind: 'rejection', msg: String((ev.reason && ev.reason.message) || ev.reason) });
+        });
+      } catch (e2) {}
       waitReady(d, function () {
         var sec = d.getElementById('logbook');
         if (sec) { try { sec.scrollIntoView(); } catch (e) {} }
@@ -94,5 +106,9 @@
     if (pending === 0) document.title = 'MT_DONE';
   }
 })();
+  setInterval(function () {
+    var el = document.getElementById('errs');
+    if (el) el.textContent = 'ERRORS: ' + JSON.stringify(window.__ERRS || []);
+  }, 500);
 </script>
 </html>
