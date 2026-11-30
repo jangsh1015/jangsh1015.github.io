@@ -3589,7 +3589,7 @@ html[lang="zh"] body { word-break: normal; }
 }
 .log-tag {
   display: inline-block;
-  padding: 0 6px;
+  padding: 0 5px;
   border-radius: 999px;
   border: 1px solid transparent;
   font-family: var(--sans);
