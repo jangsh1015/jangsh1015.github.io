@@ -42,7 +42,12 @@
     'log.note': 'RST는 내가 보낸 값 / 상대가 보낸 값(dB)입니다. FT8은 숫자가 작을수록 약한 신호이고, 0에 가까울수록 강한 신호입니다. 시각은 한국 시간(KST)입니다.',
     'log.over': '가장 최근',
     'log.rank': '교신 {n}회',
-    'log.search': '콜사인 · 국가 · 도시 검색'
+    'log.search': '콜사인 · 국가 · 도시 검색',
+    'log.badgeNew': '첫 교신',
+    'log.badgeAgain': '재교신',
+    'log.badgeConf': 'QRZ ✓',
+    'log.badgeUnconf': '미컨펌',
+    'log.badgeNote': '첫 교신은 그 콜사인과 처음 만난 기록, 재교신은 다시 만난 기록입니다. QRZ ✓는 상대가 QRZ.com 로그북에서 확인해 준 건, 미컨펌은 아직 확인이 오지 않은 건입니다.'
   };
 
   function lang() {
@@ -54,6 +59,24 @@
     var l = lang();
     if (l !== 'ko' && d[l] && typeof d[l][key] === 'string') return d[l][key];
     return KO[key] != null ? KO[key] : key;
+  }
+
+  /* ── QRZ 컨펌 (assets/qrz-confirmed.js) ─────────────────
+     · QRZ 로그북에서 확인(C)된 기록을 CALL|YYYYMMDD|HHMM 로 맞춘다.
+     · 시각이 조금 어긋난 기록은 같은 날 그 콜사인이 전부 확인이고
+       이쪽 기록 수도 같을 때만 확인으로 이어 붙인다. */
+  var QRZ = window.__QRZ_CONFIRMED || null;
+  var QRZ_KEY = {};
+  if (QRZ && QRZ.keys) {
+    for (var qi = 0; qi < QRZ.keys.length; qi++) QRZ_KEY[QRZ.keys[qi]] = 1;
+  }
+  var apiDay = {};  // call|date → 이 표에 올라온 그날 기록 수
+
+  function qrzConfirmed(q) {
+    if (QRZ_KEY[q.call + '|' + q.date + '|' + q.time]) return true;
+    var row = QRZ && QRZ.byDay ? QRZ.byDay[q.call + '|' + q.date] : null;
+    if (!row) return false;
+    return row[1] === 0 && row[0] > 0 && apiDay[q.call + '|' + q.date] === row[0];
   }
 
   /* ── 나라 이름 (기록에는 QRZ 기준 영어 이름이 들어 있다) ── */
@@ -272,6 +295,21 @@
     });
     state.live = live;
     state.total = state.qsos.length;
+
+    /* 첫 교신/재교신 — 오래된 기록부터 세어 그 콜사인의 몇 번째 교신인지 적어 둔다. */
+    apiDay = {};
+    var asc = state.qsos.slice().sort(function (a, b) {
+      return (a.date + a.time).localeCompare(b.date + b.time);
+    });
+    var seen = {};
+    for (var s = 0; s < asc.length; s++) {
+      var qq = asc[s];
+      seen[qq.call] = (seen[qq.call] || 0) + 1;
+      qq._n = seen[qq.call];
+      var dk = qq.call + '|' + qq.date;
+      apiDay[dk] = (apiDay[dk] || 0) + 1;
+    }
+
     var bands = {}, countries = {}, today = 0, tk = todayKey();
     for (var i = 0; i < state.qsos.length; i++) {
       var q = state.qsos[i];
@@ -395,10 +433,19 @@
         var place = [countryName(q.ctry, q.call), cityOf(q.grid)].filter(Boolean).join(' · ');
         var rst = (q.rs || q.rr) ? ((q.rs || '–') + ' / ' + (q.rr || '–')) : '–';
         var km = q.km ? tidy(q.km) + ' km' : (q.grid || '–');
+        var again = (q._n || 1) > 1;
+        var conf = qrzConfirmed(q);
+        var tags = '<span class="log-tags">'
+          + '<span class="log-tag ' + (again ? 'log-tag-again' : 'log-tag-new') + '">'
+          + t(again ? 'log.badgeAgain' : 'log.badgeNew') + '</span>'
+          + '<span class="log-tag ' + (conf ? 'log-tag-conf' : 'log-tag-unconf') + '">'
+          + t(conf ? 'log.badgeConf' : 'log.badgeUnconf') + '</span>'
+          + '</span>';
         html += '<tr>'
           + '<td class="log-t"><span class="log-date">' + (k ? k.md : '–') + '</span> '
           + '<span class="log-time">' + (k ? k.hm : '') + '</span></td>'
           + '<td class="log-c"><b class="mono">' + q.call + '</b>'
+          + tags
           + (place ? '<span class="log-place">' + place + '</span>' : '') + '</td>'
           + '<td class="log-b"><span class="log-band">' + (q.band || '–') + '</span></td>'
           + '<td class="log-r"><span class="log-rst">' + rst + '</span></td>'
@@ -418,7 +465,7 @@
 
     if (el.note) {
       el.note.hidden = false;
-      el.note.textContent = t('log.note');
+      el.note.textContent = t('log.note') + ' ' + t('log.badgeNote');
     }
     if (el.stale) {
       el.stale.hidden = !!state.live;

@@ -3581,6 +3581,44 @@ html[lang="zh"] body { word-break: normal; }
   line-height: 1.4;
   color: var(--ink-dim);
 }
+.log-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: 3px;
+}
+.log-tag {
+  display: inline-block;
+  padding: 0 6px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: var(--sans);
+  font-size: 9.5px;
+  font-weight: 600;
+  line-height: 1.55;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.log-tag-new {
+  color: var(--cyan);
+  border-color: rgba(127, 216, 255, 0.3);
+  background: rgba(127, 216, 255, 0.1);
+}
+.log-tag-again {
+  color: var(--ink-soft);
+  border-color: rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.04);
+}
+.log-tag-conf {
+  color: var(--gold);
+  border-color: rgba(255, 217, 160, 0.38);
+  background: rgba(255, 217, 160, 0.12);
+}
+.log-tag-unconf {
+  color: var(--ink-dim);
+  border-color: rgba(255, 255, 255, 0.09);
+  background: transparent;
+}
 .log-band {
   display: inline-block;
   padding: 3px 9px;
