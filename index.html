@@ -49,7 +49,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=62">
+<link rel="stylesheet" href="assets/style.css?v=63">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
@@ -107,6 +107,21 @@
           <span class="ck-tag">FT8</span>
           <span class="ck-id-cap" data-i18n="hero.portraitCap">10년 전, 젊은 날의 초상</span>
         </p>
+
+        <button class="ck-demo" id="ck-demo-btn" type="button" aria-haspopup="dialog" aria-controls="ck-demo-modal"
+                aria-label="자작 원격조종 리모컨 실기 시연 영상 재생 — 16초" data-i18n-aria="demo.aria">
+          <span class="ck-demo-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="ico"><path d="M8.6 5.4v13.2L19 12z" fill="currentColor"/></svg>
+          </span>
+          <span class="ck-demo-txt">
+            <span class="ck-demo-title" data-i18n="demo.btn">자작 원격조종 리모컨 실기 시연</span>
+            <span class="ck-demo-meta">
+              <span class="ck-demo-sub" data-i18n="demo.sub">아이폰 · 갤럭시 S10 · IC-705</span>
+              <span class="ck-demo-badge" aria-hidden="true"><i class="ck-demo-dot"></i>LIVE DEMO</span>
+            </span>
+          </span>
+          <span class="ck-demo-sweep" aria-hidden="true"></span>
+        </button>
 
         <div class="ck-panel">
           <span class="ck-screw ck-screw-a" aria-hidden="true"></span>
@@ -193,6 +208,25 @@
     </aside>
 
     <div class="ck-main" id="ck-main">
+      <button class="ck-demo-card" id="ck-demo-card" type="button" aria-haspopup="dialog" aria-controls="ck-demo-modal"
+              aria-label="자작 원격조종 리모컨 실기 시연 영상 재생 — 16초" data-i18n-aria="demo.cardAria">
+        <span class="ck-demo-card-thumb">
+          <img src="assets/remote-demo-poster.jpg?v=2" width="1192" height="682" alt="" loading="lazy" decoding="async">
+          <span class="ck-demo-card-play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="ico"><path d="M8.6 5.4v13.2L19 12z" fill="currentColor"/></svg>
+          </span>
+        </span>
+        <span class="ck-demo-card-body">
+          <span class="ck-demo-card-top">
+            <span class="ck-demo-badge"><i class="ck-demo-dot"></i>LIVE DEMO</span>
+            <span class="ck-demo-card-meta">00:16 · 7.074 MHz · QRP 5W</span>
+          </span>
+          <span class="ck-demo-card-title" data-i18n="demo.cardTitle">자작 원격조종 리모컨 실기 시연</span>
+          <span class="ck-demo-card-desc" data-i18n="demo.cardDesc">아이폰 리모컨 하나로 갤럭시 S10의 FT8CN KR과 Icom IC-705를 묶어 책상 위에서 그대로 운용하는 16초 장면입니다.</span>
+          <span class="ck-demo-card-cta"><em aria-hidden="true">▶</em> <span data-i18n="demo.play">시연 영상 재생</span></span>
+        </span>
+      </button>
+
       <div class="ck-viewbar">
         <a class="ck-back" href="#top">
           <span class="ck-back-ico" aria-hidden="true">←</span>
@@ -1679,6 +1713,24 @@
   </div>
 </div>
 
+<div class="ck-modal" id="ck-demo-modal" role="dialog" aria-modal="true" aria-labelledby="ck-demo-title" hidden>
+  <div class="ck-modal-card">
+    <div class="ck-modal-head">
+      <p class="ck-modal-title" id="ck-demo-title" data-i18n="demo.modalTitle">DS2YTO · 자작 원격조종 리모컨 실기 시연 (약 16초)</p>
+      <button class="ck-modal-close" id="ck-demo-close" type="button" aria-label="닫기" data-i18n-aria="ck.close">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <video class="ck-modal-video" id="ck-demo-video" controls playsinline preload="none"
+           poster="assets/remote-demo-poster.jpg?v=2" width="1192" height="682"
+           aria-label="책상 위 실기 시연 — 아이폰 원격 리모컨으로 갤럭시 S10의 FT8CN KR과 Icom IC-705를 실시간 연동 (16초)"
+           data-i18n-aria="demo.videoAria">
+      <source src="assets/remote-demo.mp4?v=1" type="video/mp4">
+    </video>
+    <p class="ck-modal-desc" data-i18n="demo.modalDesc">아이폰 사파리 한 화면에서 밴드 전환과 CQ 호출, 워터폴 확인, SSB 음성 수신까지 — 7.074 MHz FT8 대역을 QRP 5W로 원격 운용하는 자작 리모컨입니다. 갤럭시 S10이 FT8CN KR로 신호를 세고, IC-705가 전파를 쏩니다.</p>
+  </div>
+</div>
+
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" data-i18n-aria="lb.aria" hidden>
   <button class="lightbox-btn lightbox-close" type="button" aria-label="사진 크게 보기 닫기" data-i18n-aria="lb.close">
     <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
@@ -2714,14 +2766,14 @@
   }
 })();
 </script>
-<script src="assets/i18n-en.js?v=47"></script>
-<script src="assets/i18n-ja.js?v=47"></script>
-<script src="assets/i18n-zh.js?v=47"></script>
-<script src="assets/i18n-ru.js?v=47"></script>
+<script src="assets/i18n-en.js?v=48"></script>
+<script src="assets/i18n-ja.js?v=48"></script>
+<script src="assets/i18n-zh.js?v=48"></script>
+<script src="assets/i18n-ru.js?v=48"></script>
 <script src="assets/i18n.js?v=7"></script>
 <script src="assets/qrz-confirmed.js?v=1"></script>
 <script src="assets/logbook.js?v=2"></script>
-<script src="assets/cockpit.js?v=1"></script>
+<script src="assets/cockpit.js?v=2"></script>
 <script>
   /* 김종환 〈존재의 이유〉 1~8 — 번호를 누르면 위 플레이어가 그 곡으로 바뀐다 */
   (function () {

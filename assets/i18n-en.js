@@ -49,6 +49,17 @@
   'ck.musicSub': '12 songs',
   'ck.back': 'Home · Cockpit',
   'ck.video': 'Intro video',
+
+  'demo.aria': 'Play the home-built remote control bench demo — 16 seconds',
+  'demo.cardAria': 'Play the home-built remote control bench demo — 16 seconds',
+  'demo.videoAria': 'Bench demo — one iPhone remote linking FT8CN KR on a Galaxy S10 with the Icom IC-705 in real time (16 seconds)',
+  'demo.btn': 'Home-built remote control — bench demo',
+  'demo.sub': 'iPhone · Galaxy S10 · IC-705',
+  'demo.cardTitle': 'Home-built remote control · bench demo',
+  'demo.cardDesc': 'Sixteen seconds at the desk: a single iPhone remote ties the Galaxy S10 running FT8CN KR to the Icom IC-705 and works the band in real time.',
+  'demo.play': 'Play the demo',
+  'demo.modalTitle': 'DS2YTO · home-built remote control, bench demo (about 16 s)',
+  'demo.modalDesc': 'From one Safari screen on the iPhone: band changes, a CQ call, the waterfall, and SSB audio — a home-built remote working the 7.074 MHz FT8 band at QRP 5 W. The Galaxy S10 decodes with FT8CN KR and the IC-705 does the transmitting.',
   'ck.close': 'Close',
 
   'radio.h2': 'Amateur radio · <span class="mono">DS2YTO</span>',

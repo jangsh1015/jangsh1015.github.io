@@ -48,6 +48,17 @@
   'ck.musicSub': '12首歌',
   'ck.back': '主页 · 仪表台',
   'ck.video': '介绍视频',
+
+  'demo.aria': '播放自制遥控器实机演示 — 16秒',
+  'demo.cardAria': '播放自制遥控器实机演示 — 16秒',
+  'demo.videoAria': '桌面实机演示 — 用一部 iPhone 遥控器把 Galaxy S10 上的 FT8CN KR 与 Icom IC-705 实时联动（16秒）',
+  'demo.btn': '自制遥控器 实机演示',
+  'demo.sub': 'iPhone · Galaxy S10 · IC-705',
+  'demo.cardTitle': '自制遥控器 · 实机演示',
+  'demo.cardDesc': '桌面上的 16 秒：用一部 iPhone 遥控器把运行 FT8CN KR 的 Galaxy S10 与 Icom IC-705 连起来，当场操作。',
+  'demo.play': '播放演示',
+  'demo.modalTitle': 'DS2YTO · 自制遥控器实机演示（约16秒）',
+  'demo.modalDesc': '在 iPhone 的 Safari 一个画面里完成波段切换、CQ 呼叫、瀑布图查看、SSB 语音收听——用 QRP 5W 远程操作 7.074 MHz FT8 波段的自制遥控器。Galaxy S10 用 FT8CN KR 解码，IC-705 负责发射。',
   'ck.close': '关闭',
 
   'radio.h2': '业余无线电 · <span class="mono">DS2YTO</span>',

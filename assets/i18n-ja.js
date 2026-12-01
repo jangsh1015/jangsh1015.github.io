@@ -49,6 +49,17 @@
   'ck.musicSub': '12曲',
   'ck.back': 'ホーム · 計器盤',
   'ck.video': '紹介映像',
+
+  'demo.aria': '自作リモコンの実機デモを再生 — 16秒',
+  'demo.cardAria': '自作リモコンの実機デモを再生 — 16秒',
+  'demo.videoAria': '机の上の実機デモ — iPhoneのリモコンひとつで、Galaxy S10のFT8CN KRとIcom IC-705をリアルタイムに連動 (16秒)',
+  'demo.btn': '自作リモコン 実機デモ',
+  'demo.sub': 'iPhone · Galaxy S10 · IC-705',
+  'demo.cardTitle': '自作リモコン · 実機デモ',
+  'demo.cardDesc': '机の上の16秒。iPhoneのリモコンひとつで、Galaxy S10のFT8CN KRとIcom IC-705をつないでそのまま運用します。',
+  'demo.play': 'デモを再生',
+  'demo.modalTitle': 'DS2YTO · 自作リモコン 実機デモ (約16秒)',
+  'demo.modalDesc': 'iPhoneのSafari 1画面から、バンド切替・CQ呼出・ウォーターフォール確認・SSB音声の受信まで — 7.074 MHzのFT8バンドをQRP 5Wで遠隔運用する自作リモコンです。Galaxy S10がFT8CN KRで信号を解き、IC-705が電波を出します。',
   'ck.close': '閉じる',
 
   'radio.h2': 'アマチュア無線 · <span class="mono">DS2YTO</span>',

@@ -49,6 +49,8 @@
     }
     var vm = document.getElementById('ck-video-modal');
     if (vm && !vm.hidden) closeVideo();
+    var dm = document.getElementById('ck-demo-modal');
+    if (dm && !dm.hidden) closeDemo();
   }
 
   function mark(v) {
@@ -124,6 +126,55 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && modal && !modal.hidden) closeVideo();
   });
+
+  /* ── 시연 영상 창 (자작 원격조종 리모컨 실기 시연) ────────── */
+  var demoModal = document.getElementById('ck-demo-modal');
+  var demoVideo = document.getElementById('ck-demo-video');
+  var demoClose = document.getElementById('ck-demo-close');
+  var demoBtns = [
+    document.getElementById('ck-demo-btn'),
+    document.getElementById('ck-demo-card')
+  ];
+  var demoLastFocus = null;
+
+  function openDemo() {
+    if (!demoModal || !demoVideo) return;
+    demoLastFocus = document.activeElement;
+    demoModal.hidden = false;
+    root.classList.add('ck-modal-open');
+    try { demoVideo.load(); } catch (e) { /* 그래도 열린다 */ }
+    var p = demoVideo.play();
+    if (p && p.catch) p.catch(function () { /* 자동 재생이 막히면 단추로 재생 */ });
+    if (demoClose) demoClose.focus();
+  }
+
+  function closeDemo() {
+    if (!demoModal) return;
+    demoModal.hidden = true;
+    root.classList.remove('ck-modal-open');
+    if (demoVideo) {
+      try { demoVideo.pause(); } catch (e) { /* 이미 멈춤 */ }
+    }
+    if (demoLastFocus && demoLastFocus.focus) demoLastFocus.focus();
+  }
+
+  for (var di = 0; di < demoBtns.length; di++) {
+    if (demoBtns[di]) demoBtns[di].addEventListener('click', openDemo);
+  }
+  if (demoClose) demoClose.addEventListener('click', closeDemo);
+  if (demoModal) {
+    demoModal.addEventListener('click', function (e) {
+      if (e.target === demoModal) closeDemo();
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && demoModal && !demoModal.hidden) closeDemo();
+  });
+  if (demoVideo) {
+    demoVideo.addEventListener('ended', function () {
+      try { demoVideo.pause(); } catch (e) { /* 끝남 */ }
+    });
+  }
 
   /* ── 조종석 시계 (KST · UTC) ──────────────────────────── */
   var kstEl = document.getElementById('ck-clock-kst');
