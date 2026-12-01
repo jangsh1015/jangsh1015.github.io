@@ -3869,16 +3869,17 @@ html[lang="zh"] body { word-break: normal; }
 /* ── 기능 버튼 패널 ──────────────────────────────────────── */
 .ck-panel {
   position: relative;
-  padding: 10px 10px 14px;
+  padding: 12px 11px 15px;
   border-radius: 18px;
-  border: 1px solid rgba(255, 255, 255, 0.075);
+  border: 1px solid rgba(56, 189, 248, 0.24);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0) 30%),
-    linear-gradient(180deg, #151d2a 0%, #0d131c 55%, #0a0e15 100%);
+    radial-gradient(125% 80% at 50% 0%, rgba(56, 189, 248, 0.11), rgba(56, 189, 248, 0) 62%),
+    linear-gradient(180deg, #0b1424 0%, #070d19 58%, #060b14 100%);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.7),
-    0 16px 34px rgba(0, 0, 0, 0.45);
+    inset 0 -1px 0 rgba(0, 0, 0, 0.78),
+    0 0 24px rgba(56, 189, 248, 0.13),
+    0 18px 36px rgba(0, 0, 0, 0.52);
 }
 .ck-screw {
   position: absolute;
@@ -3903,7 +3904,8 @@ html[lang="zh"] body { word-break: normal; }
   font-family: var(--mono);
   font-size: 8.5px;
   letter-spacing: 0.26em;
-  color: rgba(136, 146, 176, 0.85);
+  color: rgba(158, 206, 238, 0.78);
+  text-shadow: 0 0 10px rgba(56, 189, 248, 0.35);
 }
 .ck-panel-meta {
   display: inline-flex;
@@ -3928,62 +3930,74 @@ html[lang="zh"] body { word-break: normal; }
   gap: 13px 10px;
 }
 
-/* 실물 키캡 */
+/* 실물 키캡 — 컬러 LED 네온 베젤 (시안 1) */
 .ck-btn {
-  --led: #7fd8ff;
+  --kc: #38bdf8;
+  --kc-rgb: 56, 189, 248;
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   justify-content: center;
-  gap: 1px;
-  min-height: 92px;
-  padding: 17px 12px 13px;
-  border-radius: 13px;
-  border: 1px solid rgba(255, 255, 255, 0.085);
+  gap: 7px;
+  min-height: 108px;
+  padding: 22px 11px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(var(--kc-rgb), 0.45);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 24%, rgba(255, 255, 255, 0) 58%),
-    linear-gradient(180deg, #313c50 0%, #1d2534 44%, #131922 80%, #0e131a 100%);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.015) 38%, rgba(0, 0, 0, 0.16) 100%),
+    linear-gradient(180deg, rgba(11, 20, 36, 0.97) 0%, rgba(6, 11, 20, 0.99) 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.26),
-    inset 0 -4px 8px rgba(0, 0, 0, 0.5),
-    0 5px 0 #04070c,
-    0 9px 15px rgba(0, 0, 0, 0.45);
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    inset 0 0 24px rgba(var(--kc-rgb), 0.13),
+    0 0 15px rgba(var(--kc-rgb), 0.15),
+    0 5px 0 #04070e,
+    0 9px 16px rgba(0, 0, 0, 0.5);
   color: var(--ink);
-  text-align: left;
+  text-align: center;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 0.09s ease, box-shadow 0.09s ease, filter 0.15s ease;
+  transition: transform 0.09s ease, box-shadow 0.09s ease, filter 0.15s ease, border-color 0.15s ease;
 }
+/* 상단 중앙 컬러 LED 스트립 */
 .ck-btn::before {
   content: '';
   position: absolute;
-  inset: 5px;
-  border-radius: 9px;
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56%;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
   pointer-events: none;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.008) 45%, rgba(0, 0, 0, 0.14) 100%);
+  background: var(--kc);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.07),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.35);
+    0 0 12px var(--kc),
+    0 0 22px rgba(var(--kc-rgb), 0.55);
+  opacity: 0.95;
 }
-.ck-btn:hover { filter: brightness(1.09); }
-.ck-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.ck-btn:hover {
+  filter: brightness(1.08);
+  border-color: rgba(var(--kc-rgb), 0.72);
+}
+.ck-btn:focus-visible { outline: 2px solid var(--kc); outline-offset: 3px; }
 .ck-btn:active {
   transform: translateY(4px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    inset 0 3px 10px rgba(0, 0, 0, 0.7),
-    0 1px 0 #04070c,
-    0 3px 6px rgba(0, 0, 0, 0.4);
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 3px 12px rgba(0, 0, 0, 0.72),
+    inset 0 0 22px rgba(var(--kc-rgb), 0.16),
+    0 1px 0 #04070e,
+    0 3px 7px rgba(0, 0, 0, 0.42);
   filter: brightness(0.97);
 }
-.ck-btn[data-view="radio"] { --led: #7fd8ff; }
-.ck-btn[data-view="logbook"] { --led: #6ef0a8; }
-.ck-btn[data-view="story"] { --led: #b9a8ff; }
-.ck-btn[data-view="projects"] { --led: #ffd9a0; }
-.ck-btn[data-view="gallery"] { --led: #ff9ecb; }
-.ck-btn[data-view="song"] { --led: #8fb8ff; }
+.ck-btn[data-view="radio"]    { --kc: #38bdf8; --kc-rgb: 56, 189, 248; }
+.ck-btn[data-view="logbook"]  { --kc: #34d399; --kc-rgb: 52, 211, 153; }
+.ck-btn[data-view="story"]    { --kc: #a78bfa; --kc-rgb: 167, 139, 250; }
+.ck-btn[data-view="projects"] { --kc: #fbbf24; --kc-rgb: 251, 191, 36; }
+.ck-btn[data-view="gallery"]  { --kc: #fb7185; --kc-rgb: 251, 113, 133; }
+.ck-btn[data-view="song"]     { --kc: #2dd4bf; --kc-rgb: 45, 212, 191; }
 
 .ck-btn-no {
   position: absolute;
@@ -3991,8 +4005,10 @@ html[lang="zh"] body { word-break: normal; }
   left: 10px;
   font-family: var(--mono);
   font-size: 9px;
+  font-weight: 700;
   letter-spacing: 0.12em;
-  color: rgba(136, 146, 176, 0.8);
+  color: rgba(var(--kc-rgb), 0.85);
+  text-shadow: 0 0 8px rgba(var(--kc-rgb), 0.5);
 }
 .ck-btn-led {
   position: absolute;
@@ -4001,16 +4017,17 @@ html[lang="zh"] body { word-break: normal; }
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--led);
-  opacity: 0.22;
-  box-shadow: inset 0 0 2px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(0, 0, 0, 0.35);
+  background: var(--kc);
+  box-shadow: 0 0 7px var(--kc), 0 0 14px rgba(var(--kc-rgb), 0.6);
   transition: opacity 0.2s, box-shadow 0.2s;
 }
+/* 큰 그림 — 버튼 가운데 */
 .ck-btn-ico {
-  font-size: 21px;
-  line-height: 1.1;
-  margin-bottom: 1px;
-  filter: saturate(0.95);
+  display: block;
+  flex: none;
+  font-size: 50px;
+  line-height: 1;
+  filter: drop-shadow(0 3px 7px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 12px rgba(var(--kc-rgb), 0.35)) saturate(1.06);
 }
 .ck-btn-name {
   font-size: 15px;
@@ -4020,7 +4037,7 @@ html[lang="zh"] body { word-break: normal; }
   white-space: nowrap;
   font-weight: 700;
   letter-spacing: -0.02em;
-  line-height: 1.3;
+  line-height: 1.25;
 }
 .ck-btn-sub {
   max-width: 100%;
@@ -4030,27 +4047,26 @@ html[lang="zh"] body { word-break: normal; }
   font-size: 9px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ink-dim);
+  color: rgba(178, 190, 214, 0.82);
   white-space: nowrap;
 }
 .ck-btn.is-on {
-  border-color: rgba(127, 216, 255, 0.26);
+  border-color: rgba(var(--kc-rgb), 0.9);
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.05) 24%, rgba(255, 255, 255, 0) 58%),
-    linear-gradient(180deg, #3a4760 0%, #232d3f 44%, #17202c 80%, #111823 100%);
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.02) 38%, rgba(0, 0, 0, 0.16) 100%),
+    linear-gradient(180deg, rgba(var(--kc-rgb), 0.16) 0%, rgba(8, 14, 26, 0.98) 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.3),
-    inset 0 -4px 8px rgba(0, 0, 0, 0.5),
-    0 5px 0 #04070c,
-    0 9px 15px rgba(0, 0, 0, 0.45),
-    0 0 18px rgba(127, 216, 255, 0.1);
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 26px rgba(var(--kc-rgb), 0.22),
+    0 0 20px rgba(var(--kc-rgb), 0.35),
+    0 5px 0 #04070e,
+    0 9px 16px rgba(0, 0, 0, 0.5);
 }
 .ck-btn.is-on .ck-btn-led {
-  opacity: 1;
-  box-shadow: 0 0 6px var(--led), 0 0 15px var(--led);
+  box-shadow: 0 0 8px var(--kc), 0 0 18px var(--kc), 0 0 30px rgba(var(--kc-rgb), 0.55);
 }
 .ck-btn.is-on .ck-btn-name { color: #fff; }
-.ck-btn.is-on .ck-btn-sub { color: var(--led); }
+.ck-btn.is-on .ck-btn-sub { color: var(--kc); }
 
 /* ── 보조 실물 단추 (APK · 영상 · QRZ) ─────────────────────── */
 .ck-aux {
@@ -4067,27 +4083,30 @@ html[lang="zh"] body { word-break: normal; }
   min-height: 38px;
   padding: 8px 6px;
   border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.085);
-  background: linear-gradient(180deg, #242e3e 0%, #141b25 70%, #0f151d 100%);
+  border: 1px solid rgba(56, 189, 248, 0.26);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.01) 45%, rgba(0, 0, 0, 0.2) 100%),
+    linear-gradient(180deg, #101b2c 0%, #0a1220 70%, #080e18 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    0 3px 0 #04070c,
-    0 5px 9px rgba(0, 0, 0, 0.32);
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 0 14px rgba(56, 189, 248, 0.08),
+    0 5px 0 #04070e,
+    0 8px 14px rgba(0, 0, 0, 0.42);
   font-family: var(--sans);
   font-size: 11px;
   font-weight: 600;
-  color: var(--ink-soft);
+  color: #d7e4f3;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: transform 0.09s ease, box-shadow 0.09s ease, filter 0.15s ease;
+  transition: transform 0.09s ease, box-shadow 0.09s ease, filter 0.15s ease, border-color 0.15s ease;
 }
-.ck-mini:hover { filter: brightness(1.12); color: #fff; }
+.ck-mini:hover { filter: brightness(1.12); color: #fff; border-color: rgba(56, 189, 248, 0.45); }
 .ck-mini:active {
-  transform: translateY(3px);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 1px 0 #04070c;
+  transform: translateY(4px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), inset 0 3px 8px rgba(0, 0, 0, 0.6), 0 1px 0 #04070e;
 }
 .ck-mini:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
 .ck-mini em {
@@ -4095,9 +4114,9 @@ html[lang="zh"] body { word-break: normal; }
   font-family: var(--mono);
   font-size: 8.5px;
   letter-spacing: 0.08em;
-  color: var(--ink-dim);
+  color: rgba(136, 176, 208, 0.9);
 }
-.ck-mini-ico { font-size: 10.5px; opacity: 0.9; }
+.ck-mini-ico { font-size: 11px; color: #7fd8ff; opacity: 0.95; text-shadow: 0 0 8px rgba(127, 216, 255, 0.5); }
 
 .ck-side-foot {
   margin: 0;
@@ -4270,8 +4289,8 @@ html.ck-modal-open { overflow: hidden; }
     min-height: 0;
     grid-auto-rows: 1fr;
   }
-  .ck-btn { min-height: 0; padding: 16px 11px 11px; }
-  .ck-btn-ico { font-size: 19px; }
+  .ck-btn { min-height: 0; padding: 20px 9px 15px; gap: 7px; }
+  .ck-btn-ico { font-size: 48px; }
   .ck-btn-name { font-size: 14.5px; }
   .ck-aux { min-height: 38px; }
   .ck-mini { font-size: 10.5px; padding: 7px 4px; }
@@ -4286,6 +4305,8 @@ html.ck-modal-open { overflow: hidden; }
 @media (max-width: 380px) {
   .ck-id-photo { width: 48px; height: 48px; }
   .ck-id-lead { display: none; }
+  .ck-btn { padding: 18px 8px 12px; gap: 5px; }
+  .ck-btn-ico { font-size: 42px; }
   .ck-btn-name { font-size: 13.5px; }
   .ck-btn-sub { font-size: 8.5px; }
 }
@@ -4312,6 +4333,8 @@ html.ck-modal-open { overflow: hidden; }
   .ck-id-photo { width: 66px; height: 66px; }
   .ck-id-name { font-size: 21px; }
   .ck-btn { min-height: 108px; }
+  .ck-btn-ico { font-size: 38px; }
+  .ck-btn-name { font-size: 15px; }
   .ck-grid { grid-auto-rows: minmax(0, 128px); align-content: space-between; }
   .ck-aux { margin-top: auto; }
   .ck-side-foot { margin-top: 2px; }
@@ -4329,6 +4352,7 @@ html.ck-modal-open { overflow: hidden; }
   .ck-shell { grid-template-columns: 324px minmax(0, 1fr); }
   .ck-side-inner { padding: 18px 16px 16px; }
   .ck-btn { min-height: 98px; }
+  .ck-btn-ico { font-size: 34px; }
   .ck-grid { grid-auto-rows: minmax(0, 112px); gap: 11px 8px; }
   .ck-btn-name { font-size: 14px; }
   .ck-btn-sub { font-size: 8.5px; }
@@ -4390,17 +4414,15 @@ html.ck-modal-open { overflow: hidden; }
   .ck-plate { display: none; }
 }
 
-/* 키캡 윗면 하이라이트 — 실물 버튼의 모서리 빛 */
+/* 키캡 내부 유리광 — 베젤 안쪽 상단 빛 */
 .ck-btn::after {
   content: '';
   position: absolute;
-  left: 8px;
-  right: 8px;
-  top: 3px;
-  height: 1px;
-  border-radius: 1px;
+  inset: 3px 3px auto;
+  height: 42%;
+  border-radius: 11px 11px 0 0;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0));
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0));
 }
 
 /* ── 태블릿(600~900px) — 가운데로 모은 조종석 ─────────────── */
@@ -4420,7 +4442,7 @@ html.ck-modal-open { overflow: hidden; }
   .ck-id-lead { font-size: 13.5px; }
   .ck-panel { flex: 0 0 auto; }
   .ck-grid { grid-auto-rows: minmax(0, 132px); }
-  .ck-btn-ico { font-size: 25px; }
+  .ck-btn-ico { font-size: 46px; }
   .ck-btn-name { font-size: 17px; }
   .ck-btn-sub { font-size: 10px; }
   .ck-mini { font-size: 12px; min-height: 44px; }
