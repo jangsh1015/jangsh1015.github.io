@@ -49,7 +49,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=65">
+<link rel="stylesheet" href="assets/style.css?v=66">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
@@ -250,29 +250,78 @@
         </article>
       </div>
 
-      <figure class="glass radio-demo">
-        <div class="radio-demo-head">
-          <span class="radio-demo-kicker"><i class="radio-demo-dot" aria-hidden="true"></i>LIVE DEMO<span class="radio-demo-sep" aria-hidden="true">·</span>00:16</span>
-          <span class="radio-demo-meta mono">7.074 MHz · QRP 5W</span>
-        </div>
-        <div class="radio-demo-frame">
-          <video controls playsinline preload="metadata"
-                 poster="assets/remote-demo-poster.jpg?v=2" width="1192" height="682"
-                 aria-label="자작 원격조종 리모컨 실기 시연 — 아이폰 리모컨으로 갤럭시 S10의 FT8CN KR과 Icom IC-705를 실시간 연동 (16초)"
-                 data-i18n-aria="demo.videoAria">
-            <source src="assets/remote-demo.mp4?v=1" type="video/mp4">
-            실기 시연 영상을 재생할 수 없는 브라우저입니다.
-          </video>
-        </div>
-        <figcaption class="radio-demo-cap">
-          <p class="radio-demo-title" data-i18n="demo.cardTitle">자작 원격조종 리모컨 실기 시연</p>
-          <p class="radio-demo-desc" data-i18n="demo.cardDesc">아이폰 리모컨 하나로 갤럭시 S10의 FT8CN KR과 Icom IC-705를 묶어 책상 위에서 그대로 운용하는 16초 장면입니다.</p>
-          <button class="radio-demo-more" id="ck-video-btn" type="button" aria-haspopup="dialog" aria-controls="ck-video-modal">
-            <span class="radio-demo-more-ico" aria-hidden="true">▶</span>
-            <span data-i18n="demo.more">FT8CN KR 소개 영상 (45초)</span>
-          </button>
-        </figcaption>
-      </figure>
+      <div class="radio-demo-set">
+        <figure class="glass radio-demo">
+          <div class="radio-demo-head">
+            <span class="radio-demo-kicker"><i class="radio-demo-dot" aria-hidden="true"></i><span class="rd-no" data-i18n="demo.no1">① 책상 시연</span><span class="radio-demo-sep" aria-hidden="true">·</span>00:16</span>
+            <span class="radio-demo-meta mono">7.074 MHz · QRP 5W</span>
+          </div>
+          <div class="radio-demo-frame">
+            <video controls playsinline preload="metadata"
+                   poster="assets/remote-demo-poster.jpg?v=2" width="1192" height="682"
+                   aria-label="자작 원격조종 리모컨 실기 시연 — 아이폰 리모컨으로 갤럭시 S10의 FT8CN KR과 Icom IC-705를 실시간 연동 (16초)"
+                   data-i18n-aria="demo.videoAria">
+              <source src="assets/remote-demo.mp4?v=1" type="video/mp4">
+              실기 시연 영상을 재생할 수 없는 브라우저입니다.
+            </video>
+          </div>
+          <figcaption class="radio-demo-cap">
+            <p class="radio-demo-title" data-i18n="demo.cardTitle">① 자작 원격조종 리모컨 · 책상 시연 (16초)</p>
+            <p class="radio-demo-desc" data-i18n="demo.cardDesc">아이폰 리모컨 하나로 갤럭시 S10의 FT8CN KR과 Icom IC-705를 묶어 책상 위에서 그대로 운용하는 16초 장면입니다.</p>
+            <button class="radio-demo-more" id="ck-video-btn" type="button" aria-haspopup="dialog" aria-controls="ck-video-modal">
+              <span class="radio-demo-more-ico" aria-hidden="true">▶</span>
+              <span data-i18n="demo.more">FT8CN KR 소개 영상 (45초)</span>
+            </button>
+          </figcaption>
+        </figure>
+
+        <figure class="glass radio-demo rd2">
+          <div class="radio-demo-head">
+            <span class="radio-demo-kicker"><i class="radio-demo-dot" aria-hidden="true"></i><span class="rd-no" data-i18n="demo2.no">② 조종석 실기</span><span class="radio-demo-sep" aria-hidden="true">·</span>00:40</span>
+            <span class="radio-demo-meta mono">7.074 MHz · FT8 · QRP</span>
+          </div>
+          <div class="rd2-body">
+            <div class="rd2-media">
+              <div class="rd2-phone">
+                <video controls playsinline preload="metadata"
+                       poster="assets/remote-live-v2-poster.jpg?v=1" width="540" height="1172"
+                       aria-label="조종석 실기 동작 전체 시연 — 자작 아이폰 리모컨으로 Icom IC-705의 FT8 밴드를 QRP로 운용하는 40초"
+                       data-i18n-aria="demo2.videoAria">
+                  <source src="assets/remote-live-v2.mp4?v=1" type="video/mp4">
+                  실기 시연 영상을 재생할 수 없는 브라우저입니다.
+                </video>
+              </div>
+              <p class="rd2-note" data-i18n="demo2.note">조작은 모두 아이폰 안에서 — 무전기와 갤럭시 S10은 책상 위에 그대로 있습니다.</p>
+            </div>
+            <div class="rd2-side">
+              <p class="radio-demo-title" data-i18n="demo2.title">② 조종석 실기 동작 전체 시연 (40초)</p>
+              <p class="radio-demo-desc" data-i18n="demo2.desc">아이폰 리모컨 하나로 조종석 화면을 40초 동안 그대로 움직인 장면입니다. 전파를 쏘고, 빈자리를 찾아 옮겨 앉고, 받은 신호를 모스로 읽어 내는 과정이 한 번에 담겼습니다.</p>
+              <ul class="rd2-feats">
+                <li>
+                  <span class="rd2-k" aria-hidden="true">01</span>
+                  <h4 data-i18n="demo2.f1h">상대가 어디에 있는지 바로 보입니다</h4>
+                  <p data-i18n="demo2.f1p">내 신호를 받아 준 상대의 콜사인 옆에 국기와 나라 · 도시 · 거리가 실시간으로 붙습니다. 영상에서는 <b>중국 · 베이징 · 930 km</b> — 5W 신호가 어디까지 닿았는지가 숫자로 보입니다. 아래 최근 수신 목록도 국기로 정리돼 하루 동안 어느 나라에서 잡혔는지가 한눈에 남습니다.</p>
+                </li>
+                <li>
+                  <span class="rd2-k" aria-hidden="true">02</span>
+                  <h4 data-i18n="demo2.f2h">전투기 계기판을 닮은 SWR · PWR · ALC</h4>
+                  <p data-i18n="demo2.f2p">안테나가 전파를 잘 받아 주는지(<b>SWR</b>), 내보내는 힘(<b>PWR</b>), 신호가 뭉개지지 않는지(<b>ALC</b>)를 LED 막대로 보여 줍니다. 안테나가 딱 맞으면 <b>SWR 1.0</b>에 파란불이 켜지고, 조율이 어긋나면 색과 숫자가 달라져 초보자도 지금 상태가 좋은지 바로 알아볼 수 있습니다.</p>
+                </li>
+                <li>
+                  <span class="rd2-k" aria-hidden="true">03</span>
+                  <h4 data-i18n="demo2.f3h">자리를 비워도 알아서 CQ를 부릅니다</h4>
+                  <p data-i18n="demo2.f3p"><b>1회 CQ</b>는 정한 횟수(1~5회)만큼, <b>연속</b> · <b>10분</b> · <b>30분</b> · <b>간헐 ×2</b>는 정한 간격으로 다시 부릅니다. 이미 누가 쓰는 자리면 <b>빈자리 자동 피하기</b>가 겹치지 않는 주파수로 옮겨 앉고(영상에서는 1925 Hz → 2400 Hz), <b>TUNE</b>은 안테나를 알아서 맞춥니다. 설정 창에서 켜고 끄기만 하면 됩니다.</p>
+                </li>
+                <li>
+                  <span class="rd2-k" aria-hidden="true">04</span>
+                  <h4 data-i18n="demo2.f4h">물결 위에서 주파수를 손끝으로, 모스는 눈으로</h4>
+                  <p data-i18n="demo2.f4p">실시간 <b>워터폴</b>에서 신호가 어느 자리에 있는지 보고, <b>AF</b>(받는 소리 크기)와 <b>VOL</b>을 ±1 · ±50 단위로 미세하게 맞춥니다. 맨 아래 <b>CW 학습</b> 카드에는 방금 들은 콜사인의 모스부호가 한 글자씩 떠서, 귀로만 듣던 신호를 눈으로 따라 읽으며 익힐 수 있습니다.</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </figure>
+      </div>
 
       <article class="glass qrp-note">
         <div class="qrp-head">
@@ -2852,10 +2901,10 @@
   }
 })();
 </script>
-<script src="assets/i18n-en.js?v=52"></script>
-<script src="assets/i18n-ja.js?v=52"></script>
-<script src="assets/i18n-zh.js?v=52"></script>
-<script src="assets/i18n-ru.js?v=52"></script>
+<script src="assets/i18n-en.js?v=53"></script>
+<script src="assets/i18n-ja.js?v=53"></script>
+<script src="assets/i18n-zh.js?v=53"></script>
+<script src="assets/i18n-ru.js?v=53"></script>
 <script src="assets/i18n.js?v=7"></script>
 <script src="assets/qrz-confirmed.js?v=1"></script>
 <script src="assets/logbook.js?v=2"></script>
