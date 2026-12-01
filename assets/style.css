@@ -1345,6 +1345,95 @@ a { color: inherit; text-decoration: none; }
 }
 .project-kft8 .project-credit a { color: var(--cyan); }
 
+/* ── SkyWave FT8 (개발 중 · 미리보기만) ───────────────────── */
+
+.project-skywave {
+  border-color: rgba(160, 205, 255, 0.26);
+  background-image: linear-gradient(165deg, rgba(120, 170, 255, 0.06), rgba(80, 60, 170, 0.05));
+}
+.project-skywave .project-icon {
+  border-color: rgba(160, 205, 255, 0.3);
+  background: linear-gradient(160deg, rgba(140, 200, 255, 0.16), rgba(70, 70, 190, 0.08));
+}
+.project-skywave .project-badge {
+  color: #dbeeff;
+  border-color: rgba(160, 205, 255, 0.42);
+  background: rgba(140, 200, 255, 0.1);
+}
+.skywave-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 16px 0 4px;
+}
+.skywave-preview img {
+  display: block;
+  width: 100%;
+  max-width: 250px;
+  height: auto;
+  border-radius: 20px;
+  border: 1px solid rgba(160, 205, 255, 0.26);
+  background: #04060d;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.5);
+}
+.skywave-preview figcaption {
+  margin-top: 9px;
+  max-width: 340px;
+  text-align: center;
+  font-size: 12.4px;
+  line-height: 1.6;
+  color: var(--ink-dim);
+}
+.skywave-points {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.skywave-points li {
+  position: relative;
+  padding-left: 17px;
+  font-size: 13.6px;
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+.skywave-points li::before {
+  content: '';
+  position: absolute;
+  left: 2px;
+  top: 9px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(160, 205, 255, 0.8);
+}
+.skywave-points b { color: #e8f3ff; font-weight: 700; }
+.project-skywave .project-tags li.is-dev {
+  color: #dbeeff;
+  border-color: rgba(160, 205, 255, 0.36);
+  background: rgba(140, 200, 255, 0.08);
+}
+.skywave-note {
+  margin-top: 14px;
+  padding: 11px 13px 12px;
+  border-radius: 13px;
+  border: 1px solid rgba(160, 205, 255, 0.24);
+  background: rgba(140, 200, 255, 0.055);
+}
+.skywave-note p {
+  margin: 0;
+  font-size: 12.6px;
+  line-height: 1.72;
+  color: var(--ink-soft);
+}
+@media (max-width: 560px) {
+  .skywave-points li { font-size: 13.1px; }
+  .skywave-note { padding: 10px 11px 11px; }
+  .skywave-note p { font-size: 12.1px; }
+  .skywave-preview img { max-width: 210px; }
+}
+
 /* ── 개인 전용관 (비공개 · 이메일 요청) ──────────────────── */
 
 .project-lab {
