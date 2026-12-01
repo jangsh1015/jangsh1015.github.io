@@ -53,7 +53,7 @@
   'pm.aria': 'Open the large profile photo and a short introduction',
   'pm.kicker': 'Amateur radio · Chuncheon PM37',
   'pm.intro': 'I send radio waves from Chuncheon and record the universe and the everyday. With one transceiver that fits in a bag and a single antenna, I enjoy QRP FT8 at 5 W or less, and I write “Starlight Signals” every dawn. When I need a tool, I build it myself.',
-  'pm.t1': 'Amateur radio DS2YTO · Class 3',
+  'pm.t1': 'Amateur radio DS2YTO',
   'pm.t2': 'Chuncheon · PM37',
   'pm.t3': 'QRP 5 W or less · FT8',
   'pm.t4': '“Starlight Signals”, written daily',
