@@ -30,7 +30,7 @@
   'hero.jump4': 'Music',
   'hero.btnProjects': 'See the apps I built',
   'hero.tagQrp': 'QRP · 5 W or less',
-  'hero.foot': 'Starlight and radio waves, the little everyday',
+  'hero.foot': 'Program & Idea by Seokhoon Jang',
   'hero.portraitCap': 'A portrait from 10 years ago',
   'hero.leadShort': 'I send out radio waves from Chuncheon and record the universe and the everyday.',
   'ck.aria': 'Cockpit — choose a section',

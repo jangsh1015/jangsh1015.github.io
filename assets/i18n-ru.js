@@ -29,7 +29,7 @@
   'hero.jump4': 'Музыка',
   'hero.btnProjects': 'Мои приложения',
   'hero.tagQrp': 'QRP · до 5 Вт',
-  'hero.foot': 'Звёздный свет и радиоволны, маленькие будни',
+  'hero.foot': 'Program & Idea by Seokhoon Jang',
   'hero.portraitCap': 'Портрет 10-летней давности',
   'hero.leadShort': 'Из Чхунчхона я посылаю в эфир радиоволны и записываю вселенную и повседневность.',
   'ck.aria': 'Пульт — выберите раздел',

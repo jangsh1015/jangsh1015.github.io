@@ -29,7 +29,7 @@
   'hero.jump4': '音乐',
   'hero.btnProjects': '看看我做的应用',
   'hero.tagQrp': 'QRP · 5W 以下',
-  'hero.foot': '星光与电波，小小的日常',
+  'hero.foot': 'Program & Idea by Seokhoon Jang',
   'hero.portraitCap': '十年前，年轻时的肖像',
   'hero.leadShort': '在春川发射电波，记录宇宙与日常。',
   'ck.aria': '仪表台 — 选择栏目',

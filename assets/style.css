@@ -4096,11 +4096,14 @@ html[lang="zh"] body { word-break: normal; }
   margin: 0;
   text-align: center;
   font-family: var(--mono);
-  font-size: 9px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
+  font-size: 8.5px;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  white-space: nowrap;
   color: rgba(136, 146, 176, 0.6);
 }
+.ck-side-foot .ck-foot-sep { margin: 0 0.35em; color: rgba(136, 146, 176, 0.4); }
+.ck-side-foot b { font-weight: 400; color: rgba(178, 190, 214, 0.78); }
 
 /* ── 뷰 바 (작은 화면에서만 ← 홈) ─────────────────────────── */
 .ck-viewbar {
