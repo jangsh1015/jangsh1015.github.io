@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" data-view="home">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -49,7 +49,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=60">
+<link rel="stylesheet" href="assets/style.css?v=61">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
@@ -67,13 +67,7 @@
       <span class="brand-text" data-i18n="brand">장석훈<em>DS2YTO</em></span>
     </a>
     <div class="nav-right">
-      <nav class="nav-links" aria-label="주요 섹션" data-i18n-aria="nav.aria">
-        <a href="#radio" data-i18n="nav.radio">무선</a>
-        <a href="#logbook" data-i18n="nav.logbook">로그북</a>
-        <a href="#story" data-i18n="nav.story">별빛교신</a>
-        <a href="#projects" data-i18n="nav.projects">프로젝트</a>
-        <a href="#gallery" data-i18n="nav.gallery">갤러리</a>
-      </nav>
+      <span class="nav-status" aria-hidden="true"><i class="nav-status-led"></i>PM37</span>
       <div class="lang" id="lang">
         <button class="lang-btn" id="lang-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="언어 선택" data-i18n-aria="lang.aria">
           <span class="lang-globe" aria-hidden="true">🌐</span>
@@ -93,102 +87,120 @@
 </header>
 
 <main id="main">
-  <section class="hero" id="top">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="hero-kicker">
-          <span class="hero-live" aria-hidden="true"></span>
-          DS2YTO <span class="ksep" aria-hidden="true">/</span> Chuncheon, Korea <span class="ksep" aria-hidden="true">/</span> PM37
+  <div class="ck-shell">
+    <aside class="ck-side" id="top" aria-label="조종석 · 기능 선택" data-i18n-aria="ck.aria">
+      <div class="ck-side-inner">
+
+        <div class="ck-id">
+          <div class="ck-id-photo">
+            <img src="assets/portrait.jpg?v=2" width="880" height="880" alt="장석훈 프로필 사진">
+          </div>
+          <div class="ck-id-text">
+            <p class="ck-id-kicker"><span class="ck-live" aria-hidden="true"></span> DS2YTO <span class="ksep" aria-hidden="true">/</span> PM37</p>
+            <h1 class="ck-id-name">장석훈<span class="ck-id-en">Seokhoon Jang</span></h1>
+            <p class="ck-id-lead" data-i18n="hero.leadShort">춘천에서 전파를 쏘고, 우주와 일상을 기록합니다.</p>
+          </div>
+        </div>
+
+        <p class="ck-id-tags">
+          <span class="ck-tag" data-i18n="hero.tagQrp">QRP · 5W 이하</span>
+          <span class="ck-tag">FT8</span>
+          <span class="ck-id-cap" data-i18n="hero.portraitCap">10년 전, 젊은 날의 초상</span>
         </p>
 
-        <h1 class="hero-title">
-          <span class="hero-name">장석훈</span>
-          <span class="hero-sign">
-            <span class="hero-call">DS2YTO</span>
-            <span class="hero-en">Seokhoon&nbsp;Jang</span>
-          </span>
-        </h1>
+        <div class="ck-panel">
+          <span class="ck-screw ck-screw-a" aria-hidden="true"></span>
+          <span class="ck-screw ck-screw-b" aria-hidden="true"></span>
+          <span class="ck-screw ck-screw-c" aria-hidden="true"></span>
+          <span class="ck-screw ck-screw-d" aria-hidden="true"></span>
+          <div class="ck-panel-head">
+            <span class="ck-panel-title">FUNCTION SELECT</span>
+            <span class="ck-panel-meta"><i class="ck-led" aria-hidden="true"></i>PM37</span>
+          </div>
+          <nav class="ck-grid" aria-label="주요 섹션" data-i18n-aria="ck.navAria">
+            <a class="ck-btn" href="#radio" data-view="radio">
+              <span class="ck-btn-no">01</span>
+              <span class="ck-btn-led" aria-hidden="true"></span>
+              <span class="ck-btn-ico" aria-hidden="true">📻</span>
+              <span class="ck-btn-name" data-i18n="ck.radio">무선</span>
+              <span class="ck-btn-sub" data-i18n="ck.radioSub">장비 · FT8</span>
+            </a>
+            <a class="ck-btn" href="#logbook" data-view="logbook">
+              <span class="ck-btn-no">02</span>
+              <span class="ck-btn-led" aria-hidden="true"></span>
+              <span class="ck-btn-ico" aria-hidden="true">📊</span>
+              <span class="ck-btn-name" data-i18n="ck.logbook">교신 일지</span>
+              <span class="ck-btn-sub" data-i18n="ck.logbookSub">실시간 기록</span>
+            </a>
+            <a class="ck-btn" href="#story" data-view="story">
+              <span class="ck-btn-no">03</span>
+              <span class="ck-btn-led" aria-hidden="true"></span>
+              <span class="ck-btn-ico" aria-hidden="true">🌌</span>
+              <span class="ck-btn-name" data-i18n="ck.story">별빛교신</span>
+              <span class="ck-btn-sub" data-i18n="ck.storySub">1~11화</span>
+            </a>
+            <a class="ck-btn" href="#projects" data-view="projects">
+              <span class="ck-btn-no">04</span>
+              <span class="ck-btn-led" aria-hidden="true"></span>
+              <span class="ck-btn-ico" aria-hidden="true">🛠️</span>
+              <span class="ck-btn-name" data-i18n="ck.projects">프로젝트</span>
+              <span class="ck-btn-sub" data-i18n="ck.projectsSub">웹앱 8종</span>
+            </a>
+            <a class="ck-btn" href="#gallery" data-view="gallery">
+              <span class="ck-btn-no">05</span>
+              <span class="ck-btn-led" aria-hidden="true"></span>
+              <span class="ck-btn-ico" aria-hidden="true">🖼️</span>
+              <span class="ck-btn-name" data-i18n="ck.gallery">갤러리</span>
+              <span class="ck-btn-sub" data-i18n="ck.gallerySub">사진 15장</span>
+            </a>
+            <a class="ck-btn" href="#song" data-view="song">
+              <span class="ck-btn-no">06</span>
+              <span class="ck-btn-led" aria-hidden="true"></span>
+              <span class="ck-btn-ico" aria-hidden="true">🎵</span>
+              <span class="ck-btn-name" data-i18n="ck.music">음악</span>
+              <span class="ck-btn-sub" data-i18n="ck.musicSub">노래 12곡</span>
+            </a>
+          </nav>
+        </div>
 
-        <p class="lead"><span class="lead-a" data-i18n="hero.leadA">춘천에서 전파를 쏘고, 우주와 일상을 기록하며,</span> <span class="lead-b" data-i18n="hero.leadB">필요한 도구를 직접 만들어 씁니다.</span></p>
+        <div class="ck-plate" aria-hidden="true">
+          <div class="ck-plate-item">
+            <span class="ck-plate-k">KST</span>
+            <span class="ck-plate-v" id="ck-clock-kst">--:--</span>
+          </div>
+          <span class="ck-plate-mid">CHUNCHEON<br>PM37</span>
+          <div class="ck-plate-item ck-plate-utc">
+            <span class="ck-plate-k">UTC</span>
+            <span class="ck-plate-v" id="ck-clock-utc">--:--</span>
+          </div>
+        </div>
 
-        <figure class="hero-showcase">
-          <video class="hero-showcase-vid" controls playsinline preload="metadata"
-                 poster="assets/video/ds2yto-remote-poster.jpg" width="1280" height="720"
-                 aria-label="FT8CN KR 자작 원격 조종 리모컨 소개 영상 — 1층 책상 위 자동국과 밖에서 5G로 원격 조종, CW 점·선 학습 (약 45초)"
-                 data-i18n-aria="hero.showAria">
-            <source src="assets/video/ds2yto-remote-showcase.mp4" type="video/mp4">
-          </video>
-          <figcaption class="hero-showcase-cap">
-            <p class="hero-showcase-title" data-i18n="hero.showTitle">FT8CN KR · 자작 원격 조종 리모컨 (개인 연구용 · 공개용 아님)</p>
-            <p class="hero-showcase-desc" data-i18n="hero.showDesc">자동차 안이든 밖에서든 심심할 때 5G로 교신 현황을 보고, 교신 성공 음성 알림에 CW 점·선 학습, 빈자리 자동 찾기까지 — 바쁜 일상 속에서도 무선 취미를 재밌게 즐기려고 이것저것 만들어 보고 있습니다.</p>
-          </figcaption>
-        </figure>
+        <div class="ck-aux">
+          <a class="ck-mini ck-mini-app" href="https://github.com/jangsh1015/charge-Public-/releases/download/v0.93-kr1.1/FT8CN_KR.apk" data-dl="ft8cn_kr17"
+             aria-label="FT8CN KR 안드로이드 APK 다운로드 — v0.93-kr1.1 단순 안정판 · 22MB" data-i18n-aria="hero.appAria">
+            <span class="ck-mini-ico" aria-hidden="true">📱</span><span>FT8CN KR <em>APK</em></span>
+          </a>
+          <button class="ck-mini" id="ck-video-btn" type="button" aria-haspopup="dialog" aria-controls="ck-video-modal">
+            <span class="ck-mini-ico" aria-hidden="true">▶</span><span data-i18n="ck.video">소개 영상</span>
+          </button>
+          <a class="ck-mini" href="https://www.qrz.com/db/DS2YTO" target="_blank" rel="noopener">
+            <span class="ck-mini-ico" aria-hidden="true">↗</span><span>QRZ</span>
+          </a>
+        </div>
 
-        <a class="hero-app" href="https://github.com/jangsh1015/charge-Public-/releases/download/v0.93-kr1.1/FT8CN_KR.apk" data-dl="ft8cn_kr17"
-           aria-label="FT8CN KR 안드로이드 APK 다운로드 — 원작 FT8CN 0.93 에 한글화·간헐 CQ·ICOM Wi-Fi 연결 안정화만 담은 단순 안정판 (v0.93-kr1.1 · 22MB)" data-i18n-aria="hero.appAria">
-          <span class="hero-app-ico" aria-hidden="true">📱</span>
-          <span class="hero-app-body">
-            <span class="hero-app-title" data-i18n="hero.appTitle">FT8CN KR <span class="hero-app-tag">한국어·다국어</span> — 안드로이드 FT8</span>
-            <span class="hero-app-sub" data-i18n="hero.appSub">v0.93-kr1.1 단순 안정판 · 한·영·중 UI 자동 · APK 22MB</span>
-            <span class="hero-app-credit" data-i18n="hero.appCredit">수정·배포 <b>DS2YTO</b></span>
-            <span class="hero-app-note" data-i18n="hero.appNote">설치할 때 '출처를 알 수 없는 앱' 허용 1회</span>
-          </span>
-          <span class="hero-app-btn">
-            <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M12 4v10m0 0 4-4m-4 4-4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span data-i18n="hero.appBtn">APK 다운로드</span>
-          </span>
+        <p class="ck-side-foot" data-i18n="hero.foot">별빛과 전파, 소소한 일상</p>
+      </div>
+    </aside>
+
+    <div class="ck-main" id="ck-main">
+      <div class="ck-viewbar">
+        <a class="ck-back" href="#top">
+          <span class="ck-back-ico" aria-hidden="true">←</span>
+          <span data-i18n="ck.back">홈 · 계기판</span>
         </a>
-
-        <nav class="hero-jump" aria-label="섹션 바로가기" data-i18n-aria="hero.jumpAria">
-          <a class="jump" href="#radio">
-            <span class="jump-ico" aria-hidden="true">📡</span>
-            <span data-i18n="hero.jump1">아마추어무선</span>
-          </a>
-          <a class="jump" href="#story">
-            <span class="jump-ico" aria-hidden="true">🌌</span>
-            <span data-i18n="hero.jump2">별빛교신</span>
-          </a>
-          <a class="jump" href="#projects">
-            <span class="jump-ico" aria-hidden="true">📱</span>
-            <span data-i18n="hero.jump3">직접 만든 웹앱</span>
-          </a>
-          <a class="jump" href="#song">
-            <span class="jump-ico" aria-hidden="true">🎵</span>
-            <span data-i18n="hero.jump4">음악</span>
-          </a>
-        </nav>
+        <span class="ck-view-name mono" id="ck-view-name">COCKPIT</span>
+        <span class="ck-viewbar-led" aria-hidden="true"></span>
       </div>
-
-      <div class="hero-visual">
-        <div class="orbit" aria-hidden="true">
-          <span class="orbit-ring ring-a"></span>
-          <span class="orbit-ring ring-b"></span>
-          <span class="orbit-ring ring-c"></span>
-          <span class="orbit-dot dot-a"></span>
-          <span class="orbit-dot dot-b"></span>
-        </div>
-        <div class="portrait-frame">
-          <img src="assets/portrait.jpg?v=2" width="880" height="880" alt="장석훈 프로필 사진">
-        </div>
-        <div class="portrait-badge">
-          <span class="dot" aria-hidden="true"></span>
-          QRZ · DS2YTO
-        </div>
-        <p class="portrait-cap" data-i18n="hero.portraitCap">10년 전, 젊은 날의 초상</p>
-        <span class="hero-tag tag-qrp" data-i18n="hero.tagQrp">QRP · 5W 이하</span>
-        <span class="hero-tag tag-mode">FT8</span>
-      </div>
-    </div>
-
-    <div class="wrap hero-foot">
-      <p class="hero-foot-text" data-i18n="hero.foot">별빛과 전파, 소소한 일상</p>
-      <span class="hero-foot-rule" aria-hidden="true"></span>
-      <div class="scroll-hint" aria-hidden="true">
-        <span>scroll</span>
-        <span class="line"></span>
-      </div>
-    </div>
-  </section>
 
   <section class="section" id="radio">
     <div class="wrap">
@@ -1645,7 +1657,27 @@
     </div>
   </section>
 
+    </div>
+  </div>
 </main>
+
+<div class="ck-modal" id="ck-video-modal" role="dialog" aria-modal="true" aria-labelledby="ck-video-title" hidden>
+  <div class="ck-modal-card">
+    <div class="ck-modal-head">
+      <p class="ck-modal-title" id="ck-video-title" data-i18n="hero.showTitle">FT8CN KR · 자작 원격 조종 리모컨 (개인 연구용 · 공개용 아님)</p>
+      <button class="ck-modal-close" id="ck-video-close" type="button" aria-label="닫기" data-i18n-aria="ck.close">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <video class="ck-modal-video" id="ck-video" controls playsinline preload="none"
+           poster="assets/video/ds2yto-remote-poster.jpg" width="1280" height="720"
+           aria-label="FT8CN KR 자작 원격 조종 리모컨 소개 영상 — 1층 책상 위 자동국과 밖에서 5G로 원격 조종, CW 점·선 학습 (약 45초)"
+           data-i18n-aria="hero.showAria">
+      <source src="assets/video/ds2yto-remote-showcase.mp4" type="video/mp4">
+    </video>
+    <p class="ck-modal-desc" data-i18n="hero.showDesc">자동차 안이든 밖에서든 심심할 때 5G로 교신 현황을 보고, 교신 성공 음성 알림에 CW 점·선 학습, 빈자리 자동 찾기까지 — 바쁜 일상 속에서도 무선 취미를 재밌게 즐기려고 이것저것 만들어 보고 있습니다.</p>
+  </div>
+</div>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="사진 크게 보기" data-i18n-aria="lb.aria" hidden>
   <button class="lightbox-btn lightbox-close" type="button" aria-label="사진 크게 보기 닫기" data-i18n-aria="lb.close">
@@ -2682,13 +2714,14 @@
   }
 })();
 </script>
-<script src="assets/i18n-en.js?v=46"></script>
-<script src="assets/i18n-ja.js?v=46"></script>
-<script src="assets/i18n-zh.js?v=46"></script>
-<script src="assets/i18n-ru.js?v=46"></script>
+<script src="assets/i18n-en.js?v=47"></script>
+<script src="assets/i18n-ja.js?v=47"></script>
+<script src="assets/i18n-zh.js?v=47"></script>
+<script src="assets/i18n-ru.js?v=47"></script>
 <script src="assets/i18n.js?v=7"></script>
 <script src="assets/qrz-confirmed.js?v=1"></script>
 <script src="assets/logbook.js?v=2"></script>
+<script src="assets/cockpit.js?v=1"></script>
 <script>
   /* 김종환 〈존재의 이유〉 1~8 — 번호를 누르면 위 플레이어가 그 곡으로 바뀐다 */
   (function () {
