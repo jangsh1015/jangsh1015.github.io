@@ -83,6 +83,7 @@
   'demo3.title': '③ FT8 and FM radio on one screen (59 s)',
   'demo3.desc': 'Waterfall and decode list on 40 m at 7.074 MHz, a quick switch to FM 93.700 MHz to hear a broadcast, then straight back to 7.074 MHz to call BH9BGW (Taiyuan, China · 1,580 km) and transmit — one minute.',
   'demo3.note': 'Recorded straight from the iPhone screen; every tap happens in the hand.',
+  'demo3.yt': 'Watch on YouTube',
   'demo3.videoAria': 'FT8 and FM radio on one screen — running the Icom IC-705 remotely from an iPhone, switching between 7.074 MHz FT8 and 93.700 MHz FM (59 seconds)',
   'demo3.f1h': 'Waves and the decode list on 40 m',
   'demo3.f1p': 'On the 7.074 MHz <b>waterfall</b> the transmit spot (1525 Hz) is marked with a red line, and the <b>recent 100 decodes</b> below stack up with flag and signal level. The <b>SWR · PWR · ALC</b> gauges above show the antenna and transmit state as it is.',

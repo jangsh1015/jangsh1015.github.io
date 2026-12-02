@@ -4695,6 +4695,7 @@ html.ck-modal-open { overflow: hidden; }
   color: var(--ink-soft);
 }
 .rd2-feats b { font-weight: 700; color: #d5f1ff; }
+.rd3 .radio-demo-more { text-decoration: none; }
 
 @media (max-width: 900px) {
   .rd2 .rd2-body { grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 18px 20px; }
