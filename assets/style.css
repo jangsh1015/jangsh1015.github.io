@@ -4602,9 +4602,9 @@ html.ck-modal-open { overflow: hidden; }
 .radio-demo-more:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
 .radio-demo-more-ico { font-size: 9px; color: #7fd8ff; }
 
-/* ══ 01 무선 · 시연 2부 (2026-12-01) ══════════════════════════════════
-   책상 시연 ① 아래에 조종석 실기 40초 ② 를 붙였다. 세로 화면이라
-   폰 테두리 안에 넣고, 오른쪽에 기능 설명 네 가지를 두 폭으로 나눠 앉힌다. */
+/* ══ 01 무선 · 시연 카드 ══════════════════════════════════════════════
+   책상 시연 ①(가로) 아래에 59초 세로 시연 ② 를 붙였다. 세로 화면이라
+   폰 테두리 안에 넣고, 오른쪽에 기능 설명 세 가지를 두 폭으로 나눠 앉힌다. */
 
 .radio-demo-set {
   display: grid;
@@ -4695,7 +4695,7 @@ html.ck-modal-open { overflow: hidden; }
   color: var(--ink-soft);
 }
 .rd2-feats b { font-weight: 700; color: #d5f1ff; }
-.rd3 .radio-demo-more { text-decoration: none; }
+a.radio-demo-more { text-decoration: none; }
 
 @media (max-width: 900px) {
   .rd2 .rd2-body { grid-template-columns: minmax(0, 280px) minmax(0, 1fr); gap: 18px 20px; }
