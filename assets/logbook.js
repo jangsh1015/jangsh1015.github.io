@@ -44,10 +44,11 @@
     'log.rank': '교신 {n}회',
     'log.search': '콜사인 · 국가 · 도시 검색',
     'log.badgeNew': '첫 교신',
-    'log.badgeAgain': '재교신',
+    'log.badgeNth': '{n}회째',
+    'log.badgeNthTitle': '같은 콜사인과 {n}번째 교신',
     'log.badgeConf': 'QRZ ✓',
     'log.badgeUnconf': '미컨펌',
-    'log.badgeNote': '첫 교신은 그 콜사인과 처음 만난 기록, 재교신은 다시 만난 기록입니다. QRZ ✓는 상대가 QRZ.com 로그북에서 확인해 준 건, 미컨펌은 아직 확인이 오지 않은 건입니다.'
+    'log.badgeNote': '첫 교신은 그 콜사인과 처음 만난 기록이고, 2회째·3회째는 같은 콜사인과 두 번째, 세 번째로 다시 교신한 기록입니다. QRZ ✓는 상대가 QRZ.com 로그북에서 확인해 준 건, 미컨펌은 아직 확인이 오지 않은 건입니다.'
   };
 
   function lang() {
@@ -59,6 +60,23 @@
     var l = lang();
     if (l !== 'ko' && d[l] && typeof d[l][key] === 'string') return d[l][key];
     return KO[key] != null ? KO[key] : key;
+  }
+
+  /* ── N회째 배지 문구 ───────────────────────────────────
+     · 2회째·3회째처럼 그 콜사인과 몇 번째 교신인지 적는다.
+     · 영어는 서수(2nd · 3rd · 4th · 11th)를 따로 만들어 {o}에 넣고,
+       나머지 언어는 {n} 자리에 숫자를 그대로 넣는다. */
+  function ordinalEn(n) {
+    var m = n % 100;
+    if (m >= 11 && m <= 13) return n + 'th';
+    var d = n % 10;
+    return n + (d === 1 ? 'st' : d === 2 ? 'nd' : d === 3 ? 'rd' : 'th');
+  }
+
+  function nthBadge(n) {
+    return String(t('log.badgeNth'))
+      .replace('{n}', n)
+      .replace('{o}', ordinalEn(n));
   }
 
   /* ── QRZ 컨펌 (assets/qrz-confirmed.js) ─────────────────
@@ -296,7 +314,7 @@
     state.live = live;
     state.total = state.qsos.length;
 
-    /* 첫 교신/재교신 — 오래된 기록부터 세어 그 콜사인의 몇 번째 교신인지 적어 둔다. */
+    /* 첫 교신/N회째 — 오래된 기록부터 세어 그 콜사인의 몇 번째 교신인지(_n)를 적어 둔다. */
     apiDay = {};
     var asc = state.qsos.slice().sort(function (a, b) {
       return (a.date + a.time).localeCompare(b.date + b.time);
@@ -332,7 +350,7 @@
       return;
     }
     var s = document.createElement('script');
-    s.src = 'assets/logbook-seed.js?v=1';
+    s.src = 'assets/logbook-seed.js?v=2';
     s.onload = function () {
       if (window.__LOGBOOK_SEED) adopt(window.__LOGBOOK_SEED.slice(), false);
       else showError();
@@ -433,11 +451,14 @@
         var place = [countryName(q.ctry, q.call), cityOf(q.grid)].filter(Boolean).join(' · ');
         var rst = (q.rs || q.rr) ? ((q.rs || '–') + ' / ' + (q.rr || '–')) : '–';
         var km = q.km ? tidy(q.km) + ' km' : (q.grid || '–');
-        var again = (q._n || 1) > 1;
+        var nth = q._n || 1;
         var conf = qrzConfirmed(q);
+        var nthTag = nth > 1
+          ? '<span class="log-tag log-tag-nth" title="'
+            + t('log.badgeNthTitle').replace('{n}', nth) + '">' + nthBadge(nth) + '</span>'
+          : '<span class="log-tag log-tag-new">' + t('log.badgeNew') + '</span>';
         var tags = '<span class="log-tags">'
-          + '<span class="log-tag ' + (again ? 'log-tag-again' : 'log-tag-new') + '">'
-          + t(again ? 'log.badgeAgain' : 'log.badgeNew') + '</span>'
+          + nthTag
           + '<span class="log-tag ' + (conf ? 'log-tag-conf' : 'log-tag-unconf') + '">'
           + t(conf ? 'log.badgeConf' : 'log.badgeUnconf') + '</span>'
           + '</span>';
