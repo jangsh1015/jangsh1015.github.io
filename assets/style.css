@@ -4997,3 +4997,28 @@ a.radio-demo-more { text-decoration: none; }
   .ck-btn-name { font-size: 14px; }
   .ck-grid { grid-auto-rows: minmax(0, 100px); gap: 9px 10px; }
 }
+
+/* ══ 05 갤러리 · 밤의 섀크룸 영상 (2026-12-03) ═══════════════════════════
+   사진 트랙 위에 15초 영상 한 편을 앉혔다. 무선 섹션의 시연 카드와 같은
+   틀(.radio-demo)을 그대로 쓰고, 사진 목록과 붙어 보이도록 위아래 간격만 줄인다. */
+
+.gallery-film {
+  margin: 4px 0 20px;
+}
+.gallery-film .radio-demo-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #04060d;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.42);
+}
+.gallery-film .radio-demo-frame video {
+  border: 0;
+  border-radius: 0;
+  aspect-ratio: 16 / 9;
+}
+
+@media (max-width: 760px) {
+  .gallery-film { margin: 2px 0 16px; padding: 9px 9px 11px; }
+  .gallery-film .radio-demo-head { margin: 0 2px 8px; }
+}
