@@ -44,7 +44,7 @@
   'ck.projects': 'Projects',
   'ck.projectsSub': '8 projects',
   'ck.gallery': 'Gallery',
-  'ck.gallerySub': '17 photos',
+  'ck.gallerySub': '19 photos',
   'ck.music': 'Music',
   'ck.musicSub': '15 songs',
   'ck.back': 'Home · Cockpit',
@@ -343,8 +343,8 @@
   'proj.note': 'The FT8CN KR APK, the radio toolbox, the ham radio helper, the CW trainer and Five and a Half are free for anyone to use; the timetable and the charging log are for internal use, so only those who know the password can see inside.',
 
   'gal.h2': 'The little everyday · <span class="mono">Gallery</span>',
-  'gal.desc': 'A night in front of the radio, a lake under a pouring Milky Way, a few balls on a billiard table. And a neighbour met on 15 m at dawn today, a tidy SWR curve on 20 m, a contact screen that flew in from Nauru in the South Pacific, the call sign sticker I keep on my rigs, a terminal pushing Gentoo Linux up, a lab screen that grades faint signals and tunes its decoder to the antenna at hand, a radio desk with two rigs in the newly arranged shack, the FT8 screen on my iPhone, a glass of carrot juice on the desk every morning. Swipe the photos sideways; tap one to see it large.',
-  'gal.hint': '<span class="mono">↔</span> swipe sideways · <span class="mono">17</span> photos',
+  'gal.desc': 'A night in front of the radio, a lake under a pouring Milky Way, a few balls on a billiard table. And a neighbour met on 15 m at dawn today, a tidy SWR curve on 20 m, a contact screen that flew in from Nauru in the South Pacific, the call sign sticker I keep on my rigs, a terminal pushing Gentoo Linux up, a lab screen that grades faint signals and tunes its decoder to the antenna at hand, a radio desk with two rigs in the newly arranged shack, the FT8 screen on my iPhone, a glass of carrot juice on the desk every morning. And the FT8 cockpit I built myself — the only one of its kind — with the contact-made badge that rose on its screen. Swipe the photos sideways; tap one to see it large.',
+  'gal.hint': '<span class="mono">↔</span> swipe sideways · <span class="mono">19</span> photos',
   'gal.note': 'The photos are those I left on KakaoStory’s “Starlight Letters,” FT8 contact screens I shot myself at the shack, and one drawing I have kept in my heart for a long time.',
   'gal.btn': 'Browse KakaoStory',
   'film.no': '① night shack',
@@ -394,6 +394,16 @@
   'gal.17.cap': 'Under the desk lamp the IC-705 sits on 7.074.00 and the IC-2730A below it on 146.600. The Galaxy S10 on its stand draws the FT8 waterfall, while a fireplace video plays on the tablet.',
   'gal.17.long': 'The shack room, shot again at night. The IC-705 on its tripod is set to 7.074.00 and the IC-2730A beneath it to 146.600. The Galaxy S10 on the stand draws the FT8 waterfall, and the tablet beside it plays a video of a room with a fireplace. In front is the grey-and-orange mechanical keyboard, and on the floor to the right the power supply that feeds both radios is in the frame too.',
   'gal.17.date': '2026.12.03 · night shack room',
+
+  'gal.18.title': 'Contact made! · Sendai, Japan · 1,230 km',
+  'gal.18.cap': 'A “Contact made!” badge rose on my own FT8 cockpit, opened from the iPhone. JN7JPK, 1,230 km away in Sendai, Japan — today’s catch on 40 m.',
+  'gal.18.long': 'The FT8 program I built and keep tuning tells me itself when a contact is finished. On 4 December 2026 at 21:04:30 UTC, on 40 m, I traded reports with JN7JPK in Sendai, Japan, across 1,230 km. The RST I sent was -5 and the one I received was -17. In the middle of the screen the “Contact made!” badge and one unconfirmed contact, and beneath it a single Confirm button. There were nights of building it again, fixing it, testing it again, just to see this one badge.',
+  'gal.18.date': '2026.12.04 · 40 m FT8 · my own remote control',
+
+  'gal.19.title': 'My own FT8 cockpit · 7.074 MHz',
+  'gal.19.cap': 'The one and only FT8 program of my own. Frequency, SWR, power, scope, waterfall, recent decodes and what my own signal is hearing — all on one screen.',
+  'gal.19.long': 'My FT8 cockpit, opened from the iPhone in my room. On 40 m at 7.074 MHz, SWR 1.4, power 100% and ALC 23% stand on one line, and below them run the scope and waterfall, the last 100 decodes and the record of what my own signal is hearing. I took the original open-source program and rebuilt it to fit my own hands and my own antenna. Rather than using a screen someone else made as it stands, changing it a line at a time and making it mine — that is the amateur’s spirit of challenge, carried on with the only program of its kind in the world. At the very bottom of the screen “Program & Idea by 장석훈” sits small.',
+  'gal.19.date': '2026.12.04 · 40 m · my own program',
 
   'song.h2': 'Today’s song · <span class="mono">seven tracks</span>',
   'song.desc': 'Seven songs are set out here. Lee Chan-won’s <strong>“Seasonal Ties (時節因緣)”</strong>, Third Base’s <strong>“Shaken (진동)”</strong>, Cha Ji-yeon’s <strong>“Where Are You (Feat. Lim Jae-beom)”</strong>, <strong>“She Taught Me To Yodel”</strong> by the Ukrainian girl Sofia Shkidchenko, two songs of an autumn in Portofino — <strong>“Dolce Ricordo a Portofino”</strong> and <strong>“La Melodia d’Autunno a Portofino”</strong>, and a Milan night after the rain, <strong>“Sussurri a Milano, Ti Amo”</strong>. Press play and the video streams right here.',
