@@ -342,6 +342,7 @@
   'gal.btn': 'Browse KakaoStory',
   'gal.1.title': 'Under the desk lamp · the radio desk at night',
   'gal.1.cap': 'Looking up at the night desk from below. The IC-705 is on 7.074.00, with the FT8 waterfall on the Galaxy S10 and the fireplace video on the tablet side by side.',
+  'gal.1.date': '2026.12.03 · night shack room',
   'gal.2.title': 'A glass of carrot juice from the Angel',
   'gal.2.cap': 'Carrot juice freshly pressed with the Angel juicer, with a drop of olive oil. My small health ritual, drunk with an astronomy film playing.',
   'gal.3.title': 'A neighbour met over the air (15 m FT8)',
