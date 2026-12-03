@@ -39,7 +39,7 @@
     'log.empty': '찾는 기록이 없습니다.',
     'log.allBands': '전체',
     'log.page': '{n} / {m}',
-    'log.note': 'RST는 내가 보낸 값 / 상대가 보낸 값(dB)입니다. FT8은 숫자가 작을수록 약한 신호이고, 0에 가까울수록 강한 신호입니다. 시각은 한국 시간(KST)입니다.',
+    'log.note': 'RST는 내가 보낸 값 / 상대가 보낸 값(dB)입니다. FT8은 숫자가 작을수록 약한 신호이고, 0에 가까울수록 강한 신호입니다. 출력은 그 교신을 할 때 무전기에 걸려 있던 송신 출력(W)입니다. 시각은 한국 시간(KST)입니다.',
     'log.over': '가장 최근',
     'log.rank': '교신 {n}회',
     'log.search': '콜사인 · 국가 · 도시 검색',
@@ -48,7 +48,8 @@
     'log.badgeNthTitle': '같은 콜사인과 {n}번째 교신',
     'log.badgeConf': 'QRZ ✓',
     'log.badgeUnconf': '미컨펌',
-    'log.badgeNote': '첫 교신은 그 콜사인과 처음 만난 기록이고, 2회째·3회째는 같은 콜사인과 두 번째, 세 번째로 다시 교신한 기록입니다. QRZ ✓는 상대가 QRZ.com 로그북에서 확인해 준 건, 미컨펌은 아직 확인이 오지 않은 건입니다.'
+    'log.badgeNote': '첫 교신은 그 콜사인과 처음 만난 기록이고, 2회째·3회째는 같은 콜사인과 두 번째, 세 번째로 다시 교신한 기록입니다. QRZ ✓는 상대가 QRZ.com 로그북에서 확인해 준 건, 미컨펌은 아직 확인이 오지 않은 건입니다.',
+    'log.colPwr': '출력'
   };
 
   function lang() {
@@ -350,7 +351,7 @@
       return;
     }
     var s = document.createElement('script');
-    s.src = 'assets/logbook-seed.js?v=2';
+    s.src = 'assets/logbook-seed.js?v=pwr1203';
     s.onload = function () {
       if (window.__LOGBOOK_SEED) adopt(window.__LOGBOOK_SEED.slice(), false);
       else showError();
@@ -451,6 +452,8 @@
         var place = [countryName(q.ctry, q.call), cityOf(q.grid)].filter(Boolean).join(' · ');
         var rst = (q.rs || q.rr) ? ((q.rs || '–') + ' / ' + (q.rr || '–')) : '–';
         var km = q.km ? tidy(q.km) + ' km' : (q.grid || '–');
+        var pwr = q.pwr ? q.pwr + 'W' : '–';
+        var pwrM = q.pwr ? '<span class="log-pwr log-pwr-m">' + pwr + '</span>' : '';
         var nth = q._n || 1;
         var conf = qrzConfirmed(q);
         var nthTag = nth > 1
@@ -468,8 +471,9 @@
           + '<td class="log-c"><b class="mono">' + q.call + '</b>'
           + tags
           + (place ? '<span class="log-place">' + place + '</span>' : '') + '</td>'
-          + '<td class="log-b"><span class="log-band">' + (q.band || '–') + '</span></td>'
+          + '<td class="log-b"><span class="log-band">' + (q.band || '–') + '</span>' + pwrM + '</td>'
           + '<td class="log-r"><span class="log-rst">' + rst + '</span></td>'
+          + '<td class="log-p"><span class="log-pwr">' + pwr + '</span></td>'
           + '<td class="log-km">' + km + '</td>'
           + '</tr>';
       }

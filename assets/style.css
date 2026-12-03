@@ -3691,6 +3691,16 @@ html[lang="zh"] body { word-break: normal; }
   color: var(--ink-soft);
   white-space: nowrap;
 }
+.log-pwr {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cyan);
+  white-space: nowrap;
+}
+.log-pwr:only-child { font-weight: 600; }
+.log-pwr-m { display: none; }
 .log-km {
   font-family: var(--mono);
   font-size: 12px;
@@ -3793,6 +3803,8 @@ html[lang="zh"] body { word-break: normal; }
   .log-card { padding: 12px 10px 12px; }
   .log-table th, .log-table td { padding: 9px 7px; }
   .log-table th:nth-child(5), .log-table td:nth-child(5) { display: none; }
+  .log-table th:nth-child(6), .log-table td:nth-child(6) { display: none; }
+  .log-pwr-m { display: block; margin-top: 3px; font-size: 10.5px; }
   .log-c b { font-size: 13.5px; }
   .log-foot { flex-direction: column; align-items: stretch; }
   .log-note { flex: 0 0 auto; }
