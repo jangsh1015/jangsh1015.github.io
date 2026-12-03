@@ -385,6 +385,11 @@
 
   'song.h2': 'Песня дня · <span class="mono">семь треков</span>',
   'song.desc': 'Здесь поставлены семь песен. <strong>«Временная связь (時節因緣)»</strong> Ли Чхан-вона, <strong>«Дрожь (Shaken)»</strong> группы Third Base, <strong>«Где же ты (Feat. Лим Джэ-бом)»</strong> Ча Чжи-ён, <strong>«She Taught Me To Yodel»</strong> украинской девочки Софии Шкидченко, две песни об осени в Портофино — <strong>«Dolce Ricordo a Portofino»</strong> и <strong>«La Melodia d’Autunno a Portofino»</strong>, а также песня о миланской ночи после дождя — <strong>«Sussurri a Milano, Ti Amo»</strong>. Нажмите воспроизведение — и видео пойдёт прямо здесь.',
+  'song.kmAria': 'Открыть мою комнату в Kakao Music (745 треков)',
+  'song.kmKicker': 'KAKAO MUSIC · MY MUSIC ROOM',
+  'song.kmTitle': 'Моя комната в Kakao Music <span class="km-room-count">745 треков</span>',
+  'song.kmDesc': 'Саундтрек моей жизни, собранный в одной комнате. Нажмите — и она откроется прямо в приложении Kakao Music.',
+  'song.kmBtn': 'Открыть комнату',
   'song.1credit': 'Видео · официальный клип 1theK (WonderK). Вместо загрузки аудиофайлов я дал ссылку на официальное видео.',
   'song.1h': 'Временная связь <span class="mono">時節因緣</span> <span class="song-artist">Ли Чхан-вон · MBC «Kkondae Intern» OST Part 2 (2020)</span>',
   'song.1q': 'Уходящую связь не хватай<br>приходящую связь не заслоняй<br>как ветер, как вода',

@@ -386,6 +386,11 @@
 
   'song.h2': '今日の歌 · <span class="mono">七曲</span>',
   'song.desc': 'ここに七曲を置いてみます。イ・チャンウォンの<strong>「時節因縁」</strong>、サードベースの<strong>「震動（Shaken）」</strong>、チャ・ジヨンの<strong>「あなたはどこに（Feat. イム・ジェボム）」</strong>、ウクライナの少女ソフィア・シュキドチェンコの<strong>「She Taught Me To Yodel」</strong>、ポルトフィーノの秋を歌った二曲 — <strong>「Dolce Ricordo a Portofino」</strong>と<strong>「La Melodia d’Autunno a Portofino」</strong>、そして雨上がりのミラノの夜を歌った<strong>「Sussurri a Milano, Ti Amo」</strong>。再生ボタンを押せば、そのまま映像が流れます。',
+  'song.kmAria': 'カカオミュージックのマイミュージックルームを開く（745曲）',
+  'song.kmKicker': 'KAKAO MUSIC · MY MUSIC ROOM',
+  'song.kmTitle': 'カカオミュージックのマイミュージックルーム <span class="km-room-count">745曲</span>',
+  'song.kmDesc': '人生のBGMを一つの部屋に集めました。押すとカカオミュージックのアプリですぐに開きます。',
+  'song.kmBtn': 'ルームを開く',
   'song.1credit': '映像 · 1theK（ワンダーケー）公式 MV。音源ファイルを直接上げるかわりに、公式映像にリンクしました。',
   'song.1h': '時節因縁 <span class="mono">時節因緣</span> <span class="song-artist">イ・チャンウォン · MBC「コンデ・インターン」OST Part 2（2020）</span>',
   'song.1q': '去る縁はつかまえないで<br>来る縁はさえぎらないで<br>風のように 水のように',

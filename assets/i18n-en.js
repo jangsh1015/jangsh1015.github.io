@@ -386,6 +386,11 @@
 
   'song.h2': 'Today’s song · <span class="mono">seven tracks</span>',
   'song.desc': 'Seven songs are set out here. Lee Chan-won’s <strong>“Seasonal Ties (時節因緣)”</strong>, Third Base’s <strong>“Shaken (진동)”</strong>, Cha Ji-yeon’s <strong>“Where Are You (Feat. Lim Jae-beom)”</strong>, <strong>“She Taught Me To Yodel”</strong> by the Ukrainian girl Sofia Shkidchenko, two songs of an autumn in Portofino — <strong>“Dolce Ricordo a Portofino”</strong> and <strong>“La Melodia d’Autunno a Portofino”</strong>, and a Milan night after the rain, <strong>“Sussurri a Milano, Ti Amo”</strong>. Press play and the video streams right here.',
+  'song.kmAria': 'Open my Kakao Music room on Kakao Music (745 tracks)',
+  'song.kmKicker': 'KAKAO MUSIC · MY MUSIC ROOM',
+  'song.kmTitle': 'My Kakao Music room <span class="km-room-count">745 tracks</span>',
+  'song.kmDesc': 'The background music of my life, gathered in one room. Tap and it opens right in the Kakao Music app.',
+  'song.kmBtn': 'Open the room',
   'song.1credit': 'Video · official MV by 1theK (WonderK). Instead of uploading audio files, I linked to the official video.',
   'song.1h': 'Seasonal Ties <span class="mono">時節因緣</span> <span class="song-artist">Lee Chan-won · MBC 〈Kkondae Intern〉 OST Part 2 (2020)</span>',
   'song.1q': 'Do not seize a tie that is leaving<br>do not block a tie that is coming<br>like wind, like water',

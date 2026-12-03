@@ -385,6 +385,11 @@
 
   'song.h2': '今天的歌 · <span class="mono">七首</span>',
   'song.desc': '在这里放上七首歌。李灿元的<strong>《时节因缘（時節因緣）》</strong>、Third Base 的<strong>《震动（Shaken）》</strong>、车智妍的<strong>《你在哪里（Feat. 林在范）》</strong>、乌克兰少女索菲亚·什基德琴科的<strong>《She Taught Me To Yodel》</strong>、歌唱波托菲诺之秋的两首 —— <strong>《Dolce Ricordo a Portofino》</strong>与<strong>《La Melodia d’Autunno a Portofino》</strong>，还有雨后米兰之夜的一首<strong>《Sussurri a Milano, Ti Amo》</strong>。按下播放，影片就会在这里流出。',
+  'song.kmAria': '打开我的 Kakao Music 音乐房（745 首）',
+  'song.kmKicker': 'KAKAO MUSIC · MY MUSIC ROOM',
+  'song.kmTitle': '我的 Kakao Music 音乐房 <span class="km-room-count">745 首</span>',
+  'song.kmDesc': '把人生的背景音乐收在一个房间里。点击即可在 Kakao Music 应用中直接打开。',
+  'song.kmBtn': '打开音乐房',
   'song.1credit': '影像 · 1theK（WonderK）官方 MV。没有直接上传音源文件，而是链接到官方影片。',
   'song.1h': '时节因缘 <span class="mono">時節因緣</span> <span class="song-artist">李灿元 · MBC《老顽固实习生》OST Part 2（2020）</span>',
   'song.1q': '去的缘分不要抓<br>来的缘分不要挡<br>如风 如水',
