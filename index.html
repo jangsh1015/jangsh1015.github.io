@@ -3254,11 +3254,11 @@
       folded = false;
       stage.innerHTML = '';
       var frame = document.createElement('iframe');
-      frame.src = 'https://www.youtube-nocookie.com/embed/' + video + '?rel=0&autoplay=1';
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + video + '?rel=0&autoplay=1&playsinline=1';
       frame.title = label(cur.key);
       frame.setAttribute('loading', 'eager');
       frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-      frame.setAttribute('allow', 'accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+      frame.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
       frame.setAttribute('allowfullscreen', '');
       stage.appendChild(frame);
       ytBtn.href = 'https://www.youtube.com/watch?v=' + video;
