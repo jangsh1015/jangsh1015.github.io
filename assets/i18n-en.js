@@ -340,8 +340,8 @@
   'gal.hint': '<span class="mono">↔</span> swipe sideways · <span class="mono">17</span> photos',
   'gal.note': 'The photos are those I left on KakaoStory’s “Starlight Letters,” FT8 contact screens I shot myself at the shack, and one drawing I have kept in my heart for a long time.',
   'gal.btn': 'Browse KakaoStory',
-  'gal.1.title': 'My shack room',
-  'gal.1.cap': 'The Icom IC-705 (7.074 MHz) on its tripod and the FT8 screen on my iPhone. My own little radio room on a small desk.',
+  'gal.1.title': 'Under the desk lamp · the radio desk at night',
+  'gal.1.cap': 'Looking up at the night desk from below. The IC-705 is on 7.074.00, with the FT8 waterfall on the Galaxy S10 and the fireplace video on the tablet side by side.'}, {
   'gal.2.title': 'A glass of carrot juice from the Angel',
   'gal.2.cap': 'Carrot juice freshly pressed with the Angel juicer, with a drop of olive oil. My small health ritual, drunk with an astronomy film playing.',
   'gal.3.title': 'A neighbour met over the air (15 m FT8)',
@@ -378,10 +378,10 @@
   'gal.16.long': 'On a first-floor flat, sending 5 W out from the veranda, a far-off signal that arrives at -22 dB or below sinks under a loud station nearby and simply disappears. This lab feature was built to fish even one more of those out. The app first decodes the big voice — the strong signal — then cleanly subtracts that waveform from the audio, and the small whisper that was hiding behind it surfaces again: that extra sweep is the two-pass signal subtraction. Self-tuning is the other half. The app keeps its own pile of weak-signal WAV files at -22 dB or below, tries several combinations of subtraction passes and thresholds itself, scores them, and applies the values that pull in the most signals on my antenna and noise floor with no false decodes. On the bench it graded 12 WAV files in 5.8 seconds and added one station, taking the count from 38 to 39.',
   'gal.16.date': '2026.11.29 · FT8CN KR · Android tablet',
 
-  'gal.17.title': 'New shack room · IC-705 and Galaxy S10 FT8 station',
-  'gal.17.cap': 'Two radios on one desk. The IC-705 on its tripod sits on 7.074.00 while the Galaxy S10 beside it draws the FT8 waterfall, and the IC-2730A on the right stands by on 145.000 / 146.600.',
-  'gal.17.long': 'The shack room, arranged anew. Two radios on a single desk. The IC-705 on the tripod is set to 7.074.00, and the Galaxy S10 on the stand beside it draws the FT8 waterfall. On the right the IC-2730A stands on 145.000 / 146.600, waiting for the mic. One UGREEN PD hub carries both the charging and the CAT link, which cuts down the cables on the desk, and wherever 5G reaches I can look in on this spot from outside and run it just as it is. An astronomy documentary runs on the tablet behind, with the grey-and-orange mechanical keyboard in front.',
-  'gal.17.date': '2026.11.30 · New shack room',
+  'gal.17.title': 'Night shack room · IC-705 and IC-2730A',
+  'gal.17.cap': 'Under the desk lamp the IC-705 sits on 7.074.00 and the IC-2730A below it on 146.600. The Galaxy S10 on its stand draws the FT8 waterfall, while a fireplace video plays on the tablet.',
+  'gal.17.long': 'The shack room, shot again at night. The IC-705 on its tripod is set to 7.074.00 and the IC-2730A beneath it to 146.600. The Galaxy S10 on the stand draws the FT8 waterfall, and the tablet beside it plays a video of a room with a fireplace. In front is the grey-and-orange mechanical keyboard, and on the floor to the right the power supply that feeds both radios is in the frame too.',
+  'gal.17.date': '2026.12.03 · night shack room',
 
   'song.h2': 'Today’s song · <span class="mono">seven tracks</span>',
   'song.desc': 'Seven songs are set out here. Lee Chan-won’s <strong>“Seasonal Ties (時節因緣)”</strong>, Third Base’s <strong>“Shaken (진동)”</strong>, Cha Ji-yeon’s <strong>“Where Are You (Feat. Lim Jae-beom)”</strong>, <strong>“She Taught Me To Yodel”</strong> by the Ukrainian girl Sofia Shkidchenko, two songs of an autumn in Portofino — <strong>“Dolce Ricordo a Portofino”</strong> and <strong>“La Melodia d’Autunno a Portofino”</strong>, and a Milan night after the rain, <strong>“Sussurri a Milano, Ti Amo”</strong>. Press play and the video streams right here.',
