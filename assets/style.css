@@ -3064,6 +3064,175 @@ html.vs-open { overflow: hidden; }
   .to-top { transition: none; }
 }
 
+/* ── 곡 카드의 [미니 창] 단추 ─────────────────────────────── */
+.song-mini {
+  color: #b6fff2;
+  border: 1px solid rgba(45, 212, 191, 0.42);
+  background:
+    radial-gradient(120% 170% at 0% 0%, rgba(45, 212, 191, 0.2), rgba(45, 212, 191, 0) 62%),
+    rgba(9, 26, 30, 0.55);
+  box-shadow: 0 10px 26px rgba(3, 20, 22, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  font-family: inherit;
+  cursor: pointer;
+}
+.song-mini:hover {
+  border-color: rgba(45, 212, 191, 0.75);
+  background:
+    radial-gradient(120% 170% at 0% 0%, rgba(45, 212, 191, 0.28), rgba(45, 212, 191, 0) 62%),
+    rgba(12, 38, 42, 0.7);
+  transform: translateY(-2px);
+}
+.song-mini:active { transform: translateY(0); }
+.song-mini:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+.song-mini-eq {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  width: 13px;
+  height: 13px;
+}
+.song-mini-eq i {
+  display: block;
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #b6fff2, #2dd4bf 70%, #1a9e91);
+  box-shadow: 0 0 6px rgba(45, 212, 191, 0.6);
+  transform-origin: bottom;
+  animation: kmEq 1.5s ease-in-out infinite;
+}
+.song-mini-eq i:nth-child(1) { animation-delay: -0.18s; }
+.song-mini-eq i:nth-child(2) { animation-delay: -0.6s; }
+.song-mini-eq i:nth-child(3) { animation-delay: -0.95s; }
+
+/* ── 음악 미니 플레이어 (화면에 떠서 따라다니는 작은 재생창) ── */
+.mini-player {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: calc(70px + env(safe-area-inset-bottom));
+  z-index: 88;
+  width: min(302px, calc(100vw - 28px));
+  border-radius: 16px;
+  border: 1px solid rgba(45, 212, 191, 0.3);
+  background:
+    radial-gradient(120% 160% at 0% 0%, rgba(45, 212, 191, 0.17), rgba(45, 212, 191, 0) 60%),
+    rgba(6, 12, 22, 0.9);
+  backdrop-filter: blur(14px) saturate(130%);
+  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 1px rgba(45, 212, 191, 0.05);
+  overflow: hidden;
+  animation: miniIn 0.24s ease both;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+.mini-player[hidden] { display: none; }
+/* 조종석 첫 화면에서는 키캡을 가리지 않게 숨긴다 (소리는 그대로 흐른다) */
+html[data-view="home"] .mini-player {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.mini-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 7px 7px 11px;
+  min-height: 42px;
+}
+.mini-eq {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  width: 12px;
+  height: 12px;
+}
+.mini-eq i {
+  display: block;
+  width: 2px;
+  height: 100%;
+  border-radius: 1px;
+  background: linear-gradient(180deg, #b6fff2, #2dd4bf 70%, #1a9e91);
+  box-shadow: 0 0 6px rgba(45, 212, 191, 0.55);
+  transform-origin: bottom;
+  animation: kmEq 1.6s ease-in-out infinite;
+}
+.mini-eq i:nth-child(1) { animation-delay: -0.15s; }
+.mini-eq i:nth-child(2) { animation-delay: -0.62s; }
+.mini-eq i:nth-child(3) { animation-delay: -0.32s; }
+.mini-eq i:nth-child(4) { animation-delay: -0.88s; }
+.mini-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.4;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mini-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  padding: 0;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink-soft);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.mini-btn .ico { width: 14px; height: 14px; }
+.mini-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.2); }
+.mini-btn:active { transform: scale(0.94); }
+.mini-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.mini-close:hover { color: #ffd7d7; border-color: rgba(255, 148, 148, 0.4); background: rgba(160, 40, 40, 0.3); }
+.mini-player .mini-ico-unfold { display: none; }
+.mini-player.is-folded .mini-ico-fold { display: none; }
+.mini-player.is-folded .mini-ico-unfold { display: block; }
+.mini-stage {
+  max-height: 240px;
+  overflow: hidden;
+  transition: max-height 0.26s ease;
+}
+.mini-player.is-folded .mini-stage { max-height: 0; }
+.mini-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin: 0 7px 7px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+}
+.mini-frame iframe {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+@keyframes miniIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 520px) {
+  .mini-player { width: min(292px, calc(100vw - 28px)); right: 14px; bottom: calc(66px + env(safe-area-inset-bottom)); }
+  .mini-head { padding: 6px 6px 6px 10px; min-height: 40px; }
+  .mini-title { font-size: 12px; }
+  .mini-btn { width: 26px; height: 26px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mini-player { animation: none; }
+  .mini-stage { transition: none; }
+  .mini-eq i, .song-mini-eq i { animation: none; transform: scaleY(0.55); }
+}
+
 #site-copy { cursor: default; -webkit-tap-highlight-color: transparent; }
 
 /* ── footer ───────────────────────────────────────────────── */
