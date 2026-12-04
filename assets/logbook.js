@@ -29,7 +29,7 @@
   };
 
   var PAGE = 20;
-  var state = { qsos: [], total: 0, today: 0, countries: 0, bands: {}, live: false, q: '', band: '', page: 1 };
+  var state = { qsos: [], byCall: {}, openRows: {}, total: 0, today: 0, countries: 0, bands: {}, live: false, q: '', band: '', page: 1 };
 
   /* ── 문구 ─────────────────────────────────────────────── */
   var KO = {
@@ -49,7 +49,13 @@
     'log.badgeConf': 'QRZ ✓',
     'log.badgeUnconf': '미컨펌',
     'log.badgeNote': '첫 교신은 그 콜사인과 처음 만난 기록이고, 2회째·3회째는 같은 콜사인과 두 번째, 세 번째로 다시 교신한 기록입니다. QRZ ✓는 상대가 QRZ.com 로그북에서 확인해 준 건, 미컨펌은 아직 확인이 오지 않은 건입니다.',
-    'log.colPwr': '출력'
+    'log.colPwr': '출력',
+    'log.drawerBtn': '기록 {n}건',
+    'log.drawerAria': '{call} 콜사인과 지금까지 교신한 전체 기록 펼치기',
+    'log.drawerHead': '전체 교신 기록',
+    'log.drawerCount': '교신 {n}회',
+    'log.drawerNow': '현재',
+    'log.drawerNote': '콜사인 옆 [기록 N건]을 누르면, 그 콜사인과 지금까지 교신한 첫 교신부터 최근까지의 기록이 그 줄 아래 작은 서랍으로 펼쳐집니다.'
   };
 
   function lang() {
@@ -320,14 +326,18 @@
     var asc = state.qsos.slice().sort(function (a, b) {
       return (a.date + a.time).localeCompare(b.date + b.time);
     });
-    var seen = {};
+    var seen = {}, byCall = {};
     for (var s = 0; s < asc.length; s++) {
       var qq = asc[s];
       seen[qq.call] = (seen[qq.call] || 0) + 1;
       qq._n = seen[qq.call];
+      /* 같은 콜사인과 교신한 전체 기록 — 서랍에 첫 교신부터 차례로 담아 둔다. */
+      (byCall[qq.call] || (byCall[qq.call] = [])).push(qq);
       var dk = qq.call + '|' + qq.date;
       apiDay[dk] = (apiDay[dk] || 0) + 1;
     }
+    state.byCall = byCall;
+    state.openRows = {};
 
     var bands = {}, countries = {}, today = 0, tk = todayKey();
     for (var i = 0; i < state.qsos.length; i++) {
@@ -375,6 +385,61 @@
         adopt(d.qsos || [], true);
       })
       .catch(fail);
+  }
+
+  /* ── 서랍 (같은 콜사인 전체 기록) ──────────────────────── */
+  function rowKey(q) { return q.call + '|' + q.date + '|' + q.time; }
+
+  function drawerId(q) {
+    return 'log-drawer-' + String(q.call).replace(/[^A-Za-z0-9]/g, '_') + '-' + q.date + q.time;
+  }
+
+  function histOf(call) {
+    return (state.byCall && state.byCall[call]) || [];
+  }
+
+  function drawerHtml(q) {
+    var list = histOf(q.call);
+    if (list.length < 2) return '';
+    var items = '';
+    for (var i = 0; i < list.length; i++) {
+      var h = list[i];
+      var k = kstParts(h.date, h.time);
+      var when = k ? (k.key.replace(/-/g, '.') + ' ' + k.hm) : '–';
+      var rst = (h.rs || h.rr) ? ((h.rs || '–') + ' / ' + (h.rr || '–')) : '–';
+      var nth = h._n || (i + 1);
+      var conf = qrzConfirmed(h);
+      items += '<li class="log-drawer-item' + (h === q ? ' is-now' : '') + '">'
+        + '<span class="log-drawer-nth' + (nth > 1 ? ' is-nth' : '') + '">'
+        + (nth > 1 ? nthBadge(nth) : t('log.badgeNew')) + '</span>'
+        + '<span class="log-drawer-when">' + when + '</span>'
+        + '<span class="log-drawer-band">' + (h.band || '–') + '</span>'
+        + '<span class="log-drawer-rst">' + rst + '</span>'
+        + '<span class="log-drawer-pwr">' + (h.pwr ? h.pwr + 'W' : '–') + '</span>'
+        + '<span class="log-drawer-flags">'
+        + '<span class="log-drawer-conf ' + (conf ? 'is-conf' : 'is-unconf') + '">'
+        + t(conf ? 'log.badgeConf' : 'log.badgeUnconf') + '</span>'
+        + (h === q ? '<span class="log-drawer-now">' + t('log.drawerNow') + '</span>' : '')
+        + '</span></li>';
+    }
+    var open = !!state.openRows[rowKey(q)];
+    return '<tr class="log-drawer-row" id="' + drawerId(q) + '"' + (open ? '' : ' hidden') + '>'
+      + '<td colspan="6"><div class="log-drawer">'
+      + '<p class="log-drawer-head"><b>' + q.call + '</b>'
+      + '<span>' + t('log.drawerHead') + '</span>'
+      + '<span>' + t('log.drawerCount').replace('{n}', list.length) + '</span></p>'
+      + '<ol class="log-drawer-list">' + items + '</ol>'
+      + '</div></td></tr>';
+  }
+
+  function setDrawer(btn, open) {
+    var key = btn.getAttribute('data-key');
+    var row = document.getElementById(btn.getAttribute('aria-controls'));
+    if (open) state.openRows[key] = 1;
+    else delete state.openRows[key];
+    if (row) row.hidden = !open;
+    if (btn.classList) btn.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
 
   /* ── 그리기 ───────────────────────────────────────────── */
@@ -456,6 +521,17 @@
         var pwrM = q.pwr ? '<span class="log-pwr log-pwr-m">' + pwr + '</span>' : '';
         var nth = q._n || 1;
         var conf = qrzConfirmed(q);
+        var hist = histOf(q.call);
+        var open = !!state.openRows[rowKey(q)];
+        var drawerBtn = hist.length > 1
+          ? ' <button class="log-drawer-btn' + (open ? ' is-open' : '') + '" type="button"'
+            + ' data-call="' + q.call + '" data-key="' + rowKey(q) + '"'
+            + ' aria-controls="' + drawerId(q) + '"'
+            + ' aria-expanded="' + (open ? 'true' : 'false') + '"'
+            + ' title="' + t('log.drawerAria').replace('{call}', q.call) + '">'
+            + t('log.drawerBtn').replace('{n}', hist.length)
+            + '<span class="log-drawer-caret" aria-hidden="true"></span></button>'
+          : '';
         var nthTag = nth > 1
           ? '<span class="log-tag log-tag-nth" title="'
             + t('log.badgeNthTitle').replace('{n}', nth) + '">' + nthBadge(nth) + '</span>'
@@ -468,14 +544,15 @@
         html += '<tr>'
           + '<td class="log-t"><span class="log-date">' + (k ? k.md : '–') + '</span> '
           + '<span class="log-time">' + (k ? k.hm : '') + '</span></td>'
-          + '<td class="log-c"><b class="mono">' + q.call + '</b>'
+          + '<td class="log-c"><b class="mono">' + q.call + '</b>' + drawerBtn
           + tags
           + (place ? '<span class="log-place">' + place + '</span>' : '') + '</td>'
           + '<td class="log-b"><span class="log-band">' + (q.band || '–') + '</span>' + pwrM + '</td>'
           + '<td class="log-r"><span class="log-rst">' + rst + '</span></td>'
           + '<td class="log-p"><span class="log-pwr">' + pwr + '</span></td>'
           + '<td class="log-km">' + km + '</td>'
-          + '</tr>';
+          + '</tr>'
+          + drawerHtml(q);
       }
       el.body.innerHTML = html;
     }
@@ -490,7 +567,7 @@
 
     if (el.note) {
       el.note.hidden = false;
-      el.note.textContent = t('log.note') + ' ' + t('log.badgeNote');
+      el.note.textContent = t('log.note') + ' ' + t('log.badgeNote') + ' ' + t('log.drawerNote');
     }
     if (el.stale) {
       el.stale.hidden = !!state.live;
@@ -499,6 +576,20 @@
   }
 
   /* ── 사건 ─────────────────────────────────────────────── */
+  if (el.body) {
+    /* 서랍 단추 — 누르면 그 콜사인의 전체 기록이 줄 아래로 펼쳐지고, 다시 누르면 접힌다. */
+    el.body.addEventListener('click', function (ev) {
+      var node = ev.target;
+      while (node && node !== el.body) {
+        if (node.classList && node.classList.contains('log-drawer-btn')) {
+          setDrawer(node, !state.openRows[node.getAttribute('data-key')]);
+          return;
+        }
+        node = node.parentNode;
+      }
+    });
+  }
+
   if (el.search) {
     var timer = null;
     el.search.addEventListener('input', function () {
