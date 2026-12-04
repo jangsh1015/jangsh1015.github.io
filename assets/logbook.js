@@ -413,6 +413,7 @@
         + '<span class="log-drawer-nth' + (nth > 1 ? ' is-nth' : '') + '">'
         + (nth > 1 ? nthBadge(nth) : t('log.badgeNew')) + '</span>'
         + '<span class="log-drawer-when">' + when + '</span>'
+        + '<span class="log-drawer-sep" aria-hidden="true"></span>'
         + '<span class="log-drawer-band">' + (h.band || '–') + '</span>'
         + '<span class="log-drawer-rst">' + rst + '</span>'
         + '<span class="log-drawer-pwr">' + (h.pwr ? h.pwr + 'W' : '–') + '</span>'
