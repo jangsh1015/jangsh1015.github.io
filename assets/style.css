@@ -5187,8 +5187,8 @@ a.radio-demo-more { text-decoration: none; }
 }
 
 /* ══ 상단 바 BGM 토글 (2026-12-05) ═══════════════════════════════════════
-   ♪ BGM — 쇼팽 에튀드 Op.10 No.3 〈이별의 곡〉을 조용히 깔아 두는 단추.
-   언어 단추와 같은 높이·같은 결로 두고, 켜져 있을 때만 청록 빛과 음파로
+   ♪ BGM — 별빛교신 연재(03 · WRITING)를 읽을 때만 흐르는 조용한 피아노 5곡.
+   03 · WRITING 화면에서만 단추가 보이고, 켜져 있을 때만 청록 빛과 음파로
    살아 있음을 보여 준다. (assets/bgm.js) */
 
 .bgm-btn {
@@ -5212,6 +5212,9 @@ a.radio-demo-more { text-decoration: none; }
 }
 .bgm-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.1); border-color: rgba(127, 216, 255, 0.45); }
 .bgm-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+/* 연재(03 · WRITING) 화면에서만 보인다 */
+html:not([data-view="story"]) .bgm-btn { display: none; }
 
 .bgm-note {
   font-size: 13px;

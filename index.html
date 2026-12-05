@@ -49,7 +49,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=79">
+<link rel="stylesheet" href="assets/style.css?v=80">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
@@ -69,8 +69,8 @@
     <div class="nav-right">
       <span class="nav-status" aria-hidden="true"><i class="nav-status-led"></i>PM37</span>
       <button class="bgm-btn" id="bgm-btn" type="button" aria-pressed="false"
-              aria-label="배경음악 켜기 — 쇼팽 에튀드 Op.10 3번 〈이별의 곡〉" data-i18n-aria="bgm.play"
-              title="쇼팽 · 에튀드 Op.10 No.3 〈이별의 곡〉">
+              aria-label="배경음악 켜기 — 별빛교신 배경음악 5곡" data-i18n-aria="bgm.play"
+              title="별빛교신 배경음악 · 5곡 · 쇼팽 · 에튀드 Op.10 No.3 〈이별의 곡〉">
         <span class="bgm-note" aria-hidden="true">♪</span>
         <span class="bgm-label" aria-hidden="true">BGM</span>
         <span class="bgm-bars" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -93,7 +93,8 @@
   </div>
 </header>
 
-<audio id="bgm-audio" src="assets/bgm-chopin-op10-no3.mp3?v=2" loop preload="metadata"></audio>
+<audio id="bgm-audio" preload="none"></audio>
+<audio id="bgm-audio-b" preload="none"></audio>
 
 <main id="main">
   <div class="ck-shell">
@@ -3209,15 +3210,15 @@
   }
 })();
 </script>
-<script src="assets/i18n-en.js?v=81"></script>
-<script src="assets/i18n-ja.js?v=81"></script>
-<script src="assets/i18n-zh.js?v=81"></script>
-<script src="assets/i18n-ru.js?v=81"></script>
+<script src="assets/i18n-en.js?v=82"></script>
+<script src="assets/i18n-ja.js?v=82"></script>
+<script src="assets/i18n-zh.js?v=82"></script>
+<script src="assets/i18n-ru.js?v=82"></script>
 <script src="assets/i18n.js?v=7"></script>
 <script src="assets/qrz-confirmed.js?v=qrz1204c"></script>
 <script src="assets/logbook.js?v=pwr1207"></script>
 <script src="assets/cockpit.js?v=3"></script>
-<script src="assets/bgm.js?v=1"></script>
+<script src="assets/bgm.js?v=5"></script>
 <script>
   /* 김종환 〈존재의 이유〉 1~8 — 번호를 누르면 위 플레이어가 그 곡으로 바뀐다 */
   (function () {

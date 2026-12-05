@@ -20,6 +20,14 @@
 
   /* JS가 직접 쓰는 문구의 한국어 기본값 (HTML에 없는 것) */
   var JSKO = {
+    'bgm.play': '배경음악 켜기 — 별빛교신 배경음악 5곡',
+    'bgm.pause': '배경음악 끄기 — 별빛교신 배경음악 5곡',
+    'bgm.title': '별빛교신 배경음악 · 5곡',
+    'bgm.t1': '쇼팽 · 에튀드 Op.10 No.3 〈이별의 곡〉',
+    'bgm.t2': '사티 · 짐노페디 1번',
+    'bgm.t3': '드뷔시 · 달빛',
+    'bgm.t4': '쇼팽 · 녹턴 Op.9 No.2',
+    'bgm.t5': '슈만 · 트로이메라이',
     'letters.more': '지난 글 더 보기',
     'letters.less': '접기',
     'letters.moreCount': '({n}편)',
