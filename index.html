@@ -2808,8 +2808,8 @@
 (function () {
   // ── 별빛교신 글 목록 ─────────────────────────────────────
   // · 번호(#6, #7 …) 기준 최신순으로 자동 정렬.
-  // · '번외'처럼 letter-feature를 단 글은 번호와 상관없이 항상 맨 위에 고정하고
-  //   접지 않는다 (방금 올린 글이라 첫 화면에서 바로 보여야 한다).
+  // · '번외'·'메모'처럼 letter-feature를 단 글은 번호와 상관없이 항상 맨 위에 고정하고
+  //   접지 않는다 (방금 올린 글이라 첫 화면에서 바로 보여야 한다). 여럿이면 HTML에 적힌 순서대로.
   // · 번외를 뺀 나머지 중 최신 5편만 보이고, 6편째부터는 '지난 글 더 보기 (N편)'으로 펼친다.
   // · 글이 5편 이하면 버튼이 나타나지 않는다.
   var list = document.getElementById('letters-list');
@@ -2832,6 +2832,8 @@
     .map(function (el, i) { return { el: el, no: letterNo(el), f: isFeatured(el), i: i }; })
     .sort(function (a, b) {
       if (a.f !== b.f) return a.f ? -1 : 1;
+      // 고정 글끼리는 번호와 상관없이 HTML에 적힌 순서를 지킨다 (맨 위에 놓은 글이 먼저)
+      if (a.f) return a.i - b.i;
       return (b.no - a.no) || (a.i - b.i);
     })
     .map(function (x) { list.appendChild(x.el); return x.el; });
