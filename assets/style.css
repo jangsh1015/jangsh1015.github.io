@@ -5185,3 +5185,86 @@ a.radio-demo-more { text-decoration: none; }
   .gallery-film { margin: 2px 0 16px; padding: 9px 9px 11px; }
   .gallery-film .radio-demo-head { margin: 0 2px 8px; }
 }
+
+/* ══ 상단 바 BGM 토글 (2026-12-05) ═══════════════════════════════════════
+   ♪ BGM — 쇼팽 에튀드 Op.10 No.3 〈이별의 곡〉을 조용히 깔아 두는 단추.
+   언어 단추와 같은 높이·같은 결로 두고, 켜져 있을 때만 청록 빛과 음파로
+   살아 있음을 보여 준다. (assets/bgm.js) */
+
+.bgm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 10px 0 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  flex: none;
+  transition: color 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.3s;
+}
+.bgm-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.1); border-color: rgba(127, 216, 255, 0.45); }
+.bgm-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+.bgm-note {
+  font-size: 13px;
+  line-height: 1;
+  transform: translateY(-0.5px);
+  transition: filter 0.3s, opacity 0.3s;
+}
+.bgm-label { display: inline-block; }
+
+.bgm-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 10px; }
+.bgm-bars i {
+  width: 2px;
+  height: 3px;
+  border-radius: 1px;
+  background: currentColor;
+  opacity: 0.4;
+}
+
+.bgm-btn.is-on {
+  color: var(--cyan);
+  border-color: rgba(127, 216, 255, 0.5);
+  background: rgba(127, 216, 255, 0.1);
+  box-shadow: 0 0 0 1px rgba(127, 216, 255, 0.1), 0 0 14px rgba(127, 216, 255, 0.26);
+}
+.bgm-btn.is-on .bgm-note { filter: drop-shadow(0 0 7px rgba(127, 216, 255, 0.85)); }
+.bgm-btn.is-on .bgm-bars i {
+  opacity: 1;
+  background: var(--cyan);
+  animation: bgmBar 1.15s ease-in-out infinite;
+}
+.bgm-btn.is-on .bgm-bars i:nth-child(2) { animation-delay: 0.19s; }
+.bgm-btn.is-on .bgm-bars i:nth-child(3) { animation-delay: 0.38s; }
+
+@keyframes bgmBar {
+  0%, 100% { height: 3px; }
+  50% { height: 10px; }
+}
+
+@media (max-width: 430px) {
+  .bgm-btn { height: 28px; padding: 0 8px 0 7px; gap: 4px; font-size: 10px; letter-spacing: 0.08em; }
+  .bgm-note { font-size: 12px; }
+  .bgm-bars { height: 9px; }
+  @keyframes bgmBar {
+    0%, 100% { height: 3px; }
+    50% { height: 9px; }
+  }
+}
+@media (max-width: 360px) {
+  .bgm-bars { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bgm-btn.is-on .bgm-bars i { animation: none; height: 7px; }
+}
+@media print {
+  .bgm-btn { display: none; }
+}
