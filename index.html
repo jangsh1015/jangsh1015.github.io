@@ -2243,8 +2243,8 @@
       <p class="vstats-dl-head" data-i18n="vstats.privTitle">개인판 (관리자)</p>
       <ul class="vstats-dl-list">
         <li>
-          <span class="vstats-dl-name">FT8CN KR 0.94.4-lab-logbook<span class="vstats-dl-tag" data-i18n="vstats.privTag">비공개</span></span>
-          <a class="vstats-adi" href="https://drive.google.com/file/d/1nRz6TwDTvTPQvzBFGoGvc-NXYC9UjQ-J/view" target="_blank" rel="noopener" data-i18n="vstats.privBtn">개인용 0.94.4 APK (Google Drive 비공개)</a>
+          <span class="vstats-dl-name">FT8CN KR 0.94.45-lab-logbook<span class="vstats-dl-tag" data-i18n="vstats.privTag">비공개</span></span>
+          <a class="vstats-adi" href="https://drive.google.com/file/d/1jZd84jTwgbx09jGvsH-LwiVtC8SwQA3t/view" target="_blank" rel="noopener" data-i18n="vstats.privBtn">개인용 0.94.45 APK (Google Drive 비공개)</a>
         </li>
       </ul>
       <p class="vstats-dl-foot" data-i18n="vstats.privFoot">jangsh1015@gmail.com으로 로그인한 브라우저에서만 열립니다. 파일 공유 권한은 처음 그대로 두었습니다.</p>
@@ -2279,7 +2279,7 @@
           </li>
           <li>
             <span class="vlog-chip is-lab">실험실</span>
-            <span class="vlog-now-body"><b>FT8CN KR 0.94.4-lab-logbook</b> — 개인 전용(비공개, versionCode 27). 원격 관제 <span class="mono">/remote</span> + 자가 튜닝 디코더 <span class="mono">libft8lab</span> + 개인 로그북 자동 전송·대기열이 모두 들어 있습니다. 공개 저장소에서는 브랜치·릴리스와 함께 모두 내렸고, 소스는 개인용으로만 보관합니다.</span>
+            <span class="vlog-now-body"><b>FT8CN KR 0.94.45-lab-logbook</b> — 개인 전용(비공개, versionCode 69). 원격 관제 <span class="mono">/remote</span> + 자가 튜닝 디코더 <span class="mono">libft8lab</span> + 개인 로그북 자동 전송·대기열에 더해, 0.94.45에서 메모리 누수와 포그라운드 서비스 안정화를 반영했습니다. 공개 저장소에서는 브랜치·릴리스와 함께 모두 내렸고, 소스는 개인용으로만 보관합니다.</span>
           </li>
         </ul>
       </div>
@@ -2290,6 +2290,21 @@
       <ul class="vlog-list">
         <li class="vlog-item is-open">
           <button class="vlog-btn" type="button" aria-expanded="true">
+            <span class="vlog-v">0.94.45-lab-logbook</span>
+            <span class="vlog-name">메모리 누수 수리 · 포그라운드 서비스</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">실험실 · feat/auto-tune-decoder · versionCode 69 · 2026-12-06</p>
+            <ul class="vlog-points">
+              <li>15초 슬롯마다 만들던 디코드 감시자(<span class="mono">VoiceDataMonitor</span>, 720KB)가 마이크가 한 번 끊기면 회수되지 않아 분당 2.88MB씩 쌓이던 누수를 고쳤습니다(목록 <span class="mono">CopyOnWriteArrayList</span>, 살아 있는 감시자 최대 2개). 12-01 이후 크래시 8건이 모두 이 지점이었습니다.</li>
+              <li>마이크가 한 번 어긋나면 다시는 시작하지 않던 문제 — 3초 뒤 자동 재시작(계속 실패하면 30초 간격, 60초 정상이면 초기화), 버퍼 크기 실패 시 기본값(4,800표본)으로 대체.</li>
+              <li>워터폴이 줄마다 비트맵 2장을 만들던 것을 1장 고리 버퍼로 바꿔 OOM을 없앴고, 디코드는 단일 스레드로 돌려 슬롯이 길면 이번 슬롯을 건너뜁니다.</li>
+              <li>운용 중 알림(<span class="mono">Ft8RunService</span>)과 60초 <span class="mono">ALIVE</span> 기록(heap·감시자 수·마이크 재시작·오디오 나이)으로, 조용히 꺼져도 어디까지 살았는지 남습니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
             <span class="vlog-v">0.94-lab-logbook</span>
             <span class="vlog-name">개인 로그북 자동 전송 · 대기열</span>
           </button>
@@ -3228,10 +3243,10 @@
   }
 })();
 </script>
-<script src="assets/i18n-en.js?v=84"></script>
-<script src="assets/i18n-ja.js?v=84"></script>
-<script src="assets/i18n-zh.js?v=84"></script>
-<script src="assets/i18n-ru.js?v=84"></script>
+<script src="assets/i18n-en.js?v=85"></script>
+<script src="assets/i18n-ja.js?v=85"></script>
+<script src="assets/i18n-zh.js?v=85"></script>
+<script src="assets/i18n-ru.js?v=85"></script>
 <script src="assets/i18n.js?v=8"></script>
 <script src="assets/qrz-confirmed.js?v=qrz1204c"></script>
 <script src="assets/logbook.js?v=pwr1207"></script>
