@@ -581,7 +581,7 @@
   'vstats.adiHint': '可以直接上传到 QRZ 日志的 ADIF 文件。',
   'vstats.privTitle': '个人版（管理员）',
   'vstats.privTag': '非公开',
-  'vstats.privBtn': '0.94.48 个人 APK（Google Drive 非公开）',
+  'vstats.privBtn': '0.94.49 个人 APK（Google Drive 非公开）',
   'vstats.privFoot': '只有在登录 jangsh1015@gmail.com 的浏览器里才能打开。文件共享权限保持原样。',
   'toTop.aria': '回到顶部'
 };

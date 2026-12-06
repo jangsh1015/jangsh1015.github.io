@@ -582,7 +582,7 @@
   'vstats.adiHint': 'QRZ ログブックにそのままアップロードできる ADIF ファイルです。',
   'vstats.privTitle': '個人版（管理者）',
   'vstats.privTag': '非公開',
-  'vstats.privBtn': '0.94.48 個人用 APK（Google Drive 非公開）',
+  'vstats.privBtn': '0.94.49 個人用 APK（Google Drive 非公開）',
   'vstats.privFoot': 'jangsh1015@gmail.com でログインしたブラウザでのみ開けます。ファイルの共有設定はそのままにしています。',
   'toTop.aria': 'ページの先頭へ'
 };
