@@ -5461,7 +5461,7 @@ html.qsl-open { overflow: hidden; }
 
 .qsl-acts {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
   margin-top: 11px;
 }
@@ -5478,6 +5478,26 @@ html.qsl-open { overflow: hidden; }
   line-height: 1;
   cursor: pointer;
   transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+.qsl-act[data-qsl-act="bg"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: var(--gold-soft, #ffd9a0);
+  border-color: rgba(255, 217, 160, 0.32);
+  background: rgba(255, 217, 160, 0.07);
+}
+.qsl-act-ico {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  opacity: 0.9;
+}
+.qsl-act[data-qsl-act="bg"]:hover {
+  color: #fff3d9;
+  border-color: rgba(255, 217, 160, 0.7);
+  background: rgba(255, 217, 160, 0.16);
 }
 .qsl-act:hover { color: #fff; background: rgba(255, 255, 255, 0.1); border-color: rgba(127, 216, 255, 0.45); }
 .qsl-act:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
@@ -5504,7 +5524,9 @@ html.qsl-open { overflow: hidden; }
   .qsl-head { padding-bottom: 8px; }
   .qsl-issued { padding: 8px 10px; }
   .qsl-acts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
-  .qsl-act { height: 36px; font-size: 12px; }
+  .qsl-act { height: 36px; font-size: 12px; padding: 0 4px; }
+  .qsl-acts .qsl-act:last-child { grid-column: 1 / -1; }
+  .qsl-act-ico { width: 14px; height: 14px; }
   .qsl-note { font-size: 11px; }
 }
 
