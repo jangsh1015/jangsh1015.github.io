@@ -47,8 +47,6 @@
       var c = lb.querySelector('.lightbox-close');
       if (c) c.click();
     }
-    var vm = document.getElementById('ck-video-modal');
-    if (vm && !vm.hidden) closeVideo();
     var pm = document.getElementById('ck-profile-modal');
     if (pm && !pm.hidden) closeProfile();
   }
@@ -87,45 +85,6 @@
     }
     last = v;
   }
-
-  /* ── 소개 영상 창 ─────────────────────────────────────── */
-  var modal = document.getElementById('ck-video-modal');
-  var video = document.getElementById('ck-video');
-  var openBtn = document.getElementById('ck-video-btn');
-  var closeBtn = document.getElementById('ck-video-close');
-  var lastFocus = null;
-
-  function openVideo() {
-    if (!modal || !video) return;
-    lastFocus = document.activeElement;
-    modal.hidden = false;
-    root.classList.add('ck-modal-open');
-    try { video.load(); } catch (e) { /* 그래도 열린다 */ }
-    var p = video.play();
-    if (p && p.catch) p.catch(function () { /* 자동 재생이 막히면 단추로 재생 */ });
-    if (closeBtn) closeBtn.focus();
-  }
-
-  function closeVideo() {
-    if (!modal) return;
-    modal.hidden = true;
-    root.classList.remove('ck-modal-open');
-    if (video) {
-      try { video.pause(); } catch (e) { /* 이미 멈춤 */ }
-    }
-    if (lastFocus && lastFocus.focus) lastFocus.focus();
-  }
-
-  if (openBtn) openBtn.addEventListener('click', openVideo);
-  if (closeBtn) closeBtn.addEventListener('click', closeVideo);
-  if (modal) {
-    modal.addEventListener('click', function (e) {
-      if (e.target === modal) closeVideo();
-    });
-  }
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && modal && !modal.hidden) closeVideo();
-  });
 
   /* ── 프로필 소개 창 (사진을 누르면 크게 뜬다) ─────────────── */
   var pmModal = document.getElementById('ck-profile-modal');
