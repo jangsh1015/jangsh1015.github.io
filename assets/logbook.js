@@ -361,7 +361,7 @@
       return;
     }
     var s = document.createElement('script');
-    s.src = 'assets/logbook-seed.js?v=seed1206';
+    s.src = 'assets/logbook-seed.js?v=seed1206b';
     s.onload = function () {
       if (window.__LOGBOOK_SEED) adopt(window.__LOGBOOK_SEED.slice(), false);
       else showError();
