@@ -317,6 +317,8 @@
   'gal.desc': 'A night in front of the radio, a lake under a pouring Milky Way, a few balls on a billiard table. And a neighbour met on 15 m at dawn today, a tidy SWR curve on 20 m, a contact screen that flew in from Nauru in the South Pacific, the call sign sticker I keep on my rigs, a terminal pushing Gentoo Linux up, a lab screen that grades faint signals and tunes its decoder to the antenna at hand, a radio desk with two rigs in the newly arranged shack, the FT8 screen on my iPhone, a glass of carrot juice on the desk every morning. And the FT8 cockpit I built myself — the only one of its kind — with the contact-made badge that rose on its screen. Swipe the photos sideways; tap one to see it large.',
   'gal.hint': '<span class="mono">↔</span> swipe sideways · <span class="mono">19</span> photos',
   'gal.note': 'The photos are those I left on KakaoStory’s “Starlight Letters,” FT8 contact screens I shot myself at the shack, and one drawing I have kept in my heart for a long time.',
+  'sns.igAria': 'Open @ds2yto on Instagram (new tab)',
+  'gal.ig': 'Instagram',
   'gal.btn': 'Browse KakaoStory',
   'film.no': '① night shack',
   'film.title': 'The night shack · the seat left on 40 m (15 s)',

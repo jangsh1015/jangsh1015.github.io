@@ -1790,6 +1790,20 @@ a { color: inherit; text-decoration: none; }
   margin-top: 26px;
   padding: 0 4px;
 }
+.gallery-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-left: auto;
+}
+.btn-ig {
+  border-color: rgba(226, 112, 196, 0.36);
+  background: linear-gradient(100deg, rgba(240, 148, 51, 0.14), rgba(220, 39, 67, 0.1) 44%, rgba(131, 58, 180, 0.18));
+}
+.btn-ig:hover {
+  border-color: rgba(255, 176, 224, 0.6);
+  background: linear-gradient(100deg, rgba(240, 148, 51, 0.22), rgba(220, 39, 67, 0.16) 44%, rgba(131, 58, 180, 0.26));
+}
 .gallery-note {
   margin: 0;
   font-size: 13.5px;
@@ -4206,6 +4220,42 @@ html[lang="zh"] body { word-break: normal; }
   font-size: 9.5px;
   color: rgba(136, 146, 176, 0.72);
   white-space: nowrap;
+}
+
+/* ── 인스타그램 바로가기 (프로필 아래 · 2026-12-07) ─────────── */
+.ck-ig {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 6px;
+  padding: 4px 9px 4px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(226, 112, 196, 0.34);
+  background:
+    linear-gradient(100deg, rgba(240, 148, 51, 0.16), rgba(220, 39, 67, 0.12) 44%, rgba(131, 58, 180, 0.2));
+  color: #ffd9ef;
+  font-family: var(--mono);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.25s, box-shadow 0.25s, color 0.25s, background 0.25s;
+}
+.ck-ig:hover,
+.ck-ig:focus-visible {
+  color: #fff;
+  border-color: rgba(255, 176, 224, 0.66);
+  box-shadow: 0 0 0 1px rgba(255, 176, 224, 0.16), 0 0 14px rgba(226, 112, 196, 0.32);
+}
+.ck-ig-ico { display: inline-flex; }
+.ck-ig-ico .ico { width: 13px; height: 13px; }
+.ck-ig-id {
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: #fff;
+}
+.ck-ig-lab {
+  font-size: 7.5px;
+  letter-spacing: 0.18em;
+  color: rgba(255, 214, 240, 0.74);
 }
 
 /* ── 기능 버튼 패널 ──────────────────────────────────────── */
