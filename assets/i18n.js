@@ -32,8 +32,6 @@
     'vstats.updated': '마지막 기록 {time}',
     'vstats.recent': '최근 7일',
     'vstats.hits': '{date} · {n}회',
-    'vstats.dlLatest': '최신',
-    'vstats.dlSimple': '단순판',
     'vstats.dlToday': '오늘 +{n}'
   };
 
