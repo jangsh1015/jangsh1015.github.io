@@ -2147,8 +2147,8 @@
       <p class="vstats-dl-head" data-i18n="vstats.privTitle">개인판 (관리자)</p>
       <ul class="vstats-dl-list">
         <li>
-          <span class="vstats-dl-name">FT8CN KR 0.94.50-lab-logbook<span class="vstats-dl-tag" data-i18n="vstats.privTag">비공개</span></span>
-          <a class="vstats-adi" href="https://drive.google.com/file/d/1Sp4J3V_b4XeDJAsJrWvOTu_HcUlg0sjX/view?usp=drivesdk" target="_blank" rel="noopener" data-i18n="vstats.privBtn">개인용 0.94.50 APK (Google Drive 비공개)</a>
+          <span class="vstats-dl-name">FT8CN KR 0.94.51-lab-logbook<span class="vstats-dl-tag" data-i18n="vstats.privTag">비공개</span></span>
+          <a class="vstats-adi" href="https://drive.google.com/file/d/1Sp4J3V_b4XeDJAsJrWvOTu_HcUlg0sjX/view?usp=drivesdk" target="_blank" rel="noopener" data-i18n="vstats.privBtn">개인용 0.94.51 APK (Google Drive 비공개)</a>
         </li>
       </ul>
       <p class="vstats-dl-foot" data-i18n="vstats.privFoot">jangsh1015@gmail.com으로 로그인한 브라우저에서만 열립니다. 파일 공유 권한은 처음 그대로 두었습니다.</p>
@@ -2183,7 +2183,7 @@
           </li>
           <li>
             <span class="vlog-chip is-lab">실험실</span>
-            <span class="vlog-now-body"><b>FT8CN KR 0.94.50-lab-logbook</b> — 개인 전용(비공개, versionCode 74). 원격 관제 <span class="mono">/remote</span> + 자가 튜닝 디코더 <span class="mono">libft8lab</span> + 개인 로그북 자동 전송·대기열 + PSK Reporter 수신 리포트에 이어, 0.94.50에서는 리모컨에 <b>CW 모드</b>와 <b>실시간 모스 해독기</b>를 더했습니다 — 무전기를 CW(7.000~7.100 MHz)로 돌리고 리모컨이 같은 수신 음성에서 피치·속도를 스스로 맞춰 점·선을 글자로 올립니다. 공개 저장소에서는 브랜치·릴리스와 함께 모두 내렸고, 소스는 개인용으로만 보관합니다.</span>
+            <span class="vlog-now-body"><b>FT8CN KR 0.94.51-lab-logbook</b> — 개인 전용(비공개, versionCode 75). 원격 관제 <span class="mono">/remote</span> + 자가 튜닝 디코더 <span class="mono">libft8lab</span> + 개인 로그북 자동 전송·대기열 + PSK Reporter 수신 리포트 + CW 모드·모스 해독기에 이어, 0.94.51에서는 리모컨의 <b>최근 디코드·디코드 전체</b>에 <b>내 송신(TX)</b>도 함께 보입니다 — 방금 낸 <span class="mono">CQ DS2YTO PM37</span>·응답·<span class="mono">73</span> 이 빨간 TX 배지로 수신 신호와 시간순으로 섞여 나옵니다. 공개 저장소에서는 브랜치·릴리스와 함께 모두 내렸고, 소스는 개인용으로만 보관합니다.</span>
           </li>
         </ul>
       </div>
@@ -2194,6 +2194,22 @@
       <ul class="vlog-list">
         <li class="vlog-item is-open">
           <button class="vlog-btn" type="button" aria-expanded="true">
+            <span class="vlog-v">0.94.51-lab-logbook</span>
+            <span class="vlog-name">원격 리모컨 목록에 내 송신(TX) 표시</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">실험실 · feat/auto-tune-decoder · versionCode 75 · 2026-12-07</p>
+            <ul class="vlog-points">
+              <li>리모컨의 <b>최근 디코드</b>·<b>디코드 전체</b> 목록에 내가 내보낸 FT8 송신도 함께 나옵니다. 예전에는 수신 디코드만 쌓여, 방금 낸 <span class="mono">CQ DS2YTO PM37</span>·응답·<span class="mono">73</span> 은 어디에도 보이지 않았습니다.</li>
+              <li><b>최근 디코드</b>는 수신 신호와 한 타임라인으로 시간순으로 섞이고, 내 송신 줄은 왼쪽에 빨간 <b>TX</b> 배지와 옅은 붉은 바탕으로 구분합니다. 시각 · TX · 송신 글 · 오디오 주파수(<span class="mono">1650 Hz</span>) · 밴드 주파수(<span class="mono">21.074MHz</span>)를 한 줄에 보여 줍니다.</li>
+              <li><b>디코드 전체</b>(호출 화면)에서는 앱 본체와 같이 CQ 송신은 주황, 상대국 호출은 빨강 줄로 나오고, TX 배지와 송신 주파수·밴드 주파수 배지가 붙습니다. 내 송신 줄은 부르는 줄이 아니어서 누르면 호출이 나가지 않습니다.</li>
+              <li>송신이 실제로 시작되는 순간(PTT 직전)의 슬롯(UTC 15초)·글·오디오 주파수·밴드를 <span class="mono">TxHistory</span>에 남기고, 같은 슬롯에서 같은 글·주파수는 한 줄만 남깁니다 — 화면이 0.5초마다 물어봐도 줄이 불어나지 않습니다.</li>
+              <li>단위 시험 124건(새 송신 이력 시험 8건 포함)과 화면 모의 시험(시간순·중복 없음·TX 배지·넓은 화면과 360px 좁은 화면 넘침 없음)이 통과했고, 0.94.50의 <b>CW 모드·실시간 모스 해독기</b>와 LSB/USB/FT8 모드 단추, 맞춤 아이콘은 그대로입니다.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
             <span class="vlog-v">0.94.50-lab-logbook</span>
             <span class="vlog-name">원격 리모컨 CW 모드 · 실시간 모스 해독기</span>
           </button>
@@ -3219,10 +3235,10 @@
   }
 })();
 </script>
-<script src="assets/i18n-en.js?v=92"></script>
-<script src="assets/i18n-ja.js?v=92"></script>
-<script src="assets/i18n-zh.js?v=92"></script>
-<script src="assets/i18n-ru.js?v=92"></script>
+<script src="assets/i18n-en.js?v=93"></script>
+<script src="assets/i18n-ja.js?v=93"></script>
+<script src="assets/i18n-zh.js?v=93"></script>
+<script src="assets/i18n-ru.js?v=93"></script>
 <script src="assets/i18n.js?v=8"></script>
 <script src="assets/qrz-confirmed.js?v=qrz1207"></script>
 <script src="assets/logbook.js?v=qsl1207b"></script>

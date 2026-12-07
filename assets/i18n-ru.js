@@ -577,7 +577,7 @@
   'vstats.adiHint': 'ADIF-файл, который можно сразу загрузить в журнал QRZ.',
   'vstats.privTitle': 'Личная сборка (админ)',
   'vstats.privTag': 'личное',
-  'vstats.privBtn': 'Личный APK 0.94.50 (закрытый Google Drive)',
+  'vstats.privBtn': 'Личный APK 0.94.51 (закрытый Google Drive)',
   'vstats.privFoot': 'Открывается только в браузере, где выполнен вход в jangsh1015@gmail.com. Настройки доступа к файлу оставлены как были.',
   'toTop.aria': 'Наверх'
 };
