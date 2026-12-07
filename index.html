@@ -2147,8 +2147,8 @@
       <p class="vstats-dl-head" data-i18n="vstats.privTitle">개인판 (관리자)</p>
       <ul class="vstats-dl-list">
         <li>
-          <span class="vstats-dl-name">FT8CN KR 0.94.52-lab-logbook<span class="vstats-dl-tag" data-i18n="vstats.privTag">비공개</span></span>
-          <a class="vstats-adi" href="https://drive.google.com/file/d/1Sp4J3V_b4XeDJAsJrWvOTu_HcUlg0sjX/view?usp=drivesdk" target="_blank" rel="noopener" data-i18n="vstats.privBtn">개인용 0.94.52 APK (Google Drive 비공개)</a>
+          <span class="vstats-dl-name">FT8CN KR 0.94.53-lab-logbook<span class="vstats-dl-tag" data-i18n="vstats.privTag">비공개</span></span>
+          <a class="vstats-adi" href="https://drive.google.com/file/d/1Sp4J3V_b4XeDJAsJrWvOTu_HcUlg0sjX/view?usp=drivesdk" target="_blank" rel="noopener" data-i18n="vstats.privBtn">개인용 0.94.53 APK (Google Drive 비공개)</a>
         </li>
       </ul>
       <p class="vstats-dl-foot" data-i18n="vstats.privFoot">jangsh1015@gmail.com으로 로그인한 브라우저에서만 열립니다. 파일 공유 권한은 처음 그대로 두었습니다.</p>
@@ -2183,7 +2183,7 @@
           </li>
           <li>
             <span class="vlog-chip is-lab">실험실</span>
-            <span class="vlog-now-body"><b>FT8CN KR 0.94.52-lab-logbook</b> — 개인 전용(비공개, versionCode 76). 원격 관제 <span class="mono">/remote</span> + 자가 튜닝 디코더 <span class="mono">libft8lab</span> + 개인 로그북 자동 전송·대기열 + PSK Reporter 수신 리포트 + CW 모드·모스 해독기 + 리모컨의 내 송신(TX) 표시에 이어, 0.94.52에서는 <b>최근 앱 목록에서 앱을 밀어 닫으면 앱이 완전히 끝납니다</b> — 다시 켜면 예전처럼 USB 권한 팝업부터 뜨는 깨끗한 시작이고, 옛 프로세스가 USB·오디오·리모컨 포트를 쥔 채 남아 무전기 연결·음성·라디오가 먹통이 되던 문제가 없어졌습니다. 공개 저장소에서는 브랜치·릴리스와 함께 모두 내렸고, 소스는 개인용으로만 보관합니다.</span>
+            <span class="vlog-now-body"><b>FT8CN KR 0.94.53-lab-logbook</b> — 개인 전용(비공개, versionCode 77). 원격 관제 <span class="mono">/remote</span> + 자가 튜닝 디코더 <span class="mono">libft8lab</span> + 개인 로그북 자동 전송·대기열 + PSK Reporter 수신 리포트 + CW 모드·모스 해독기 + 리모컨의 내 송신(TX) 표시 + 최근 앱에서 밀어 닫으면 앱을 완전히 끝내는 수정에 이어, 0.94.53에서는 <b>교신 성공 음성 알림이 말하다 중간에 뚝 끊기던 문제</b>를 고쳤습니다 — 말하는 동안에는 '음성 듣기' 소리 장치를 깨우지 않고, 말이 끝난 뒤에만 깨웁니다. 공개 저장소에서는 브랜치·릴리스와 함께 모두 내렸고, 소스는 개인용으로만 보관합니다.</span>
           </li>
         </ul>
       </div>
@@ -2194,6 +2194,22 @@
       <ul class="vlog-list">
         <li class="vlog-item is-open">
           <button class="vlog-btn" type="button" aria-expanded="true">
+            <span class="vlog-v">0.94.53-lab-logbook</span>
+            <span class="vlog-name">교신 성공 음성 알림이 말하다 중간에 끊기던 문제</span>
+          </button>
+          <div class="vlog-body">
+            <p class="vlog-meta">실험실 · feat/auto-tune-decoder · versionCode 77 · 2026-12-07</p>
+            <ul class="vlog-points">
+              <li>아이폰 리모컨에서 <b>교신 성공 음성 알림</b>을 켜면 "음성 알림을 켰습니다"·교신 성공 안내가 말하다 중간에 뚝 끊기던 문제를 고쳤습니다. 0.94.46 에서 넣은 <span class="mono">setTimeout(wakeRx, 600)</span>·<span class="mono">(wakeRx, 2500)</span> 이 말하기가 끝나기 전에 <span class="mono">AudioContext.resume()</span> 을 불렀고, 사파리에서 '음성 듣기' 소리 장치가 살아 있으면 그 resume 이 말하던 TTS 오디오 세션을 끊어 버렸습니다.</li>
+              <li><span class="mono">resumeRxAudio()</span> 는 이제 <span class="mono">speechSynthesis.speaking</span>·<span class="mono">pending</span> 인 동안에는 resume() 을 부르지 않고 바로 돌아갑니다 — 1초마다 도는 소리 장치 지킴이와 조각 재생이 말하는 중에 끼어들지 않습니다.</li>
+              <li><span class="mono">speak()</span> 에서 0.6초·2.5초 예약을 걷어 내고 <span class="mono">onend</span>·<span class="mono">onerror</span> 에서만 소리 장치를 깨웁니다. onend 를 잃어버리는 경우를 대비한 안전망은 <b>6초</b> 뒤로 미루고, 그때도 말하는 중이면 건드리지 않습니다.</li>
+              <li>그래서 안내가 끝나면 '음성 듣기' 수신 소리가 예전처럼 이어지고(무음으로 남지 않음), 안내를 읽는 동안에는 끊기지 않습니다.</li>
+              <li>자바 단위 시험 131건과 화면 모의 시험(<span class="mono">tools/sim_remote_09453.py</span>: 말하는 0.35~0.77초에 resume 0회 · onend 뒤 resume · 6초 안전망이 말하는 중엔 안 깨움 · 콘솔 오류 0)이 통과했고, 0.94.51 TX 표시·0.94.50 CW 모의 시험도 다시 통과했습니다. 아이폰 실기에서 한 번 들어 봐 주세요.</li>
+            </ul>
+          </div>
+        </li>
+        <li class="vlog-item">
+          <button class="vlog-btn" type="button" aria-expanded="false">
             <span class="vlog-v">0.94.52-lab-logbook</span>
             <span class="vlog-name">최근 앱에서 밀어 닫으면 앱을 완전히 끝냄</span>
           </button>
@@ -3252,10 +3268,10 @@
   }
 })();
 </script>
-<script src="assets/i18n-en.js?v=94"></script>
-<script src="assets/i18n-ja.js?v=94"></script>
-<script src="assets/i18n-zh.js?v=94"></script>
-<script src="assets/i18n-ru.js?v=94"></script>
+<script src="assets/i18n-en.js?v=95"></script>
+<script src="assets/i18n-ja.js?v=95"></script>
+<script src="assets/i18n-zh.js?v=95"></script>
+<script src="assets/i18n-ru.js?v=95"></script>
 <script src="assets/i18n.js?v=8"></script>
 <script src="assets/qrz-confirmed.js?v=qrz1207"></script>
 <script src="assets/logbook.js?v=qsl1207b"></script>

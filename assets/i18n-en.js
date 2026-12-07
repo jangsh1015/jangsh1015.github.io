@@ -578,7 +578,7 @@
   'vstats.adiHint': 'An ADIF file you can upload to the QRZ logbook as it is.',
   'vstats.privTitle': 'Private build (admin)',
   'vstats.privTag': 'private',
-  'vstats.privBtn': '0.94.52 personal APK (private on Google Drive)',
+  'vstats.privBtn': '0.94.53 personal APK (private on Google Drive)',
   'vstats.privFoot': 'Opens only in a browser signed in to jangsh1015@gmail.com. The file sharing settings are left as they were.',
   'toTop.aria': 'Back to top'
 };
