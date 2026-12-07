@@ -3955,6 +3955,82 @@ html[lang="zh"] body { word-break: normal; }
   color: var(--ink-dim);
 }
 
+/* ── 비공개 QSL 카드 수령 이력 (관리자 URL ?stats · ?admin) ── */
+.vqsl-nums {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 2px 0 10px;
+}
+.vqsl-num {
+  display: block;
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #fff;
+}
+.vqsl-label {
+  display: block;
+  margin-top: 2px;
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  color: var(--ink-dim);
+}
+.vqsl-method {
+  margin: 0 0 6px;
+  font-size: 10.5px;
+  color: rgba(127, 216, 255, 0.82);
+}
+.vqsl-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vqsl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  font-size: 11.5px;
+  color: var(--ink-soft);
+}
+.vqsl-row:last-child { border-bottom: 0; }
+.vqsl-row b { font-size: 12px; color: #fff; }
+.vqsl-qso { color: var(--ink-dim); }
+.vqsl-how {
+  padding: 1px 6px;
+  border: 1px solid rgba(255, 217, 160, 0.3);
+  border-radius: 999px;
+  font-size: 9.5px;
+  color: rgba(255, 217, 160, 0.9);
+  white-space: nowrap;
+}
+.vqsl-at {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-dim);
+  white-space: nowrap;
+}
+.vqsl-empty {
+  margin: 4px 0 0;
+  font-size: 11px;
+  line-height: 1.6;
+  color: var(--ink-dim);
+}
+.vqsl-foot {
+  margin: 8px 0 0;
+  font-size: 10.5px;
+  color: var(--ink-dim);
+}
+@media (max-width: 620px) {
+  .vqsl-num { font-size: 16px; }
+  .vqsl-at { font-size: 9.5px; }
+}
+
 @media (max-width: 880px) {
   .log-sum { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .log-stat-bands { grid-column: 1 / -1; }

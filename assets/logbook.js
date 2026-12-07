@@ -695,8 +695,32 @@
     var rec = { t: Date.now(), m: method };
     qslIssued[rowKey(q)] = rec;
     try { localStorage.setItem(QSL_LS, JSON.stringify(qslIssued)); } catch (e) { /* 저장이 막혀도 화면에는 보인다 */ }
+    logQslReceipt(q, method);
     if (qslQ === q) showIssuedBanner(rec);
     render();
+  }
+
+  /* 받아 간 사실을 서버(Apps Script ?action=qsl → qsl_log 탭)에 조용히 한 줄 남긴다.
+     방문자 흐름은 그대로 둔다 — 응답을 기다리지 않고, 실패해도 아무것도 알리지 않는다. */
+  function logQslReceipt(q, method) {
+    try {
+      var bg = '';
+      var b = qslBgs[qslBgIdx];
+      if (b && b.src) bg = String(b.src).split('/').pop().replace(/\.[a-z0-9]+$/i, '');
+      var body = JSON.stringify({
+        qsl: {
+          call: q.call, date: q.date, band: q.band, mode: q.mode,
+          method: method, bg: bg
+        }
+      });
+      fetch(ENDPOINT, {
+        method: 'POST',
+        mode: 'no-cors',
+        keepalive: true,
+        cache: 'no-store',
+        body: body
+      }).catch(function () { /* 기록이 안 되어도 카드는 그대로 준다 */ });
+    } catch (e) { /* 기록이 안 되어도 카드는 그대로 준다 */ }
   }
 
   /* ── 배경 사진 ───────────────────────────────────────── */

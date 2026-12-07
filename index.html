@@ -49,7 +49,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=84">
+<link rel="stylesheet" href="assets/style.css?v=85">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
@@ -2163,6 +2163,19 @@
       </ul>
       <p class="vstats-dl-foot" data-i18n="vstats.adiHint">QRZ 로그북에 그대로 올릴 수 있는 ADIF 파일입니다.</p>
     </div>
+    <!-- 비공개: QSL 카드 수령 이력 (관리자 URL ?stats · ?admin 에서만 보인다) -->
+    <div class="vstats-dl vqsl" id="vqsl">
+      <p class="vstats-dl-head">QSL 카드 수령 이력</p>
+      <div class="vqsl-nums">
+        <div><span class="vqsl-num" id="vqsl-total">—</span><span class="vqsl-label">총 수령</span></div>
+        <div><span class="vqsl-num" id="vqsl-today">—</span><span class="vqsl-label">오늘</span></div>
+        <div><span class="vqsl-num" id="vqsl-callers">—</span><span class="vqsl-label">받아 간 무선국</span></div>
+      </div>
+      <p class="vqsl-method" id="vqsl-method"></p>
+      <ul class="vqsl-list" id="vqsl-list"></ul>
+      <p class="vqsl-empty" id="vqsl-empty" hidden>아직 QSL 카드를 받아 간 방문자가 없습니다. 교신일지에서 <b>QSL</b> 단추를 눌러 PNG 저장·이미지 복사·인쇄를 하면 여기에 한 줄씩 쌓입니다.</p>
+      <p class="vqsl-foot" id="vqsl-foot">불러오는 중…</p>
+    </div>
     <p class="vstats-foot" id="vstats-foot">불러오는 중…</p>
 
     <!-- 비공개: 버전 일지 (관리자 URL ?stats · ?admin 에서만 보인다) -->
@@ -3065,6 +3078,93 @@
   var footEl = document.getElementById('vstats-foot');
   var last = null;
 
+  // ── QSL 카드 수령 이력 (교신일지 Apps Script 의 qsl_log) ───────
+  // 방문자가 일지에서 QSL 카드를 저장·복사·인쇄할 때마다 서버에 한 줄씩 쌓인다.
+  var LOG_ENDPOINT = 'https://script.google.com/macros/s/AKfycbxFXHI-Ivzpr4R6j69l4hF6t1KoVoDBs-JHCORfVoM2mnL4DQBrc9wQxAhEltvdXadO/exec';
+  var qslBox = document.getElementById('vqsl');
+  var qslTotalEl = document.getElementById('vqsl-total');
+  var qslTodayEl = document.getElementById('vqsl-today');
+  var qslCallersEl = document.getElementById('vqsl-callers');
+  var qslMethodEl = document.getElementById('vqsl-method');
+  var qslListEl = document.getElementById('vqsl-list');
+  var qslEmptyEl = document.getElementById('vqsl-empty');
+  var qslFootEl = document.getElementById('vqsl-foot');
+  var QSL_METHOD_NAMES = { png: 'PNG 저장', copy: '이미지 복사', print: '인쇄 / PDF' };
+
+  function qslDay(dateStr) {
+    return /^\d{8}$/.test(dateStr || '') ? dateStr.slice(4, 6) + '.' + dateStr.slice(6, 8) : '';
+  }
+
+  function qslStamp(at) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/.exec(at || '');
+    return m ? m[2] + '.' + m[3] + ' ' + m[4] + ':' + m[5] : (at || '');
+  }
+
+  function renderQsl(d) {
+    if (!d || !d.ok) {
+      if (qslFootEl) qslFootEl.textContent = 'QSL 수령 기록을 불러오지 못했습니다.';
+      return;
+    }
+    var total = d.total || 0;
+    qslTotalEl.textContent = tidy(total);
+    qslTodayEl.textContent = tidy(d.today || 0);
+    qslCallersEl.textContent = tidy(d.callers || 0);
+    var bm = d.byMethod || {};
+    var parts = [];
+    ['png', 'copy', 'print'].forEach(function (k) {
+      var n = bm[k] || 0;
+      if (n) parts.push(QSL_METHOD_NAMES[k] + ' ' + tidy(n));
+    });
+    qslMethodEl.textContent = parts.length ? '방식별 — ' + parts.join(' · ') : '';
+    qslListEl.innerHTML = '';
+    var recent = d.recent || [];
+    if (!recent.length) {
+      qslEmptyEl.hidden = false;
+      qslFootEl.textContent = d.updated ? '마지막 확인 ' + stamp(d.updated) : '';
+      return;
+    }
+    qslEmptyEl.hidden = true;
+    recent.forEach(function (r) {
+      var li = document.createElement('li');
+      li.className = 'vqsl-row';
+      var call = document.createElement('b');
+      call.className = 'mono';
+      call.textContent = r.call;
+      var qso = document.createElement('span');
+      qso.className = 'vqsl-qso';
+      qso.textContent = (qslDay(r.date) ? qslDay(r.date) + ' · ' : '') + (r.band || '—');
+      var how = document.createElement('span');
+      how.className = 'vqsl-how';
+      how.textContent = QSL_METHOD_NAMES[r.method] || (r.method || '');
+      var at = document.createElement('time');
+      at.className = 'vqsl-at';
+      at.textContent = qslStamp(r.at);
+      li.appendChild(call);
+      li.appendChild(qso);
+      li.appendChild(how);
+      li.appendChild(at);
+      qslListEl.appendChild(li);
+    });
+    qslFootEl.textContent = '최근 ' + recent.length + '건' + (d.updated ? ' · 마지막 확인 ' + stamp(d.updated) : '');
+  }
+
+  function loadQsl() {
+    if (!qslBox) return;
+    qslTotalEl.textContent = '—';
+    qslTodayEl.textContent = '—';
+    qslCallersEl.textContent = '—';
+    qslMethodEl.textContent = '';
+    qslListEl.innerHTML = '';
+    qslEmptyEl.hidden = true;
+    qslFootEl.textContent = '불러오는 중…';
+    fetch(LOG_ENDPOINT + '?action=qsl_stats&t=' + Date.now(), { cache: 'no-store' })
+      .then(function (res) { return res.json(); })
+      .then(renderQsl)
+      .catch(function () {
+        qslFootEl.textContent = 'QSL 수령 기록을 불러오지 못했습니다.';
+      });
+  }
+
   // 앱 다운로드 단추를 누를 때 조용히 한 번 센다. 다운로드 자체는 막거나 늦추지 않는다.
   function countDownload(key) {
     var url = ENDPOINT + '?a=dl&k=' + key + '&t=' + Date.now();
@@ -3206,6 +3306,7 @@
     api('get').then(render).catch(function () {
       footEl.textContent = t('vstats.error');
     });
+    loadQsl();
     var card = box.querySelector('.vstats-card');
     if (card) card.focus();
   }
@@ -3291,7 +3392,7 @@
 <script src="assets/i18n-ru.js?v=96"></script>
 <script src="assets/i18n.js?v=8"></script>
 <script src="assets/qrz-confirmed.js?v=qrz1207b"></script>
-<script src="assets/logbook.js?v=qsl1207b"></script>
+<script src="assets/logbook.js?v=qsl1207c"></script>
 <script src="assets/cockpit.js?v=4"></script>
 <script src="assets/bgm.js?v=6"></script>
 <script>

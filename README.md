@@ -26,6 +26,8 @@
 - 구글 Apps Script 프로젝트 `DS2YTO 로그북 API`(웹 앱, `나`로 실행 · 액세스 `모든 사용자`)의 주소는 `index.html`의 `logbook.js`(`ENDPOINT`)와 FT8CN KR 앱(`PersonalLogbook.java`)에 들어 있습니다.
 - `GET ?action=logbook` — 전체 기록 JSON(`total`·`today`·`countries`·`bands`·`qsos`), `GET ?action=logbook&format=adi` — ADIF 3.1.4 파일.
 - `POST {token, qso}` 또는 `{token, qsos:[...]}` — 교신 추가(중복은 `콜사인+날짜+시각+밴드`로 건너뜀). 토큰은 프로젝트의 `TOKEN` 값입니다.
+- `GET ?action=qsl_stats` — QSL 카드 수령 이력 요약(`total`·`today`·`callers`·`byMethod`·`recent`). `?stats` 관리자 창의 `QSL 카드 수령 이력` 칸이 이 값을 그립니다.
+- `POST {qsl:{call, date, band, mode, method, bg}}` — 방문자가 QSL 카드를 PNG 저장·이미지 복사·인쇄할 때 `logbook.js`가 토큰 없이 조용히 보냅니다. `method`는 `png`·`copy`·`print`이고, 기록은 같은 스프레드시트의 `qsl_log` 탭(`received_at`·`call`·`qso_date`·`band`·`mode`·`method`·`bg`)에 한 줄씩 쌓입니다. 콜사인·교신정보 외에는 담지 않습니다.
 - 처음 채운 기록은 `logbook-seed.json`(257건)이고, 편집기에서 `seedFromSite`를 실행하면 이 파일을 내려받아 시트에 넣습니다.
 - 시트 ID는 스크립트 속성 `sheetId`에 들어 있습니다. 시트를 지우고 다시 채우려면 그 속성을 지운 뒤 `seedFromSite`를 실행합니다.
 
