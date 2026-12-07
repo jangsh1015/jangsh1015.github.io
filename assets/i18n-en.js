@@ -72,7 +72,6 @@
   'radio.step2p': 'The reason was simple: so that contacts would still happen on a bad day for the ionosphere, on a dead-quiet night of low solar activity, with one length of wire for an antenna. FT8 decodes signals buried 20 dB below the noise, and 24 dB down when conditions are kind — levels no human ear can hear. Pouring 100 W or 1 kW into a mode like that is no different from walking into a quiet library with a megaphone. Each signal sits in a slot about 50 Hz wide with others lined up beside it, so one big signal pushes into its neighbours’ seats.',
   'radio.step3h': 'The lower you go, the better it gets',
   'radio.step3p': 'A contact made by turning the power up was made by the equipment. A contact made by turning it down was made by the sky, the antenna and the air of the night together. Step it down — 5 W, 4 W, 3 W, 2 W, 1 W, 0.5 W — and watch that little signal cross an ocean and rise as one line on the other station’s screen. That is the joy of QRP. Note in your QRZ logbook how many watts you sent and how many dB they copied, and that line becomes the record of the day.',
-  'radio.quote': 'If you are going to run high power, go and talk on SSB — why be on FT8 at all? That I do not understand.',
   'radio.reachTitle': 'Across continents on 1–5 watts',
   'radio.reachDesc': 'Reception reports left on PSK Reporter when I sent FT8 on 40 m (7.074 MHz) with a single whip antenna on a first-floor balcony. The numbers are the signal-to-noise ratio (SNR) at each receiving station.',
   'radio.p1place': 'Brazil · Rio de Janeiro',

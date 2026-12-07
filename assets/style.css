@@ -804,7 +804,7 @@ a { color: inherit; text-decoration: none; }
   background: radial-gradient(circle, rgba(185, 168, 255, 0.15), rgba(185, 168, 255, 0) 70%);
   pointer-events: none;
 }
-.ft8-head, .ft8-steps, .ft8-quote { position: relative; z-index: 1; }
+.ft8-head, .ft8-steps { position: relative; z-index: 1; }
 .ft8-label {
   display: inline-flex;
   align-items: center;
@@ -872,32 +872,6 @@ a { color: inherit; text-decoration: none; }
   font-size: 13.5px;
   line-height: 1.8;
   color: var(--ink-dim);
-}
-
-.ft8-quote {
-  position: relative;
-  margin: 18px 0 0;
-  padding: 16px 20px 16px 18px;
-  border-left: 3px solid var(--gold);
-  border-radius: 0 12px 12px 0;
-  background: linear-gradient(90deg, rgba(255, 217, 160, 0.09), rgba(255, 217, 160, 0.02));
-}
-.ft8-quote p {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.75;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: #fff;
-}
-.ft8-quote cite {
-  display: block;
-  margin-top: 8px;
-  font-family: var(--mono);
-  font-size: 10px;
-  font-style: normal;
-  letter-spacing: 0.14em;
-  color: var(--gold);
 }
 
 /* ── ft8 reach ───────────────────────────────────────────── */
