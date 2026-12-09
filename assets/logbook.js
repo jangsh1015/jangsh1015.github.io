@@ -447,7 +447,7 @@
         + '<span class="log-drawer-sep" aria-hidden="true"></span>'
         + '<span class="log-drawer-band">' + (h.band || '–') + '</span>'
         + '<span class="log-drawer-rst">' + rst + '</span>'
-        + '<span class="log-drawer-pwr">' + (h.pwr ? h.pwr + 'W' : '–') + '</span>'
+        + '<span class="log-drawer-pwr">' + (h.pwr ? String(h.pwr).replace(/\s*W$/i, '') + 'W' : '–') + '</span>'
         + '<span class="log-drawer-flags">'
         + '<span class="log-drawer-conf ' + (conf ? 'is-conf' : 'is-unconf') + '">'
         + t(conf ? 'log.badgeConf' : 'log.badgeUnconf') + '</span>'
@@ -557,7 +557,7 @@
         var place = [countryName(q.ctry, q.call), cityOf(q.grid)].filter(Boolean).join(' · ');
         var rst = (q.rs || q.rr) ? ((q.rs || '–') + ' / ' + (q.rr || '–')) : '–';
         var km = q.km ? tidy(q.km) + ' km' : (q.grid || '–');
-        var pwr = q.pwr ? q.pwr + 'W' : '–';
+        var pwr = q.pwr ? String(q.pwr).replace(/\s*W$/i, '') + 'W' : '–';
         var pwrM = q.pwr ? '<span class="log-pwr log-pwr-m">' + pwr + '</span>' : '';
         var nth = q._n || 1;
         var conf = qrzConfirmed(q);
