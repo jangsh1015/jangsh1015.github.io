@@ -39,7 +39,7 @@
   'ck.projects': 'Projects',
   'ck.projectsSub': '6 projects',
   'ck.gallery': 'Gallery',
-  'ck.gallerySub': '20 photos',
+  'ck.gallerySub': '22 photos',
   'ck.music': 'Music',
   'ck.musicSub': '17 songs',
   'ck.back': 'Home · Cockpit',
@@ -341,8 +341,8 @@
   'proj.note': 'The radio toolbox, the ham radio helper, the CW trainer and Five and a Half are free for anyone to use; the timetable and the charging log are for internal use, so only those who know the password can see inside.',
 
   'gal.h2': 'The little everyday · <span class="mono">Gallery</span>',
-  'gal.desc': 'A night in front of the radio, a lake under a pouring Milky Way, a few balls on a billiard table. And a neighbour met on 15 m at dawn today, a tidy SWR curve on 20 m, a contact screen that flew in from Nauru in the South Pacific, the call sign sticker I keep on my rigs, a terminal pushing Gentoo Linux up, a lab screen that grades faint signals and tunes its decoder to the antenna at hand, a radio desk with two rigs in the newly arranged shack, the WSJT-X screen I put into Korean and built myself on 15 m, the FT8 screen on my iPhone, a glass of carrot juice on the desk every morning. And the FT8 cockpit I built myself — the only one of its kind — with the contact-made badge that rose on its screen. Swipe the photos sideways; tap one to see it large.',
-  'gal.hint': '<span class="mono">↔</span> swipe sideways · <span class="mono">20</span> photos',
+  'gal.desc': 'A night in front of the radio, a lake under a pouring Milky Way, a few balls on a billiard table. And a neighbour met on 15 m at dawn today, a tidy SWR curve on 20 m, a contact screen that flew in from Nauru in the South Pacific, the call sign sticker I keep on my rigs, a terminal pushing Gentoo Linux up, a lab screen that grades faint signals and tunes its decoder to the antenna at hand, a radio desk with two rigs in the newly arranged shack, the WSJT-X screen I put into Korean and built myself on 15 m, the front and back of a business card in the spirit of the Voyager Golden Record, the FT8 screen on my iPhone, a glass of carrot juice on the desk every morning. And the FT8 cockpit I built myself — the only one of its kind — with the contact-made badge that rose on its screen. Swipe the photos sideways; tap one to see it large.',
+  'gal.hint': '<span class="mono">↔</span> swipe sideways · <span class="mono">22</span> photos',
   'gal.note': 'The photos are those I left on KakaoStory’s “Starlight Letters,” FT8 contact screens I shot myself at the shack, and one drawing I have kept in my heart for a long time.',
   'sns.igAria': 'Open @ds2yto on Instagram (new tab)',
   'gal.ig': 'Instagram',
@@ -409,6 +409,16 @@
   'gal.20.cap': 'The operating screen of WSJT-X KR, which I put into Korean myself and built. On 15 m at 21.074 MHz, Tx 1773 Hz, trading reports with JR1MVA in Japan.',
   'gal.20.long': 'This is WSJT-X KR — WSJT-X with its menus and items put into Korean and built again. On 10 December 2026 at 03:34 UTC I set it to 15 m, 21.074 MHz, with Tx on 1773 Hz, and traded reports with JR1MVA in Japan. The left pane stacks the signals received, the right pane the ones I sent, and under them the band, the frequency, the Tx/Rx offsets and the distance to the other station — 1,017 km, azimuth 95° — sit on one line. In the window title I left “WSJT-X KR · DS2YTO Private v3.0.2-devel” as it is.',
   'gal.20.date': '2026.12.10 · 15 m FT8 · Korean UI',
+
+  'gal.21.title': 'Business card in the spirit of the Voyager Golden Record · front · pulsar map',
+  'gal.21.cap': 'The front of a business card made in the spirit of the Voyager Golden Record. A pulsar map, the grid square (PM37UU) and the site address are on it; the phone number is masked.',
+  'gal.21.long': 'The front of a card I made thinking of the Golden Record carried by Voyager. On the right is a pulsar map, the places of stars drawn as dots and lines; on the left my name, the callsign DS2YTO and the grid square PM37UU. The phone number is masked, and the site address (jangsh1015.github.io) is the only way to reach me that it carries.',
+  'gal.21.date': '2026.12.10 · business card · pulsar map',
+
+  'gal.22.title': 'Business card in the spirit of the Voyager Golden Record · back · website QR code',
+  'gal.22.cap': 'The back of the card: concentric circles like the Golden Record disc, and a QR code for the site. Scan it and you land on jangsh1015.github.io.',
+  'gal.22.long': 'On the back are concentric circles like the Golden Record disc with a dot marking where Earth sits, and on the right a QR code that leads to the site (jangsh1015.github.io). At the bottom, small, sit “starlight, radio waves, small everyday things” and 73 · DE DS2YTO · CHUNCHEON.',
+  'gal.22.date': '2026.12.10 · business card · website QR',
 
   'song.h2': 'Today’s song · <span class="mono">nine tracks</span>',
   'song.desc': 'Nine songs are set out here. <strong>“New Birth (胎動)”</strong> by Hayato Sumino, a piece of his own after Chopin’s Étude Op. 10 No. 1, Lee Chan-won’s <strong>“Seasonal Ties (時節因緣)”</strong>, <strong>“Not Too Late (그래 늦지 않았어)”</strong> by AshaTree, Lee Ye-eun and Jeon Geon-ho, Third Base’s <strong>“Shaken (진동)”</strong>, Cha Ji-yeon’s <strong>“Where Are You (Feat. Lim Jae-beom)”</strong>, <strong>“She Taught Me To Yodel”</strong> by the Ukrainian girl Sofia Shkidchenko, two songs of an autumn in Portofino — <strong>“Dolce Ricordo a Portofino”</strong> and <strong>“La Melodia d’Autunno a Portofino”</strong>, and a Milan night after the rain, <strong>“Sussurri a Milano, Ti Amo”</strong>. Press play and the video streams right here.',

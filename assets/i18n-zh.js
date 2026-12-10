@@ -38,7 +38,7 @@
   'ck.projects': '项目',
   'ck.projectsSub': '6 个项目',
   'ck.gallery': '相册',
-  'ck.gallerySub': '20张照片',
+  'ck.gallerySub': '22张照片',
   'ck.music': '音乐',
   'ck.musicSub': '17首歌',
   'ck.back': '主页 · 仪表台',
@@ -340,8 +340,8 @@
   'proj.note': '电台工具箱、火腿电波助手、CW 练习器和五点半谁都能直接用；运行时刻表和充电记录簿是内部运营用，只有知道密码的人才能看到内容。',
 
   'gal.h2': '小小的日常 · <span class="mono">相册</span>',
-  'gal.desc': '电台前的夜、银河倾泻的湖、台球台上的几颗球。还有今天凌晨在 15m 遇见的街坊、20m 频段那条笔直的 SWR 曲线、从南太平洋瑙鲁飞来的通联画面、贴在电台上的呼号贴纸、把 Gentoo Linux 装起来的终端画面、把微弱信号自己打分找出最优值的实验室画面、新布置的电台室里把两台电台放到一张桌上的样子、把菜单译成韩语后自己重新编译的 WSJT-X KR 的 15m 画面、iPhone 的 FT8 画面、每天早上桌上一杯胡萝卜汁。还有世界上只有一份、我自己做的 FT8 驾驶舱，以及其画面上跳出的通联成功徽章。照片可以左右滑动，点开就能放大。',
-  'gal.hint': '<span class="mono">↔</span> 左右滑动 · 共 <span class="mono">20</span> 张',
+  'gal.desc': '电台前的夜、银河倾泻的湖、台球台上的几颗球。还有今天凌晨在 15m 遇见的街坊、20m 频段那条笔直的 SWR 曲线、从南太平洋瑙鲁飞来的通联画面、贴在电台上的呼号贴纸、把 Gentoo Linux 装起来的终端画面、把微弱信号自己打分找出最优值的实验室画面、新布置的电台室里把两台电台放到一张桌上的样子、把菜单译成韩语后自己重新编译的 WSJT-X KR 的 15m 画面、照旅行者金唱片的概念做的名片正面与背面、iPhone 的 FT8 画面、每天早上桌上一杯胡萝卜汁。还有世界上只有一份、我自己做的 FT8 驾驶舱，以及其画面上跳出的通联成功徽章。照片可以左右滑动，点开就能放大。',
+  'gal.hint': '<span class="mono">↔</span> 左右滑动 · 共 <span class="mono">22</span> 张',
   'gal.note': '照片是留在 KakaoStory《星光通信》里的那些、在电台小屋亲手拍的 FT8 通联画面，还有一张长久放在心里的画。',
   'sns.igAria': '打开 Instagram @ds2yto（新标签页）',
   'gal.ig': 'Instagram',
@@ -408,6 +408,16 @@
   'gal.20.cap': '把菜单和各项译成韩语、自己重新编译的 WSJT-X KR 操作画面。15m 21.074 MHz、Tx 1773 Hz，正与日本的 JR1MVA 交换报告。',
   'gal.20.long': '这是把 WSJT-X 的菜单和各项译成韩语后重新编译的 WSJT-X KR。2026年12月10日 03:34 UTC，调到 15m 21.074 MHz，以 Tx 1773 Hz 与日本的 JR1MVA 交换了信号。左边堆着收到的信号，右边是自己发出的信号，下面一行是频段、频率、Tx/Rx 偏移和到对方的距离 1,017 km·方位 95°。窗口标题保留「WSJT-X KR · DS2YTO Private v3.0.2-devel」原样。',
   'gal.20.date': '2026.12.10 · 15m FT8 · 韩语界面',
+
+  'gal.21.title': '旅行者金唱片概念名片 · 正面 · 脉冲星地图',
+  'gal.21.cap': '按旅行者金唱片的概念做的名片正面。画上脉冲星地图和网格（PM37UU）、网站地址，电话号码已遮住。',
+  'gal.21.long': '这是想着旅行者号携带的金唱片做的名片正面。右边是用点和线画出星星位置的脉冲星地图，左边是名字、呼号 DS2YTO 和网格 PM37UU。电话号码遮住，只留下网站地址（jangsh1015.github.io）。',
+  'gal.21.date': '2026.12.10 · 名片 · 脉冲星地图',
+
+  'gal.22.title': '旅行者金唱片概念名片 · 背面 · 网站 QR 码',
+  'gal.22.cap': '名片背面。画上仿金唱片圆盘的同心圆和网站 QR 码，扫一下就能进入 jangsh1015.github.io。',
+  'gal.22.long': '背面画着仿金唱片圆盘的同心圆和标出地球位置的点，右边是通往网站（jangsh1015.github.io）的 QR 码。最下方小小地写着“星光与电波，小小的日常”和 73 · DE DS2YTO · CHUNCHEON。',
+  'gal.22.date': '2026.12.10 · 名片 · 网站 QR',
 
   'song.h2': '今天的歌 · <span class="mono">九首</span>',
   'song.desc': '在这里放上九首歌。角野隼斗受肖邦《练习曲 Op.10 No.1》启发亲自创作的<strong>《New Birth（胎动）》</strong>、李灿元的<strong>《时节因缘（時節因緣）》</strong>、阿沙树、李艺恩、全建浩的<strong>《还不算晚（그래 늦지 않았어）》</strong>、Third Base 的<strong>《震动（Shaken）》</strong>、车智妍的<strong>《你在哪里（Feat. 林在范）》</strong>、乌克兰少女索菲亚·什基德琴科的<strong>《She Taught Me To Yodel》</strong>、歌唱波托菲诺之秋的两首 —— <strong>《Dolce Ricordo a Portofino》</strong>与<strong>《La Melodia d’Autunno a Portofino》</strong>，还有雨后米兰之夜的一首<strong>《Sussurri a Milano, Ti Amo》</strong>。按下播放，影片就会在这里流出。',
