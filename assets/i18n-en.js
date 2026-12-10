@@ -406,8 +406,8 @@
   'gal.19.date': '2026.12.04 · 40 m · my own program',
 
   'gal.20.title': 'WSJT-X KR, my Korean-language build · 15 m 21.074 MHz',
-  'gal.20.cap': 'The operating screen of WSJT-X KR, which I put into Korean myself and built. On 15 m at 21.074 MHz, Tx 1773 Hz, trading reports with JR1MVA in Japan.',
-  'gal.20.long': 'This is WSJT-X KR — WSJT-X with its menus and items put into Korean and built again. On 10 December 2026 at 03:34 UTC I set it to 15 m, 21.074 MHz, with Tx on 1773 Hz, and traded reports with JR1MVA in Japan. The left pane stacks the signals received, the right pane the ones I sent, and under them the band, the frequency, the Tx/Rx offsets and the distance to the other station — 1,017 km, azimuth 95° — sit on one line. In the window title I left “WSJT-X KR · DS2YTO Private v3.0.2-devel” as it is.',
+  'gal.20.cap': 'The operating screen of WSJT-X KR, which I put into Korean myself and built. On 15 m at 21.074 MHz, Tx 1773 Hz, trading reports with JR1MVA in Japan. Is it the limit of the IC-705, or the curse of a ground-floor veranda antenna — that is the question.',
+  'gal.20.long': 'This is WSJT-X KR — WSJT-X with its menus and items put into Korean and built again. On 10 December 2026 at 03:34 UTC I set it to 15 m, 21.074 MHz, with Tx on 1773 Hz, and traded reports with JR1MVA in Japan. The left pane stacks the signals received, the right pane the ones I sent, and under them the band, the frequency, the Tx/Rx offsets and the distance to the other station — 1,017 km, azimuth 95° — sit on one line. In the window title I left “WSJT-X KR · DS2YTO Private v3.0.2-devel” as it is. How far a faint signal can be pulled out of the noise — is it the limit of the IC-705, or the curse of a ground-floor veranda antenna: that is the question.',
   'gal.20.date': '2026.12.10 · 15 m FT8 · Korean UI',
 
   'gal.21.title': 'Business card in the spirit of the Voyager Golden Record · front · pulsar map',
