@@ -35,7 +35,7 @@
   'ck.logbook': 'Logbook',
   'ck.logbookSub': 'Live contacts',
   'ck.story': 'Starlight',
-  'ck.storySub': 'Episodes 1–21',
+  'ck.storySub': 'Episodes 1–22',
   'ck.projects': 'Projects',
   'ck.projectsSub': '6 projects',
   'ck.gallery': 'Gallery',
@@ -177,6 +177,14 @@
   'letter.21.p5': 'Yet the reason our lives have not scattered and have rolled on to today may be the time endured without a word in an unseen place, and the quiet sincerity kept there. Even without shining, the weight does not disappear.',
   'letter.21.tags': '#Universe #Astronomy #Physics #DarkMatter #StarlightLetters #LifePhilosophy',
   'letter.21.link': 'Read the original on KakaoStory <span aria-hidden="true">↗</span>',
+
+  'letter.22.title': 'The faintest signal that pierces a cloud of dust, the 21cm line',
+  'letter.22.p1': 'Inside a single hydrogen atom just two things face each other, a proton and an electron. When the electron, which had been spinning like a top and pointing the same way, happens to turn the other way, that one tiny flip sends out a faint radio wave twenty-one centimetres long.',
+  'letter.22.p2': 'A single hydrogen atom waits on average ten million years to give out this signal once. Nothing seems to happen before our eyes, but because there is so much hydrogen scattered through a galaxy, this quiet twenty-one-centimetre radio still flows like a river through the universe.',
+  'letter.22.p3': 'Starlight that meets a thick cloud of cosmic dust is blocked and never reaches our eyes. But this small wave, twenty-one centimetres long, walks wordlessly out between the dust grains and drew for the first time a map of our galaxy\'s spiral arms that we had never seen from outside.',
+  'letter.22.p4': 'Between people, too, a tiny resolve — turning once inside myself instead of raising my voice — sometimes crosses the world. Even if it does not become light right before my eyes, small signals patiently piled up always find their own way through thick darkness.',
+  'letter.22.tags': '#Universe #Astronomy #Physics #RadioAstronomy #Hydrogen21cmLine #StarlightLetters #LifePhilosophy',
+  'letter.22.link': 'Read the original on KakaoStory <span aria-hidden="true">↗</span>',
 
   'letter.20.title': 'A small beat stronger than force, resonance',
   'letter.20.p1': 'Sometimes the very thing that would not budge under a force of the same size sways greatly at the lightest touch. In physics this is called resonance.',
