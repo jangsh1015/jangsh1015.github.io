@@ -100,6 +100,12 @@
   'js8.img2alt': '同じ地図を韓国・中国・日本に寄せた画面。グレーラインが東アジアを横切り、灯っている局がほとんどない',
   'js8.foot': 'PSKReporter · 40m JS8 · 直近24時間 · DS2YTO の受信レポート',
   'js8.yt': 'YouTube で見る',
+  'js8dl.title': 'JS8Call Asia Windows 版 <span class="mono">KO · JA · ZH · EN</span>',
+  'js8dl.p': '韓国語・日本語・中国語・英語の画面を備えた Windows 版 JS8Call の公開ビルドです。送信欄に自分の言葉で書き「英語に翻訳」を押すと、英語になって出ていきます。無線機・CAT・オーディオの設定は元の JS8Call と同じなので、いつもの無線機がそのまま使えます。',
+  'js8dl.setup': 'インストーラー (.exe)',
+  'js8dl.zip': 'ポータブル (.zip)',
+  'js8dl.src': 'ソース・ガイド',
+  'js8dl.note': 'インストール時に 한국어・日本語・中文・English から言語を選べます。アプリ内の Asia → Setup guide に無線機・USB オーディオ・40m の手順がその言語で入っています。GPLv3・JS8Call 2.3.2 ベース。',
 
   'story.h2': '星光交信 · 宇宙と人生の話',
   'story.lead': '毎日未明、星が沈む時間に短い文章を残しています。',

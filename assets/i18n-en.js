@@ -100,6 +100,12 @@
   'js8.img2alt': 'The same map zoomed on Korea, China and Japan — the grey line crossing East Asia with almost no stations lit',
   'js8.foot': 'PSK Reporter · 40 m JS8 · last 24 hours · DS2YTO reception reports',
   'js8.yt': 'Watch on YouTube',
+  'js8dl.title': 'JS8Call Asia for Windows <span class="mono">KO · JA · ZH · EN</span>',
+  'js8dl.p': 'A public Windows build of JS8Call with Korean, Japanese, Chinese and English screens. Write in your own language in the transmit box, press Translate to English, and it goes out in English. Radio, CAT and audio work exactly as in JS8Call, so the radio you already use is fine.',
+  'js8dl.setup': 'Installer (.exe)',
+  'js8dl.zip': 'Portable (.zip)',
+  'js8dl.src': 'Source · guide',
+  'js8dl.note': 'Setup asks which language to use - 한국어, 日本語, 中文 or English - and Asia → Setup guide in the app holds the radio, USB audio and 40 m steps in that language. GPLv3, based on JS8Call 2.3.2.',
 
   'story.h2': 'Starlight letters · notes on the universe and life',
   'story.lead': 'Every dawn, in the hour the stars go down, I leave a short piece of writing.',

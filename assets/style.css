@@ -1003,7 +1003,8 @@ a { color: inherit; text-decoration: none; }
 .js8-body,
 .js8-invite,
 .js8-maps,
-.js8-foot { position: relative; z-index: 1; }
+.js8-foot,
+.js8-dl { position: relative; z-index: 1; }
 
 .js8-label {
   display: inline-flex;
@@ -1121,6 +1122,68 @@ a { color: inherit; text-decoration: none; }
 }
 @media (max-width: 520px) {
   .js8-footrow { gap: 10px; }
+}
+
+
+/* JS8Call Asia 다운로드 카드 */
+.js8-dl {
+  margin-top: 16px;
+  padding: 15px 18px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--line-strong);
+  background: rgba(127, 216, 255, 0.05);
+}
+.js8-dl-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.js8-dl-badge {
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 217, 160, 0.28);
+  background: rgba(255, 217, 160, 0.08);
+}
+.js8-dl h4 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.js8-dl h4 .mono {
+  margin-left: 4px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+.js8-dl-p {
+  margin: 10px 0 0;
+  font-size: 13.8px;
+  line-height: 1.85;
+  color: var(--ink-soft);
+}
+.js8-dl-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 13px;
+}
+.js8-dl-actions .btn { gap: 7px; }
+.js8-dl-note {
+  margin: 11px 0 0;
+  font-size: 11.5px;
+  line-height: 1.72;
+  color: var(--ink-dim);
+}
+.js8-dl-note .mono { color: var(--gold); }
+@media (max-width: 520px) {
+  .js8-dl-actions .btn { width: 100%; justify-content: center; }
 }
 
 @media (max-width: 860px) {

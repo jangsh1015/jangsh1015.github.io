@@ -99,6 +99,12 @@
   'js8.img2alt': '同一张地图拉到韩国、中国、日本一带，灰线横穿东亚，几乎没有亮着的台站',
   'js8.foot': 'PSKReporter · 40m JS8 · 最近 24 小时 · DS2YTO 的接收报告',
   'js8.yt': '在 YouTube 观看',
+  'js8dl.title': 'JS8Call Asia Windows 版 <span class="mono">KO · JA · ZH · EN</span>',
+  'js8dl.p': '带韩语、日语、中文、英语界面的 Windows 版 JS8Call 公开发行版。在发射栏用自己的语言书写,按下“翻译成英语”即以英语发出。电台、CAT、音频的设置与原版一致,现有电台可直接使用。',
+  'js8dl.setup': '安装程序 (.exe)',
+  'js8dl.zip': '免安装 (.zip)',
+  'js8dl.src': '源码 · 指南',
+  'js8dl.note': '安装时可从 한국어、日本語、中文、English 中选择语言;应用内 Asia → Setup guide 提供该语言的电台、USB 音频、40m 步骤。GPLv3,基于 JS8Call 2.3.2。',
 
   'story.h2': '星光通信 · 宇宙与人生的故事',
   'story.lead': '每天凌晨，在星星落下的时刻写下短短的几句。',
