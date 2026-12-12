@@ -50,7 +50,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=89">
+<link rel="stylesheet" href="assets/style.css?v=90">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
@@ -234,11 +234,15 @@
         </div>
 
         <div class="js8-body">
-          <figure class="js8-fig">
-            <img src="assets/js8/js8-40m-world.jpg" width="900" height="649" loading="lazy" decoding="async"
-                 alt="PSK Reporter 40m JS8 세계 지도. 미국·유럽·남아공·호주에는 핀이 빽빽한데 동아시아에는 핀이 거의 없다"
-                 data-i18n-aria="js8.img1alt">
-            <figcaption data-i18n="js8.cap1">PSK Reporter 40m JS8 지도, 최근 24시간. 미국·유럽·남아공·호주는 핀이 빽빽한데 동아시아에는 핀이 거의 없습니다.</figcaption>
+          <figure class="js8-fig js8-fig-video">
+            <video controls playsinline preload="none"
+                   poster="assets/js8/js8-asia-poster.jpg?v=1" width="1280" height="720"
+                   aria-label="JS8Call KR에서 한국어로 인사를 적고 한→영으로 바꾸는 화면과 오른쪽 PSKReporter 40m JS8 지도"
+                   data-i18n-aria="js8.vidaria">
+              <source src="assets/video/ds2yto-js8-asia.mp4?v=1" type="video/mp4">
+              <span data-i18n="js8.vidfallback">영상을 재생할 수 없는 브라우저입니다.</span>
+            </video>
+            <figcaption data-i18n="js8.vidcap">JS8Call KR에서 한국어로 인사를 적고 ‘한→영’을 눌러 영어로 바꾸는 장면입니다. 오른쪽 PSK Reporter 지도에는 미국·유럽 핀만 가득합니다. (42초)</figcaption>
           </figure>
 
           <div class="js8-text">
@@ -247,6 +251,8 @@
               동아시아(한국·일본·중국)만 그야말로 적막강산이네요 😅</p>
             <p data-i18n="js8.p2">강원도 춘천 1층 베란다에서 IC-705 10W로 40m(7.078 MHz) 하트비트 쏘면서 동네 친구 기다리는 중입니다.
               FT8 숫자 교환만 하다 보니 가끔은 직접 타자 쳐서 안부 한 줄 나누고 싶어서 왔는데, 이 넓은 아시아에 저 혼자 살아있는 것 같아요 ㅎㅎ</p>
+            <p data-i18n="js8.p3">숫자만 오가는 FT8이 조금 아쉬워서 JS8Call을 한국어로 옮긴 JS8Call KR을 만들어 쓰고 있습니다.
+              한국어로 타자 치고 ‘한→영’ 버튼 한 번 누르면 영어로 바뀌어 나가니까, 안부 한 줄 나누는 일이 훨씬 편해졌습니다.</p>
           </div>
         </div>
 
@@ -256,12 +262,20 @@
             10W 작은 신호지만 반갑게 답장 드리겠습니다! 📡✨</p>
         </div>
 
-        <figure class="js8-fig js8-fig-wide">
-          <img src="assets/js8/js8-40m-eastasia.jpg" width="900" height="435" loading="lazy" decoding="async"
-               alt="같은 지도를 한·중·일 쪽으로 당긴 화면. 그레이 라인이 동아시아를 지나고 켜진 자리가 거의 없다"
-               data-i18n-aria="js8.img2alt">
-          <figcaption data-i18n="js8.cap2">같은 지도를 한·중·일 쪽으로 당겨 본 화면입니다. 회색 경계선(그레이 라인)이 동아시아를 지나는데, 이 넓은 땅에 켜진 자리가 손에 꼽습니다.</figcaption>
-        </figure>
+        <div class="js8-maps">
+          <figure class="js8-fig">
+            <img src="assets/js8/js8-40m-world.jpg" width="900" height="649" loading="lazy" decoding="async"
+                 alt="PSK Reporter 40m JS8 세계 지도. 미국·유럽·남아공·호주에는 핀이 빽빽한데 동아시아에는 핀이 거의 없다"
+                 data-i18n-aria="js8.img1alt">
+            <figcaption data-i18n="js8.cap1">PSK Reporter 40m JS8 지도, 최근 24시간. 미국·유럽·남아공·호주는 핀이 빽빽한데 동아시아에는 핀이 거의 없습니다.</figcaption>
+          </figure>
+          <figure class="js8-fig">
+            <img src="assets/js8/js8-40m-eastasia.jpg" width="900" height="435" loading="lazy" decoding="async"
+                 alt="같은 지도를 한·중·일 쪽으로 당긴 화면. 그레이 라인이 동아시아를 지나고 켜진 자리가 거의 없다"
+                 data-i18n-aria="js8.img2alt">
+            <figcaption data-i18n="js8.cap2">같은 지도를 한·중·일 쪽으로 당겨 본 화면입니다. 회색 경계선(그레이 라인)이 동아시아를 지나는데, 이 넓은 땅에 켜진 자리가 손에 꼽습니다.</figcaption>
+          </figure>
+        </div>
 
         <p class="js8-foot" data-i18n="js8.foot">PSK Reporter · 40 m JS8 · 최근 24시간 · DS2YTO 수신 보고</p>
       </article>
@@ -3502,10 +3516,10 @@
   }
 })();
 </script>
-<script src="assets/i18n-en.js?v=109"></script>
-<script src="assets/i18n-ja.js?v=109"></script>
-<script src="assets/i18n-zh.js?v=109"></script>
-<script src="assets/i18n-ru.js?v=109"></script>
+<script src="assets/i18n-en.js?v=110"></script>
+<script src="assets/i18n-ja.js?v=110"></script>
+<script src="assets/i18n-zh.js?v=110"></script>
+<script src="assets/i18n-ru.js?v=110"></script>
 <script src="assets/i18n.js?v=9"></script>
 <script src="assets/qrz-confirmed.js?v=qrz1209"></script>
 <script src="assets/logbook.js?v=qsl1209"></script>
