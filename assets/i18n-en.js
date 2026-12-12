@@ -85,6 +85,17 @@
   'radio.note': 'Logbook and profile are kept on QRZ.com.',
   'radio.btn': 'View DS2YTO on QRZ.com',
 
+  'js8.title': '📡 Wanted: a neighbour on 40 m JS8 in Asia',
+  'js8.p1': 'I opened the PSK Reporter 40 m JS8 map and got a surprise. The United States is so thick with pins there is no room to put a foot down, and Europe, Australia and South Africa are all lit up — while East Asia (Korea, Japan, China) is a genuine ghost town 😅',
+  'js8.p2': 'I am on a first-floor balcony in Chuncheon, Gangwon-do, sending heartbeats on 40 m (7.078 MHz) with an IC-705 at 10 W, waiting for a neighbour to turn up. FT8 has been nothing but exchanges of numbers, so now and then I want to type a line of hello by hand — and out in this wide Asia it feels as if I am the only one alive ㅎㅎ',
+  'js8.call1': 'OMs in Japan, OMs in China, and the stations of Korea!',
+  'js8.call2': 'Drop by 7.078 MHz for a moment and give me one friendly signal. It is only 10 W, but I will answer gladly! 📡✨',
+  'js8.cap1': 'The PSK Reporter 40 m JS8 map over the last 24 hours. Pins crowd the United States, Europe, South Africa and Australia, while East Asia has almost none.',
+  'js8.cap2': 'The same map pulled in over Korea, China and Japan. The grey line crosses East Asia, and only a handful of stations are lit in all that space.',
+  'js8.img1alt': 'PSK Reporter world map of 40 m JS8 — dense pins over the United States, Europe, South Africa and Australia, almost none over East Asia',
+  'js8.img2alt': 'The same map zoomed on Korea, China and Japan — the grey line crossing East Asia with almost no stations lit',
+  'js8.foot': 'PSK Reporter · 40 m JS8 · last 24 hours · DS2YTO reception reports',
+
   'story.h2': 'Starlight letters · notes on the universe and life',
   'story.lead': 'Every dawn, in the hour the stars go down, I leave a short piece of writing.',
   'story.p': 'A universe flowing toward ever more entropy, and within it one person’s day that shines for a moment. I publish my thoughts on physics, astronomy and life on KakaoStory as <strong>“Starlight Letters.”</strong>',
