@@ -98,6 +98,7 @@
   'js8.img1alt': 'PSKReporter 40m JS8 世界地图。美国、欧洲、南非、澳大利亚标记密集，东亚几乎没有',
   'js8.img2alt': '同一张地图拉到韩国、中国、日本一带，灰线横穿东亚，几乎没有亮着的台站',
   'js8.foot': 'PSKReporter · 40m JS8 · 最近 24 小时 · DS2YTO 的接收报告',
+  'js8.yt': '在 YouTube 观看',
 
   'story.h2': '星光通信 · 宇宙与人生的故事',
   'story.lead': '每天凌晨，在星星落下的时刻写下短短的几句。',

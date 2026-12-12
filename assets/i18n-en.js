@@ -99,6 +99,7 @@
   'js8.img1alt': 'PSK Reporter world map of 40 m JS8 — dense pins over the United States, Europe, South Africa and Australia, almost none over East Asia',
   'js8.img2alt': 'The same map zoomed on Korea, China and Japan — the grey line crossing East Asia with almost no stations lit',
   'js8.foot': 'PSK Reporter · 40 m JS8 · last 24 hours · DS2YTO reception reports',
+  'js8.yt': 'Watch on YouTube',
 
   'story.h2': 'Starlight letters · notes on the universe and life',
   'story.lead': 'Every dawn, in the hour the stars go down, I leave a short piece of writing.',

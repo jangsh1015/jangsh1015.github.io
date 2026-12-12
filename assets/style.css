@@ -1103,6 +1103,26 @@ a { color: inherit; text-decoration: none; }
   color: var(--ink-dim);
 }
 
+.js8-footrow {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-top: 14px;
+}
+.js8-footrow .js8-foot { margin: 0; }
+.js8-yt-ico {
+  font-size: 9px;
+  color: var(--gold);
+  letter-spacing: 0;
+}
+@media (max-width: 520px) {
+  .js8-footrow { gap: 10px; }
+}
+
 @media (max-width: 860px) {
   .js8-body { grid-template-columns: minmax(0, 1fr); }
 }
