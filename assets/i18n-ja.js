@@ -165,6 +165,10 @@
   'letter.m2.tags': '#リーダーシップ #できる人 #組織文化 #人生哲学 #メモ',
   'letter.badgeMemo': 'メモ',
   'letter.badgeExtra': '番外',
+  'letter.new': '🔥 最新の投稿',
+  'letter.like': '共感',
+  'letter.likeAria': 'この記事に共感する',
+  'letter.likedAria': 'この記事に共感しました',
 
   'letter.11.title': '地球の一日をゆっくりにした月の引力',
   'letter.11.p1': '数億年前、地球の一日はずっと短いものでした。十八時間ほどで太陽が昇り沈みを繰り返すほど、地球は息せき切って回っていました。',

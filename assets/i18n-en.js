@@ -165,6 +165,10 @@
   'letter.m3.tags': '#Church #GoodInfluence #LifePhilosophy #Notes',
   'letter.badgeMemo': 'Note',
   'letter.badgeExtra': 'Bonus',
+  'letter.new': '🔥 New post',
+  'letter.like': 'Like',
+  'letter.likeAria': 'Like this post',
+  'letter.likedAria': 'You liked this post',
 
   'letter.11.title': 'The pull of the moon that slowed the Earth\'s day',
   'letter.11.p1': 'Hundreds of millions of years ago, a day on Earth was far shorter than it is now. The sun rose and set again in a little over eighteen hours, so hurriedly was the Earth spinning.',

@@ -164,6 +164,10 @@
   'letter.m2.tags': '#领导力 #能干的人 #组织文化 #人生哲学 #笔记',
   'letter.badgeMemo': '笔记',
   'letter.badgeExtra': '番外',
+  'letter.new': '🔥 最新文章',
+  'letter.like': '共鸣',
+  'letter.likeAria': '为这篇文章点赞',
+  'letter.likedAria': '你已为这篇文章点赞',
 
   'letter.11.title': '让地球的一天慢下来的月亮引力',
   'letter.11.p1': '数亿年前，地球上的一天比现在短得多。大约十八个多小时，太阳就升起又落下，地球就是这样急促地旋转着。',

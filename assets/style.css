@@ -1363,6 +1363,85 @@ a { color: inherit; text-decoration: none; }
 }
 .letter-link:hover { gap: 10px; border-color: var(--cyan); }
 
+/* 공감(하트) 버튼 — 한 번 누르면 붉게 고정 */
+.letter-like {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px 4px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink-dim);
+  font: inherit;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+.letter-like-heart {
+  font-size: 13px;
+  filter: grayscale(1) opacity(0.55);
+  transition: filter 0.25s;
+}
+.letter-like:hover { border-color: rgba(255, 120, 150, 0.45); color: var(--ink); }
+.letter-like:hover .letter-like-heart { filter: grayscale(0.3) opacity(0.9); }
+.letter-like:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.letter-like.is-liked {
+  cursor: default;
+  color: #ffb3c4;
+  border-color: rgba(255, 120, 150, 0.5);
+  background: rgba(255, 90, 130, 0.12);
+  box-shadow: 0 0 14px rgba(255, 90, 130, 0.18);
+}
+.letter-like.is-liked .letter-like-heart { filter: none; }
+.letter-like.is-pop .letter-like-heart { animation: letter-like-pop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1); }
+.letter-like.is-pop { animation: letter-like-ring 0.6s ease-out; }
+@keyframes letter-like-pop {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.6) rotate(-12deg); }
+  60% { transform: scale(0.9) rotate(6deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes letter-like-ring {
+  0% { box-shadow: 0 0 0 0 rgba(255, 90, 130, 0.55); }
+  100% { box-shadow: 0 0 0 12px rgba(255, 90, 130, 0), 0 0 14px rgba(255, 90, 130, 0.18); }
+}
+
+/* 🔥 최근 새 글 배지 — 목록 맨 위 글에만 */
+.letter-new {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff3e0;
+  background: linear-gradient(90deg, rgba(255, 110, 70, 0.32), rgba(255, 190, 90, 0.28));
+  border: 1px solid rgba(255, 170, 100, 0.55);
+  box-shadow: 0 0 16px rgba(255, 130, 70, 0.28);
+  animation: letter-new-glow 2.4s ease-in-out infinite;
+}
+@keyframes letter-new-glow {
+  0%, 100% { box-shadow: 0 0 10px rgba(255, 130, 70, 0.2); }
+  50% { box-shadow: 0 0 20px rgba(255, 130, 70, 0.45); }
+}
+.letter-newest { border-color: rgba(255, 170, 100, 0.32); }
+
+@media (max-width: 520px) {
+  .letter > summary { gap: 9px; padding: 14px 14px; }
+  .letter-like { padding: 4px 8px 4px 7px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .letter-new,
+  .letter-like.is-pop,
+  .letter-like.is-pop .letter-like-heart { animation: none; }
+}
+
 .letter.is-folded { display: none; }
 .letters-more { display: flex; justify-content: center; margin-top: 14px; }
 .letters-more[hidden] { display: none; }
