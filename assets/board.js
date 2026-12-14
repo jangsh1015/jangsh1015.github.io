@@ -363,7 +363,7 @@
       nickEl.dispatchEvent(new Event('input'));
     }
   } catch (e) { /* 저장이 막혀도 그대로 쓴다 */ }
-  load(true);
+  load(false);
 
   /* 게시판 화면으로 들어오면 한 번 더 읽는다(다른 곳에서 남긴 글이 보이도록) */
   document.addEventListener('click', function (e) {
