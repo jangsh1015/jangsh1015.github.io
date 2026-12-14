@@ -302,9 +302,9 @@
                 adminFoot.textContent = t('board.adminFail');
                 del.disabled = false;
               } else {
-                adminFoot.textContent = t('board.adminOk');
                 if (d2) adminRender(d2);
                 else window.setTimeout(function () { loadAdmin(true); }, 400);
+                adminFoot.textContent = t('board.adminOk');
               }
             })
             .catch(function () {
