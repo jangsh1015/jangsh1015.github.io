@@ -156,6 +156,13 @@
   'letter.m2.p8': 'Protecting the person who does well. And raising the one who is still clumsy until their ability catches up. Watching a fair flow of work through to the end. That is what a real leader has to do.',
   'letter.m2.p9': 'If there is someone beside you now who quietly does more than their share, ask this before you hand them one more task. Am I protecting this person now, or using them up?',
   'letter.m2.tags': '#Leadership #GoodWorkers #WorkplaceCulture #LifePhilosophy #Notes',
+  'letter.m3.title': 'If I were to cross a church threshold again',
+  'letter.m3.p1': 'By chance I watched a short video about how Korean churches and American churches differ. All the way through it my head kept nodding, and a corner of my heart that I had folded away for a long time stirred quietly.',
+  'letter.m3.p2': 'Rather than hanging on worship services and gatherings all week long, they come together once on Sunday morning and give the rest of the days to living rightly in their own workplaces and homes. Rather than building walls out of church office, they call one another by name warmly, whatever their age, and keep a level, horizontal fellowship; they do not measure people by position or offering, nor press them for it. Above all, rather than going out to the street and straining to fill the seats with numbers, they pass love on by quietly reaching a hand to the homeless and to the struggling neighbours in the shelter.',
+  'letter.m3.p3': 'I am someone who has looked at the church not for grand doctrine, but because I liked that &ldquo;good influence&rdquo; that flows between person and person, and the heart that stands on the side of the weak without conditions. So when the words and the life did not match, and form and hierarchy came first, my heart cooled quickly and I turned my steps away more than once.',
+  'letter.m3.p4': 'But if it were a place like the American church in that video, the story would be different. In the quiet warmth that is handed over by a life rather than staged for show, I think I too could taste that good influence as it is.',
+  'letter.m3.p5': 'For a church like that, the thought came to me that I would like to cross the threshold once more and go in.',
+  'letter.m3.tags': '#Church #GoodInfluence #LifePhilosophy #Notes',
   'letter.badgeMemo': 'Note',
   'letter.badgeExtra': 'Bonus',
 
