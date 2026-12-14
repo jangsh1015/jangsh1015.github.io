@@ -156,6 +156,8 @@
   'letter.m2.p8': 'Protecting the person who does well. And raising the one who is still clumsy until their ability catches up. Watching a fair flow of work through to the end. That is what a real leader has to do.',
   'letter.m2.p9': 'If there is someone beside you now who quietly does more than their share, ask this before you hand them one more task. Am I protecting this person now, or using them up?',
   'letter.m2.tags': '#Leadership #GoodWorkers #WorkplaceCulture #LifePhilosophy #Notes',
+  'letter.badgeMemo': 'Note',
+  'letter.badgeExtra': 'Bonus',
 
   'letter.11.title': 'The pull of the moon that slowed the Earth\'s day',
   'letter.11.p1': 'Hundreds of millions of years ago, a day on Earth was far shorter than it is now. The sun rose and set again in a little over eighteen hours, so hurriedly was the Earth spinning.',
