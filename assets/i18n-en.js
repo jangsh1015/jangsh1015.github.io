@@ -707,6 +707,7 @@
   'board.msgSending': 'Posting…',
   'board.more': 'Read more',
   'board.less': 'Show less',
+  'board.adminDel': 'Delete',
   'board.adminOk': 'Deleted.',
   'board.adminDeleting': 'Deleting…',
   'board.adminFail': 'The PIN is wrong or the post could not be deleted.',

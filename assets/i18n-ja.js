@@ -707,6 +707,7 @@
   'board.msgSending': '書き込み中…',
   'board.more': '続きを読む',
   'board.less': '閉じる',
+  'board.adminDel': '削除',
   'board.adminOk': '削除しました。',
   'board.adminDeleting': '削除中…',
   'board.adminFail': 'PINが違うか、削除できませんでした。',

@@ -24,6 +24,7 @@
     'board.phBody': '하고 싶은 말을 남겨 주세요',
     'board.more': '더 보기',
     'board.less': '접기',
+    'board.adminDel': '삭제',
     'board.adminOk': '지웠습니다.',
     'board.adminDeleting': '지우는 중…',
     'board.adminFail': 'PIN이 맞지 않거나 지우지 못했습니다.',

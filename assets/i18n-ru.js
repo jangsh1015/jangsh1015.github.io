@@ -706,6 +706,7 @@
   'board.msgSending': 'Отправка…',
   'board.more': 'Читать дальше',
   'board.less': 'Свернуть',
+  'board.adminDel': 'Удалить',
   'board.adminOk': 'Удалено.',
   'board.adminDeleting': 'Удаление…',
   'board.adminFail': 'PIN неверный или удалить не удалось.',

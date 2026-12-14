@@ -706,6 +706,7 @@
   'board.msgSending': '发布中…',
   'board.more': '展开全文',
   'board.less': '收起',
+  'board.adminDel': '删除',
   'board.adminOk': '已删除。',
   'board.adminDeleting': '删除中…',
   'board.adminFail': 'PIN 不正确或删除失败。',
