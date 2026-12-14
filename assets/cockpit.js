@@ -1,6 +1,6 @@
 /* ── 조종석(cockpit) 화면 전환 ──────────────────────────────────────
    · 한 화면 홈(계기판)에서 실물 버튼을 누르면 그 섹션만 열린다.
-   · 주소 해시(#radio #logbook #story #projects #gallery #song)로 바로 열린다.
+   · 주소 해시(#radio #logbook #story #projects #gallery #song #board)로 바로 열린다.
    · 폭 901px 이상(PC)에서는 왼쪽 조종석 + 오른쪽 내용의 2단 대시보드로
      자동 전환되고, 처음 들어오면 무선(RADIO) 뷰가 오른쪽에 떠 있다.
    ────────────────────────────────────────────────────────────────── */
@@ -10,12 +10,14 @@
   var ROUTES = {
     '': 'home', top: 'home', home: 'home',
     radio: 'radio', logbook: 'logbook', story: 'story', writing: 'story',
-    projects: 'projects', gallery: 'gallery', song: 'song', music: 'song'
+    projects: 'projects', gallery: 'gallery', song: 'song', music: 'song',
+    board: 'board'
   };
   var TITLES = {
     home: 'COCKPIT',
     radio: '01 · RADIO', logbook: '02 · LOGBOOK', story: '03 · WRITING',
-    projects: '04 · PROJECTS', gallery: '05 · GALLERY', song: '06 · MUSIC'
+    projects: '04 · PROJECTS', gallery: '05 · GALLERY', song: '06 · MUSIC',
+    board: '07 · BOARD'
   };
   var nameEl = document.getElementById('ck-view-name');
   var navEl = document.querySelector('.nav');
