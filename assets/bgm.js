@@ -219,12 +219,14 @@
   /* ── 단추·표시 ─────────────────────────────────────────── */
   function paint() {
     var playing = !!(A.getAttribute('data-bgm-src') && !A.paused);
+    var here = viewTrack();                 /* 이 장의 곡 — 꺼 둔 상태에서도 그 장의 곡명을 보여 준다 */
+    var labelIdx = here >= 0 ? here : curIdx;
     btn.classList.toggle('is-on', playing);
     btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
-    btn.setAttribute('data-bgm-track', String(curIdx + 1));
+    btn.setAttribute('data-bgm-track', String(labelIdx + 1));
     btn.setAttribute('aria-label',
-      t(playing ? 'bgm.pause' : 'bgm.play', playing ? KO.pause : KO.play) + ' — ' + nameOf(curIdx));
-    btn.setAttribute('title', t('bgm.title', KO.title) + ' · ' + nameOf(curIdx));
+      t(playing ? 'bgm.pause' : 'bgm.play', playing ? KO.pause : KO.play) + ' — ' + nameOf(labelIdx));
+    btn.setAttribute('title', t('bgm.title', KO.title) + ' · ' + nameOf(labelIdx));
   }
 
   A.addEventListener('play', paint);
