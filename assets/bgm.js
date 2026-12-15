@@ -6,6 +6,9 @@
    · 다른 장으로 옮기면 지금 곡을 짧게(0.9초) 줄인 뒤 새 장의 노래로 바뀝니다.
    · 첫 화면(COCKPIT)과 06 음악에서는 저절로 흐르지 않고,
      그 화면으로 나가면 서서히 멈춥니다.
+   · 06 음악의 유튜브 영상이 흐르는 동안에는 어느 장에서도 BGM을 켜지 않습니다.
+     영상이 멈추거나 일시정지되면 그 장의 노래가 다시 흐르고,
+     ♪ BGM 단추를 직접 누르면 그 영상을 멈춘 뒤 배경음악을 켭니다.
    · ♪ BGM 단추는 여섯 장 모두에서 보이고, 그 장의 곡을 끄고 켤 수 있습니다.
      한 번 끄면 localStorage('sh_bgm_off')에 기억해 다른 장으로 옮겨도 다시 켜지지 않습니다.
    · 브라우저가 자동재생을 막으면(모바일) 화면을 처음 누르거나 장 링크를 누를 때 시작합니다.
@@ -20,6 +23,7 @@
   var FADE_OUT_MS = 1600;  /* 장을 벗어나거나 단추로 끌 때 */
   var SWAP_MS = 900;       /* 다른 장의 곡으로 바꿀 때 */
   var LOOP_MS = 700;       /* 곡이 끝나 처음부터 다시 올라올 때 */
+  var MUSIC_STOP_MS = 450; /* 06 음악으로 들어오거나 영상이 시작될 때 */
   var OFF_KEY = 'sh_bgm_off';
 
   /* 장 이름(data-view) → 곡 번호 */
@@ -41,6 +45,7 @@
     play: '배경음악 켜기',
     pause: '배경음악 끄기',
     title: '배경음악',
+    music: '06 음악이 흐르는 중 — 누르면 그 음악을 멈추고 배경음악을 켭니다',
     t: [
       '전파와 별빛',
       '먼 바다의 안부',
@@ -155,15 +160,132 @@
     });
   }
 
+  /* ── 06 음악 유튜브 플레이어 ───────────────────────────── */
+  /* 유튜브 iframe은 부모 화면과 postMessage로 이야기한다.
+     iframe 주소에 enablejsapi=1이 붙어 있어야 하고(index.html),
+     'listening'을 보내면 플레이어가 재생 상태(playerState)를 알려 준다.
+       1 재생 · 3 버퍼링 · 2 일시정지 · 0 끝 · 5/–1 시작 전
+     하나라도 1·3이면 음악이 흐르는 중으로 본다. */
+  var YT_ORIGINS = { 'https://www.youtube-nocookie.com': 1, 'https://www.youtube.com': 1 };
+  var YT_POKE_MS = [700, 1600, 3200, 6000, 11000];   /* 플레이어가 늦게 뜨는 경우를 위해 몇 번 더 */
+  var ytFrames = [];
+  var musicPlaying = false;
+
+  function ytPost(rec, msg) {
+    try { rec.el.contentWindow.postMessage(JSON.stringify(msg), '*'); } catch (e) { /* 아직 창이 없다 */ }
+  }
+  function ytPoke(rec) {   /* 상태 알림을 걸어 둔다 (여러 번 보내도 무해하다) */
+    ytPost(rec, { event: 'listening', id: rec.id, channel: 'widget' });
+    ytPost(rec, { event: 'command', func: 'addEventListener', args: ['onStateChange'], id: rec.id });
+  }
+  function ytWatch(el) {
+    if (el._bgmYt) return;
+    el._bgmYt = true;
+    var rec = { el: el, id: 'bgmyt' + (ytFrames.length + 1), state: -1, ct: null, movedAt: 0 };
+    ytFrames.push(rec);
+    ytPoke(rec);
+    el.addEventListener('load', function () {
+      /* 새 영상으로 갈아 끼우는 중이면 재생이 이어지는 것으로 본다 */
+      rec.state = (rec.state === 1 || rec.state === 3) ? 3 : -1;
+      rec.ct = null;
+      ytPoke(rec);
+      for (var i = 0; i < YT_POKE_MS.length; i++) {
+        window.setTimeout((function (r) { return function () { ytPoke(r); }; })(rec), YT_POKE_MS[i]);
+      }
+    });
+  }
+  function ytSet(rec, st) {
+    if (st === rec.state || st === null) return;
+    rec.state = st;
+    ytApply();
+  }
+  /* 플레이어가 보내오는 상태 — playerState가 있으면 그대로 쓰고,
+     없으면 재생 위치(currentTime)가 나아가는지로 판단한다.
+     유튜브는 재생 위치를 0.25초 간격으로 보내 주므로,
+     2.2초 넘게 같은 자리에 멈춰 있으면 멈춘 것으로 본다(버퍼링과 구분). */
+  function ytInfo(rec, info) {
+    var now = Date.now();
+    var st = (typeof info.playerState === 'number') ? info.playerState : null;
+    if (typeof info.currentTime === 'number') {
+      var ct = info.currentTime;
+      if (rec.ct === null || ct > rec.ct + 0.12) {
+        if (rec.ct !== null && st === null) st = 1;   /* 앞으로 나아갔다 — 재생 중 */
+        rec.ct = ct;
+        rec.movedAt = now;
+      } else if (Math.abs(ct - rec.ct) <= 0.12) {
+        rec.ct = ct;
+        if (st === null && rec.state === 1 && now - rec.movedAt > 2200) st = 2;
+      } else {
+        rec.ct = ct;                                  /* 되감거나 다른 영상으로 */
+        rec.movedAt = now;
+      }
+    }
+    ytSet(rec, st);
+  }
+  function ytScan() {
+    var list = document.querySelectorAll('iframe[src*="youtube"]');
+    for (var i = 0; i < list.length; i++) ytWatch(list[i]);
+  }
+  function ytPauseAll() {
+    for (var i = 0; i < ytFrames.length; i++) {
+      var s = ytFrames[i].state;
+      if (s === 1 || s === 3) {
+        ytPost(ytFrames[i], { event: 'command', func: 'pauseVideo', args: [], id: ytFrames[i].id });
+        ytFrames[i].state = 2;
+      }
+    }
+    ytApply();
+  }
+  function ytFrameOf(src) {
+    for (var i = 0; i < ytFrames.length; i++) if (ytFrames[i].el.contentWindow === src) return ytFrames[i];
+    return null;
+  }
+  /* 음악이 흐르는지 다시 판단해 BGM을 맞춘다 */
+  function ytApply() {
+    var any = false;
+    for (var i = 0; i < ytFrames.length; i++) {
+      var s = ytFrames[i].state;
+      if (s === 1 || s === 3) { any = true; break; }
+    }
+    if (any === musicPlaying) { paint(); return; }
+    musicPlaying = any;
+    /* style.css — 음악이 흐르는 동안 06 장을 display:none 대신 화면 밖에 둔다 */
+    document.documentElement.classList.toggle('music-playing', musicPlaying);
+    if (musicPlaying) {
+      if (!A.paused) stop(MUSIC_STOP_MS);
+      else paint();
+    } else {
+      paint();
+      sync();   /* 영상이 멈췄으니 이 장의 배경음악을 다시 올린다 */
+    }
+  }
+  window.addEventListener('message', function (e) {
+    if (!YT_ORIGINS[e.origin]) return;
+    var rec = ytFrameOf(e.source);
+    if (!rec) return;
+    var d = e.data;
+    if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { return; } }
+    if (!d || typeof d !== 'object') return;
+    if (d.event === 'onReady') { ytPoke(rec); return; }
+    if (d.event === 'onStateChange' && typeof d.info === 'number') { ytSet(rec, d.info); return; }
+    if (d.event === 'infoDelivery' && d.info && typeof d.info === 'object') ytInfo(rec, d.info);
+  });
+
   /* ── 지금 장에 맞추기 ──────────────────────────────────── */
   /* 장이 바뀔 때마다 불린다. 그 장의 곡이 흐르게 하고,
-     곡이 없는 장(첫 화면·음악)에서는 멈춘다. */
+     곡이 없는 장(첫 화면·음악)과 06 음악이 흐르는 동안에는 멈춘다. */
   function sync() {
     var i = viewTrack();
     var my = ++seq;
 
+    if (musicPlaying) {                /* 06 음악이 흐르면 어느 장에서도 켜지 않는다 */
+      if (!A.paused) stop(MUSIC_STOP_MS);
+      else paint();
+      return;
+    }
+
     if (userOff || i < 0) {            /* 껐거나, 곡이 없는 장 */
-      if (!A.paused) stop(FADE_OUT_MS);
+      if (!A.paused) stop(viewName() === 'song' ? MUSIC_STOP_MS : FADE_OUT_MS);
       else paint();
       return;
     }
@@ -190,7 +312,7 @@
   /* 머무는 동안 곡이 끝나면 처음부터 다시 조용히 올려 계속 반복한다 */
   function onEnded() {
     if (this !== A) return;
-    if (userOff || viewTrack() < 0) {
+    if (userOff || musicPlaying || viewTrack() < 0) {
       A.volume = 0;
       paint();
       return;
@@ -222,11 +344,15 @@
     var here = viewTrack();                 /* 이 장의 곡 — 꺼 둔 상태에서도 그 장의 곡명을 보여 준다 */
     var labelIdx = here >= 0 ? here : curIdx;
     btn.classList.toggle('is-on', playing);
+    btn.classList.toggle('is-music', musicPlaying);
     btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
     btn.setAttribute('data-bgm-track', String(labelIdx + 1));
     btn.setAttribute('aria-label',
       t(playing ? 'bgm.pause' : 'bgm.play', playing ? KO.pause : KO.play) + ' — ' + nameOf(labelIdx));
-    btn.setAttribute('title', t('bgm.title', KO.title) + ' · ' + nameOf(labelIdx));
+    var ko = (document.documentElement.getAttribute('lang') || 'ko').slice(0, 2) === 'ko';
+    btn.setAttribute('title', (musicPlaying && ko)
+      ? KO.music
+      : t('bgm.title', KO.title) + ' · ' + nameOf(labelIdx));
   }
 
   A.addEventListener('play', paint);
@@ -243,7 +369,9 @@
     } else {
       userOff = false;
       remember('0');
-      playIndex(i);                  /* 그 장의 곡을 처음부터 다시 */
+      /* 겹치지 않게 영상을 먼저 멈추고, 그 뒤 이 장의 곡을 올린다 */
+      if (musicPlaying) ytPauseAll();
+      else playIndex(i);
     }
   });
 
@@ -253,7 +381,7 @@
     document.removeEventListener('pointerdown', onFirstGesture, true);
     document.removeEventListener('keydown', onFirstGesture, true);
     gestureBound = false;
-    if (!userOff && viewTrack() >= 0 && A.paused) playIndex(curIdx);
+    if (!userOff && !musicPlaying && viewTrack() >= 0 && A.paused) playIndex(curIdx);
   }
   function waitGesture() {
     if (gestureBound) return;
@@ -265,7 +393,7 @@
   /* 모바일에서 장으로 들어가는 누름 자체를 재생 시작 신호로 쓴다
      (해시 이동 뒤 play()를 부르면 사파리가 막는 경우가 있다) */
   document.addEventListener('click', function (e) {
-    if (userOff) return;
+    if (userOff || musicPlaying) return;
     var el = e.target;
     while (el && el !== document) {
       if (el.tagName === 'A') break;
@@ -290,11 +418,12 @@
     });
   }
   window.addEventListener('hashchange', function () { window.setTimeout(sync, 0); });
-  window.addEventListener('load', sync);
+  window.addEventListener('load', function () { sync(); ytScan(); });
 
   /* ── 시작 ─────────────────────────────────────────────── */
   var first = viewTrack();
   curIdx = first >= 0 ? first : 0;
+  ytScan();
   paint();
   sync();
 })();

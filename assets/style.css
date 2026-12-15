@@ -4931,6 +4931,19 @@ html[data-view="song"] #song,
 html[data-view="board"] #board { display: block; }
 .ck-main > .section:first-of-type { border-top: 0; }
 .ck-main .section { padding: 34px 0 72px; }
+
+/* ── 06 음악의 영상이 흐르는 동안 ─────────────────────────────
+   그 장을 display:none으로 지우면 유튜브 플레이어가 멈춘다.
+   그래서 영상이 흐르는 동안에는 06 장을 화면 밖에 그대로 두어
+   다른 장으로 옮겨도 음악이 끊기지 않게 한다. (assets/bgm.js) */
+html.music-playing:not([data-view="song"]) #song {
+  display: block;
+  position: absolute;
+  top: 0;
+  left: -30000px;
+  width: 100%;
+  pointer-events: none;
+}
 .ck-main .section .wrap { padding-left: 26px; padding-right: 26px; }
 
 /* ── 소개 영상 창 ────────────────────────────────────────── */
@@ -5532,6 +5545,10 @@ html[data-view="song"] .bgm-btn { display: none; }
 }
 .bgm-btn.is-on .bgm-bars i:nth-child(2) { animation-delay: 0.19s; }
 .bgm-btn.is-on .bgm-bars i:nth-child(3) { animation-delay: 0.38s; }
+
+/* 06 음악의 영상이 흐르는 동안 — BGM은 겹치지 않게 조용히 물러나 있다 */
+.bgm-btn.is-music { opacity: 0.55; }
+.bgm-btn.is-music .bgm-note { color: var(--cyan); opacity: 0.85; }
 
 @keyframes bgmBar {
   0%, 100% { height: 3px; }
