@@ -63,10 +63,12 @@
     'dir.h3': '방향별 전파 — 최근 70건 자동 계산',
     'dir.sub': '춘천 PM37uu(37.8588, 127.7354)에서 본 상대 방위로 나눈 기록입니다. 새 교신이 들어오면 그 자리에서 다시 셉니다.',
     'dir.legend': '방향 칸은 위에서부터 교신 수 · 비율 / 내가 받은 RST · 상대가 받은 RST(dB) / 평균 거리 · 최장 거리(km)입니다.',
-    'dir.skip': '그리드를 알 수 없는 {n}건은 방향 계산에서 뺐습니다.',
+    'dir.skip': '방향 계산에서 뺀 기록: 그리드를 알 수 없는 {n}건.',
     'dir.home': '춘천',
     'dir.homeSub': 'PM37uu',
-    'dir.count': '{n}건 · {p}%',
+    'dir.count': '{n}{u} · {p}%',
+    'dir.unitOne': '건',
+    'dir.unitMany': '건',
     'dir.rst': 'RST {a} / {b}',
     'dir.km': '{a} / {b} km',
     'dir.aria': '방향별 전파 통계',
@@ -620,7 +622,9 @@
         + ' aria-label="' + n + ' — ' + tidy(g.c * 1) + '">'
         + '<span class="log-dir-name">' + n + '</span>'
         + '<span class="log-dir-bar"><i style="width:' + pct + '%"></i></span>'
-        + '<span class="log-dir-count">' + fill(t('dir.count'), { n: tidy(g.c), p: pct }) + '</span>'
+        + '<span class="log-dir-count">' + fill(t('dir.count'), {
+          n: tidy(g.c), p: pct, u: g.c === 1 ? t('dir.unitOne') : t('dir.unitMany')
+        }) + '</span>'
         + '<span class="log-dir-meta" title="' + t('dir.legend') + '">' + rst + '</span>'
         + '<span class="log-dir-meta">' + km + '</span>'
         + '</div>';
