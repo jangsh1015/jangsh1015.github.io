@@ -25,7 +25,10 @@
     prev: document.getElementById('log-prev'),
     next: document.getElementById('log-next'),
     page: document.getElementById('log-page'),
-    adi: document.getElementById('log-adi')
+    adi: document.getElementById('log-adi'),
+    dirGrid: document.getElementById('log-dir-grid'),
+    dirLegend: document.getElementById('log-dir-legend'),
+    dirRead: document.getElementById('log-dir-read')
   };
 
   var PAGE = 20;
@@ -56,6 +59,21 @@
     'log.drawerCount': '교신 {n}회',
     'log.drawerNow': '현재',
     'log.drawerNote': '콜사인 옆 [기록 N건]을 누르면, 그 콜사인과 지금까지 교신한 첫 교신부터 최근까지의 기록이 그 줄 아래 작은 서랍으로 펼쳐집니다.',
+
+    'dir.h3': '방향별 전파 — 최근 70건 자동 계산',
+    'dir.sub': '춘천 PM37uu(37.8588, 127.7354)에서 본 상대 방위로 나눈 기록입니다. 새 교신이 들어오면 그 자리에서 다시 셉니다.',
+    'dir.legend': '방향 칸은 위에서부터 교신 수 · 비율 / 내가 받은 RST · 상대가 받은 RST(dB) / 평균 거리 · 최장 거리(km)입니다.',
+    'dir.skip': '그리드를 알 수 없는 {n}건은 방향 계산에서 뺐습니다.',
+    'dir.home': '춘천',
+    'dir.homeSub': 'PM37uu',
+    'dir.count': '{n}건 · {p}%',
+    'dir.rst': 'RST {a} / {b}',
+    'dir.km': '{a} / {b} km',
+    'dir.aria': '방향별 전파 통계',
+    'dir.condTitle': '운용 조건',
+    'dir.cond': '아파트 1층 베란다 · 45° 틸트 와이어 · AH-705 · 10W 이하 QRP',
+    'dir.readTitle': '품평',
+    'dir.read': '1층 베란다라 주변 동과 지면에 가리기 쉬운 자리입니다. 안테나를 45°로 기울여 수평 성분(국내 근거리)과 수직 성분(일본·중국 1,000km 이상)을 함께 얻고 있고, 트인 남서·동·서쪽(최근 70건의 약 {sw}%)으로 전파가 안정적으로 뻗습니다. 건물 뒤로 막히는 북쪽은 차폐와 지형 탓에 수가 적습니다.',
 
     'qsl.btn': 'QSL',
     'qsl.btnAria': '{call} 교신의 QSL 카드 만들기',
@@ -502,6 +520,122 @@
     return out;
   }
 
+  /* ── 방향별 전파 통계 (최근 70건) ─────────────────────────
+     · 각 기록의 그리드를 춘천 PM37uu 기준 방위각으로 바꿔 8방위로 나눈다.
+     · 새 교신이 들어올 때마다 render() 안에서 다시 센다. */
+  var DIR_N = 70;
+  var HOME = { lat: 37.8588, lon: 127.7354 };
+  var DIRS = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+  /* 3×3 격자 배치 — 가운데 칸은 내 위치 */
+  var DIR_LAYOUT = ['NW', 'N', 'NE', 'W', '', 'E', 'SW', 'S', 'SE'];
+
+  function gridLatLon(g) {
+    if (!g || g.length < 4) return null;
+    g = String(g).toUpperCase();
+    var A = g.charCodeAt(0) - 65, B = g.charCodeAt(1) - 65;
+    var C = g.charCodeAt(2) - 48, D = g.charCodeAt(3) - 48;
+    if (A < 0 || A > 17 || B < 0 || B > 17 || C < 0 || C > 9 || D < 0 || D > 9) return null;
+    var lon0 = -180 + A * 20 + C * 2;
+    var lat0 = -90 + B * 10 + D;
+    var lon = lon0 + 1, lat = lat0 + 0.5;
+    if (g.length >= 6) {
+      var E = g.charCodeAt(4) - 65, F = g.charCodeAt(5) - 65;
+      if (E >= 0 && E < 24 && F >= 0 && F < 24) {
+        lon = lon0 + (E + 0.5) * 5 / 60;
+        lat = lat0 + (F + 0.5) * 2.5 / 60;
+      }
+    }
+    return { lat: lat, lon: lon };
+  }
+
+  function bearingTo(lat, lon) {
+    var r = Math.PI / 180;
+    var la1 = HOME.lat * r, la2 = lat * r, dl = (lon - HOME.lon) * r;
+    var y = Math.sin(dl) * Math.cos(la2);
+    var x = Math.cos(la1) * Math.sin(la2) - Math.sin(la1) * Math.cos(la2) * Math.cos(dl);
+    return (Math.atan2(y, x) / r + 360) % 360;
+  }
+
+  function dirOf(brg) {
+    return DIRS[Math.floor((brg + 22.5) / 45) % 8];
+  }
+
+  function rstNum(v) {
+    var m = String(v == null ? '' : v).match(/-?\d+/);
+    return m ? parseInt(m[0], 10) : null;
+  }
+
+  function sgn(n) {
+    return (n > 0 ? '+' : '') + n;
+  }
+
+  function fill(str, map) {
+    return String(str).replace(/\{(\w+)\}/g, function (all, k) {
+      return map[k] != null ? map[k] : all;
+    });
+  }
+
+  function renderDirs() {
+    if (!el.dirGrid) return;
+    var recent = state.qsos.slice(0, DIR_N);
+    var agg = {}, i, n;
+    for (i = 0; i < DIRS.length; i++) {
+      agg[DIRS[i]] = { c: 0, rs: 0, rsn: 0, rr: 0, rrn: 0, km: 0, kmn: 0, kx: 0 };
+    }
+    var used = 0, skipped = 0;
+    for (i = 0; i < recent.length; i++) {
+      var q = recent[i];
+      var ll = gridLatLon(q.grid);
+      if (!ll) { skipped++; continue; }
+      var d = agg[dirOf(bearingTo(ll.lat, ll.lon))];
+      if (!d) { skipped++; continue; }
+      d.c++; used++;
+      var a = rstNum(q.rs), b = rstNum(q.rr);
+      if (a !== null) { d.rs += a; d.rsn++; }
+      if (b !== null) { d.rr += b; d.rrn++; }
+      var km = Number(q.km);
+      if (isFinite(km) && km > 0) { d.km += km; d.kmn++; if (km > d.kx) d.kx = km; }
+    }
+
+    var html = '';
+    for (i = 0; i < DIR_LAYOUT.length; i++) {
+      n = DIR_LAYOUT[i];
+      if (!n) {
+        html += '<div class="log-dir-cell log-dir-home" role="listitem">'
+          + '<span class="log-dir-name">' + t('dir.home') + '</span>'
+          + '<span class="log-dir-meta">' + t('dir.homeSub') + '</span>'
+          + '</div>';
+        continue;
+      }
+      var g = agg[n];
+      var pct = used ? Math.round(g.c * 100 / used) : 0;
+      var rs = g.rsn ? Math.round(g.rs / g.rsn) : null;
+      var rr = g.rrn ? Math.round(g.rr / g.rrn) : null;
+      var rst = (rs === null && rr === null) ? '–'
+        : fill(t('dir.rst'), { a: rs === null ? '–' : sgn(rs), b: rr === null ? '–' : sgn(rr) });
+      var km = g.kmn ? fill(t('dir.km'), {
+        a: tidy(Math.round(g.km / g.kmn)), b: tidy(Math.round(g.kx))
+      }) : '–';
+      html += '<div class="log-dir-cell' + (g.c ? '' : ' is-empty') + '" role="listitem"'
+        + ' aria-label="' + n + ' — ' + tidy(g.c * 1) + '">'
+        + '<span class="log-dir-name">' + n + '</span>'
+        + '<span class="log-dir-bar"><i style="width:' + pct + '%"></i></span>'
+        + '<span class="log-dir-count">' + fill(t('dir.count'), { n: tidy(g.c), p: pct }) + '</span>'
+        + '<span class="log-dir-meta" title="' + t('dir.legend') + '">' + rst + '</span>'
+        + '<span class="log-dir-meta">' + km + '</span>'
+        + '</div>';
+    }
+    el.dirGrid.innerHTML = html;
+
+    if (el.dirLegend) {
+      el.dirLegend.textContent = t('dir.legend') + (skipped ? ' ' + fill(t('dir.skip'), { n: skipped }) : '');
+    }
+    if (el.dirRead) {
+      var sw = agg.SW.c + agg.W.c + agg.E.c;
+      el.dirRead.textContent = fill(t('dir.read'), { sw: used ? Math.round(sw * 100 / used) : 0 });
+    }
+  }
+
   function renderBands() {
     if (el.bands) {
       el.bands.innerHTML = '';
@@ -542,6 +676,7 @@
     if (el.today) el.today.textContent = tidy(state.today);
     if (el.ctry) el.ctry.textContent = tidy(state.countries);
     renderBands();
+    renderDirs();
 
     var rows = filtered();
     var pages = Math.max(1, Math.ceil(rows.length / PAGE));

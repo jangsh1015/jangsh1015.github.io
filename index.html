@@ -50,7 +50,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=95">
+<link rel="stylesheet" href="assets/style.css?v=96">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
@@ -506,6 +506,19 @@
           <ul class="log-band-list" id="log-band-list"></ul>
         </div>
       </div>
+
+      <section class="glass log-dir" id="log-dir" aria-labelledby="log-dir-h">
+        <div class="log-dir-top">
+          <h3 class="log-dir-h" id="log-dir-h" data-i18n="dir.h3">방향별 전파 — 최근 70건 자동 계산</h3>
+          <p class="log-dir-sub" data-i18n="dir.sub">춘천 PM37uu(37.8588, 127.7354)에서 본 상대 방위로 나눈 기록입니다. 새 교신이 들어오면 그 자리에서 다시 셉니다.</p>
+          <p class="log-dir-legend" id="log-dir-legend">방향 칸은 위에서부터 교신 수 · 비율 / 내가 받은 RST · 상대가 받은 RST(dB) / 평균 거리 · 최장 거리(km)입니다.</p>
+        </div>
+        <div class="log-dir-grid" id="log-dir-grid" role="list" aria-label="방향별 전파 통계" data-i18n-aria="dir.aria"></div>
+        <div class="log-dir-foot">
+          <p class="log-dir-line"><span class="log-dir-tag" data-i18n="dir.condTitle">운용 조건</span><span class="log-dir-body" data-i18n="dir.cond">아파트 1층 베란다 · 45° 틸트 와이어 · AH-705 · 10W 이하 QRP</span></p>
+          <p class="log-dir-line"><span class="log-dir-tag" data-i18n="dir.readTitle">품평</span><span class="log-dir-body" id="log-dir-read" data-i18n="dir.read">1층 베란다라 주변 동과 지면에 가리기 쉬운 자리입니다. 안테나를 45°로 기울여 수평 성분(국내 근거리)과 수직 성분(일본·중국 1,000km 이상)을 함께 얻고 있고, 트인 남서·동·서쪽(최근 70건의 약 {sw}%)으로 전파가 안정적으로 뻗습니다. 건물 뒤로 막히는 북쪽은 차폐와 지형 탓에 수가 적습니다.</span></p>
+        </div>
+      </section>
 
       <article class="glass log-card">
         <div class="log-tools">
@@ -3793,14 +3806,14 @@
   }
 })();
 </script>
-<script src="assets/i18n-en.js?v=124"></script>
-<script src="assets/i18n-ja.js?v=124"></script>
-<script src="assets/i18n-zh.js?v=124"></script>
-<script src="assets/i18n-ru.js?v=124"></script>
+<script src="assets/i18n-en.js?v=125"></script>
+<script src="assets/i18n-ja.js?v=125"></script>
+<script src="assets/i18n-zh.js?v=125"></script>
+<script src="assets/i18n-ru.js?v=125"></script>
 <script src="assets/i18n.js?v=12"></script>
 <script src="assets/letters.js?v=1"></script>
-<script src="assets/qrz-confirmed.js?v=qrz1209"></script>
-<script src="assets/logbook.js?v=qsl1209"></script>
+<script src="assets/qrz-confirmed.js?v=qrz1215"></script>
+<script src="assets/logbook.js?v=dir1215"></script>
 <script src="assets/cockpit.js?v=5"></script>
 <script src="assets/bgm.js?v=9"></script>
 <script src="assets/board.js?v=4"></script>

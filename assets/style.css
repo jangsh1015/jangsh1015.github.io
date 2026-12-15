@@ -3800,6 +3800,116 @@ html[lang="zh"] body { word-break: normal; }
 }
 .log-band-list b { color: var(--cyan); font-weight: 600; }
 
+/* ── 방향별 전파 통계 (최근 70건) ─────────────────────────── */
+
+.log-dir {
+  padding: 18px 20px 16px;
+  margin-bottom: 16px;
+}
+.log-dir-top { margin-bottom: 12px; }
+.log-dir-h {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+.log-dir-sub,
+.log-dir-legend {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+.log-dir-legend { margin-top: 3px; color: var(--ink-dim); }
+.log-dir-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.log-dir-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 10px 9px;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  min-width: 0;
+}
+.log-dir-cell.is-empty { opacity: 0.55; }
+.log-dir-name {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--cyan);
+}
+.log-dir-bar {
+  display: block;
+  height: 3px;
+  margin: 2px 0 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+.log-dir-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--cyan), var(--gold));
+}
+.log-dir-count {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.log-dir-meta {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  line-height: 1.45;
+  color: var(--ink-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.log-dir-home {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.06);
+}
+.log-dir-home .log-dir-name { color: #fff; letter-spacing: 0.04em; }
+.log-dir-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 12px;
+}
+.log-dir-line {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0;
+  font-size: 12.4px;
+  line-height: 1.7;
+  color: var(--ink-soft);
+}
+.log-dir-tag {
+  flex: 0 0 auto;
+  padding: 1px 8px 2px;
+  border: 1px solid rgba(127, 216, 255, 0.28);
+  border-radius: 999px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+.log-dir-body { flex: 1 1 auto; min-width: 0; }
+
 .log-card { padding: 16px 16px 14px; }
 
 .log-tools {
@@ -4320,6 +4430,13 @@ html[lang="zh"] body { word-break: normal; }
   .log-stat-bands { grid-column: 1 / -1; }
 }
 @media (max-width: 620px) {
+  .log-dir { padding: 14px 13px 14px; }
+  .log-dir-grid { gap: 6px; }
+  .log-dir-cell { padding: 8px 7px 7px; border-radius: 10px; }
+  .log-dir-name { font-size: 11px; letter-spacing: 0.06em; }
+  .log-dir-count { font-size: 11.5px; }
+  .log-dir-meta { font-size: 9.5px; }
+  .log-dir-line { flex-direction: column; gap: 3px; }
   .log-stat { padding: 14px 15px 12px; }
   .log-stat-label { font-size: 10px; letter-spacing: 0.08em; }
   .log-card { padding: 12px 10px 12px; }
