@@ -4435,7 +4435,13 @@ html[lang="zh"] body { word-break: normal; }
   .log-dir-cell { padding: 8px 7px 7px; border-radius: 10px; }
   .log-dir-name { font-size: 11px; letter-spacing: 0.06em; }
   .log-dir-count { font-size: 11.5px; }
-  .log-dir-meta { font-size: 9.5px; }
+  .log-dir-meta {
+    font-size: 9.5px;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    word-break: break-word;
+  }
   .log-dir-line { flex-direction: column; gap: 3px; }
   .log-stat { padding: 14px 15px 12px; }
   .log-stat-label { font-size: 10px; letter-spacing: 0.08em; }
