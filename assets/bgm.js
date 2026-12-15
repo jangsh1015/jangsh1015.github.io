@@ -1,13 +1,15 @@
-/* ── 별빛교신 배경음악 — 쇼팽 에튀드 Op.10 No.3 〈이별의 곡〉 앞부분 ──
-   · 03 · WRITING(별빛교신 연재)을 열어 읽을 때만 흐른다.
-     첫 화면(조종석)과 무선·교신 일지·프로젝트·갤러리·음악·게시판 화면에서는
-     저절로 나오지 않고, 연재에서 다른 화면으로 나가면 페이드아웃 후 멈춘다.
-   · 곡은 한 곡(쇼팽 에튀드 Op.10 No.3 〈이별의 곡〉)의 앞부분 약 27.6초뿐이고,
-     켜 둔 동안에는 그 앞부분이 끝나면 다시 조용히 올라오며 계속 반복된다.
-   · ♪ BGM 단추를 다시 누르면 그 앞부분을 처음부터 다시 들려준다.
-   · 브라우저가 자동재생을 막으면(모바일) 화면을 처음 누를 때 시작한다.
-   · ♪ BGM 단추로 한 번 끄면 그 브라우저에서는 다시 저절로 켜지지 않는다.
-   ───────────────────────────────────────────────────────────────────────── */
+/* ── 장별 배경음악 — 한국어 서정 보컬 여섯 곡 ──────────────────────────
+   · 01 무선 · 02 교신 일지 · 03 별빛교신 · 04 프로젝트 · 05 갤러리 · 07 게시판
+     여섯 장에는 각각 그 장에 어울리는 노래가 한 곡씩 있습니다.
+   · 장을 열면 그 장의 노래가 조용히(1.8초) 올라오며 흐르고,
+     그 장에 머무는 동안 곡이 끝나면 처음부터 다시 이어집니다.
+   · 다른 장으로 옮기면 지금 곡을 짧게(0.9초) 줄인 뒤 새 장의 노래로 바뀝니다.
+   · 첫 화면(COCKPIT)과 06 음악에서는 저절로 흐르지 않고,
+     그 화면으로 나가면 서서히 멈춥니다.
+   · ♪ BGM 단추는 여섯 장 모두에서 보이고, 그 장의 곡을 끄고 켤 수 있습니다.
+     한 번 끄면 localStorage('sh_bgm_off')에 기억해 다른 장으로 옮겨도 다시 켜지지 않습니다.
+   · 브라우저가 자동재생을 막으면(모바일) 화면을 처음 누르거나 장 링크를 누를 때 시작합니다.
+   ───────────────────────────────────────────────────────────────────── */
 (function () {
   var A = document.getElementById('bgm-audio');
   var btn = document.getElementById('bgm-btn');
@@ -15,27 +17,43 @@
 
   var VOL = 0.35;          /* 잔잔한 배경 음량 */
   var FADE_IN_MS = 1800;   /* 곡을 시작할 때 */
-  var FADE_OUT_MS = 1600;  /* 연재를 벗어나거나 단추로 끌 때 */
+  var FADE_OUT_MS = 1600;  /* 장을 벗어나거나 단추로 끌 때 */
+  var SWAP_MS = 900;       /* 다른 장의 곡으로 바꿀 때 */
+  var LOOP_MS = 700;       /* 곡이 끝나 처음부터 다시 올라올 때 */
   var OFF_KEY = 'sh_bgm_off';
-  var VER = '?v=2';
+
+  /* 장 이름(data-view) → 곡 번호 */
+  var VIEWS = {
+    radio: 0, logbook: 1, story: 2, projects: 3, gallery: 4, board: 5
+  };
 
   var TRACKS = [
-    { src: 'assets/bgm-01-chopin-etude-op10-no3.mp3', key: 'bgm.t1' }
+    { src: 'assets/bgm-01-radio.mp3',    key: 'bgm.t1' },
+    { src: 'assets/bgm-02-logbook.mp3',  key: 'bgm.t2' },
+    { src: 'assets/bgm-03-story.mp3',    key: 'bgm.t3' },
+    { src: 'assets/bgm-04-projects.mp3', key: 'bgm.t4' },
+    { src: 'assets/bgm-05-gallery.mp3',  key: 'bgm.t5' },
+    { src: 'assets/bgm-07-board.mp3',    key: 'bgm.t6' }
   ];
 
   /* 한국어 기본 문구 (다른 언어는 assets/i18n-*.js) */
   var KO = {
-    play: '배경음악 켜기 — 쇼팽 에튀드 3번 〈이별의 곡〉 앞부분',
-    pause: '배경음악 끄기 — 쇼팽 에튀드 3번 〈이별의 곡〉 앞부분',
-    title: '별빛교신 배경음악 · 쇼팽 에튀드 3번 〈이별의 곡〉 앞부분',
+    play: '배경음악 켜기',
+    pause: '배경음악 끄기',
+    title: '배경음악',
     t: [
-      '쇼팽 · 에튀드 Op.10 No.3 〈이별의 곡〉 앞부분'
+      '전파와 별빛',
+      '먼 바다의 안부',
+      '별빛으로 쓴 편지',
+      '밤을 새워 만든 작은 별',
+      '섀크룸의 불빛',
+      '잠깐 들렀다 가는 사람'
     ]
   };
 
-  var curIdx = 0;
+  var curIdx = 0;                  /* 지금 걸려 있는 곡 번호 */
   var userOff = stored() === '1';
-  var finished = false;    /* 앞부분이 끝까지 흘러 스스로 멈춘 상태 */
+  var seq = 0;                     /* 곡 바꾸기 순서 — 늦게 도착한 예약을 버리는 데 쓴다 */
   var gestureBound = false;
 
   /* ── 저장·번역 ─────────────────────────────────────────── */
@@ -59,8 +77,16 @@
   }
 
   /* ── 화면 상태 ─────────────────────────────────────────── */
-  function inWriting() {
-    return (document.documentElement.getAttribute('data-view') || 'home') === 'story';
+  function viewName() {
+    return (document.documentElement.getAttribute('data-view') || 'home').toLowerCase();
+  }
+  function viewTrack() {
+    var v = viewName();
+    return VIEWS.hasOwnProperty(v) ? VIEWS[v] : -1;
+  }
+  function loadedIdx() {
+    var n = parseInt(A.getAttribute('data-bgm-no'), 10);
+    return isNaN(n) ? -1 : n - 1;
   }
 
   /* ── 음량 페이드 ───────────────────────────────────────── */
@@ -86,7 +112,7 @@
 
   /* ── 곡 준비·재생 ──────────────────────────────────────── */
   function prepare(i) {
-    var src = TRACKS[i].src + VER;
+    var src = TRACKS[i].src;
     if (A.getAttribute('data-bgm-src') === src) return;
     A.setAttribute('data-bgm-src', src);
     A.setAttribute('data-bgm-no', String(i + 1));
@@ -94,22 +120,13 @@
     try { A.load(); } catch (e) { /* 그래도 play()가 시도한다 */ }
   }
 
-  /* 앞부분을 한 번, 처음(또는 이어서)부터 조용히 올리며 재생한다 */
-  function playIndex(i, startAt) {
+  /* 그 장의 곡을 처음부터 조용히 올리며 재생한다 */
+  function playIndex(i) {
     i = ((i % TRACKS.length) + TRACKS.length) % TRACKS.length;
     prepare(i);
-    A.volume = 0;
-    finished = false;
-
-    if (startAt > 0.2) {
-      var seek = function () { try { A.currentTime = startAt; } catch (e) { /* 그냥 처음부터 */ } };
-      if (A.readyState >= 1) seek();
-      else A.addEventListener('loadedmetadata', seek, { once: true });
-    } else {
-      try { A.currentTime = 0; } catch (e) { /* 준비되면 0부터 */ }
-    }
-
     curIdx = i;
+    A.volume = 0;
+    try { A.currentTime = 0; } catch (e) { /* 준비되면 0부터 */ }
     paint();
 
     var p = null;
@@ -126,6 +143,7 @@
       });
     } else {
       fade(VOL, FADE_IN_MS);
+      paint();
     }
   }
 
@@ -137,56 +155,61 @@
     });
   }
 
-  /* ── 연재 화면과 맞추기 ────────────────────────────────── */
+  /* ── 지금 장에 맞추기 ──────────────────────────────────── */
+  /* 장이 바뀔 때마다 불린다. 그 장의 곡이 흐르게 하고,
+     곡이 없는 장(첫 화면·음악)에서는 멈춘다. */
   function sync() {
-    if (inWriting()) {
-      if (userOff) { if (!A.paused) stop(FADE_OUT_MS); return; }
-      if (finished) { paint(); return; }   /* 한 번 끝난 앞부분은 저절로 다시 틀지 않는다 */
-      if (!A.paused) { paint(); return; }
-      var at = A.currentTime || 0;
-      var d = A.duration;
-      if (d && at > d - 1) at = 0;
-      playIndex(curIdx, at);               /* 연재로 돌아오면 멈춘 자리에서 이어서 */
-    } else if (!A.paused) {
-      stop(FADE_OUT_MS);                   /* 연재를 벗어나면 서서히 멈춘다 */
+    var i = viewTrack();
+    var my = ++seq;
+
+    if (userOff || i < 0) {            /* 껐거나, 곡이 없는 장 */
+      if (!A.paused) stop(FADE_OUT_MS);
+      else paint();
+      return;
     }
+
+    if (A.paused) {                    /* 멈춰 있으면 그 장의 곡을 새로 올린다 */
+      playIndex(i);
+      return;
+    }
+
+    if (loadedIdx() === i) {           /* 그 장의 곡이 이미 흐르고 있다 */
+      paint();
+      return;
+    }
+
+    /* 다른 장의 곡이 흐르는 중 — 짧게 줄인 뒤 새 장의 곡으로 바꾼다 */
+    fade(0, SWAP_MS, function () {
+      if (my !== seq) return;          /* 그사이 또 다른 장으로 옮겼다 */
+      try { A.pause(); } catch (e) { /* 이미 멈춤 */ }
+      playIndex(i);
+    });
   }
 
   /* ── 끝·오류 ───────────────────────────────────────────── */
-  /* 앞부분이 끝나면 켜 둔 동안 다시 처음부터 조용히 올려 계속 반복한다 */
-  function loopAgain() {
+  /* 머무는 동안 곡이 끝나면 처음부터 다시 조용히 올려 계속 반복한다 */
+  function onEnded() {
+    if (this !== A) return;
+    if (userOff || viewTrack() < 0) {
+      A.volume = 0;
+      paint();
+      return;
+    }
     try { A.currentTime = 0; } catch (e) { /* 다음 재생 때 0부터 */ }
     A.volume = 0;
     var p = null;
     try { p = A.play(); } catch (e) { p = null; }
     if (p && typeof p.then === 'function') {
-      p.then(function () {
-        fade(VOL, FADE_IN_MS);
-        paint();
-      })['catch'](function () {
-        paint();
-        waitGesture();
-      });
+      p.then(function () { fade(VOL, LOOP_MS); paint(); })
+       ['catch'](function () { paint(); waitGesture(); });
     } else {
-      fade(VOL, FADE_IN_MS);
+      fade(VOL, LOOP_MS);
+      paint();
     }
-  }
-
-  function onEnded() {
-    if (this !== A) return;
-    if (!userOff && inWriting()) {          /* 연재 화면에서 켜 둔 동안은 계속 반복 */
-      loopAgain();
-      return;
-    }
-    finished = true;
-    try { A.currentTime = 0; } catch (e) { /* 다음 재생 때 0부터 */ }
-    A.volume = 0;
-    paint();
   }
 
   function onError() {
     if (this !== A) return;
-    finished = true;
     stop(0);
   }
 
@@ -199,7 +222,8 @@
     btn.classList.toggle('is-on', playing);
     btn.setAttribute('aria-pressed', playing ? 'true' : 'false');
     btn.setAttribute('data-bgm-track', String(curIdx + 1));
-    btn.setAttribute('aria-label', playing ? t('bgm.pause', KO.pause) : t('bgm.play', KO.play));
+    btn.setAttribute('aria-label',
+      t(playing ? 'bgm.pause' : 'bgm.play', playing ? KO.pause : KO.play) + ' — ' + nameOf(curIdx));
     btn.setAttribute('title', t('bgm.title', KO.title) + ' · ' + nameOf(curIdx));
   }
 
@@ -208,16 +232,16 @@
   document.addEventListener('langchange', paint);
 
   btn.addEventListener('click', function () {
-    if (!inWriting()) return;
+    var i = viewTrack();
+    if (i < 0) return;
     if (!A.paused) {
       userOff = true;
-      remember('1');                 /* 끄면 다시 저절로 켜지 않는다 */
+      remember('1');                 /* 끄면 다시 저절로 켜지지 않는다 */
       stop(FADE_OUT_MS);
     } else {
       userOff = false;
       remember('0');
-      finished = false;
-      playIndex(curIdx, 0);          /* 단추를 다시 누르면 처음부터 한 번 더 */
+      playIndex(i);                  /* 그 장의 곡을 처음부터 다시 */
     }
   });
 
@@ -227,9 +251,7 @@
     document.removeEventListener('pointerdown', onFirstGesture, true);
     document.removeEventListener('keydown', onFirstGesture, true);
     gestureBound = false;
-    if (inWriting() && !userOff && !finished && A.paused) {
-      playIndex(curIdx, A.currentTime || 0);
-    }
+    if (!userOff && viewTrack() >= 0 && A.paused) playIndex(curIdx);
   }
   function waitGesture() {
     if (gestureBound) return;
@@ -238,10 +260,10 @@
     document.addEventListener('keydown', onFirstGesture, true);
   }
 
-  /* 모바일에서 연재로 들어가는 누름 자체를 재생 시작 신호로 쓴다
+  /* 모바일에서 장으로 들어가는 누름 자체를 재생 시작 신호로 쓴다
      (해시 이동 뒤 play()를 부르면 사파리가 막는 경우가 있다) */
   document.addEventListener('click', function (e) {
-    if (userOff || finished) return;
+    if (userOff) return;
     var el = e.target;
     while (el && el !== document) {
       if (el.tagName === 'A') break;
@@ -250,9 +272,13 @@
     if (!el || el === document) return;
     var href = el.getAttribute('href') || '';
     var v = (el.getAttribute('data-view') || '').toLowerCase();
-    if (!/(^#|#)(story|writing)$/.test(href) && v !== 'story') return;
-    if (!A.paused) return;
-    playIndex(curIdx, A.currentTime || 0);
+    var m = /#([a-z]+)\s*$/.exec(href);
+    var name = VIEWS.hasOwnProperty(v) ? v : (m ? m[1] : '');
+    if (name === 'writing') name = 'story';
+    if (name === 'music') name = 'song';
+    if (!VIEWS.hasOwnProperty(name)) return;
+    if (!A.paused && loadedIdx() === VIEWS[name]) return;
+    playIndex(VIEWS[name]);
   }, true);
 
   /* ── 화면 전환 감시 ────────────────────────────────────── */
@@ -265,6 +291,8 @@
   window.addEventListener('load', sync);
 
   /* ── 시작 ─────────────────────────────────────────────── */
+  var first = viewTrack();
+  curIdx = first >= 0 ? first : 0;
   paint();
-  if (inWriting()) sync();
+  sync();
 })();

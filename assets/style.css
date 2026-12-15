@@ -5346,11 +5346,11 @@ a.radio-demo-more { text-decoration: none; }
   .gallery-film .radio-demo-head { margin: 0 2px 8px; }
 }
 
-/* ══ 상단 바 BGM 토글 (2026-12-05 · 2026-12-06 수정) ═════════════════════
-   ♪ BGM — 별빛교신 연재(03 · WRITING)를 읽을 때만 흐르는 쇼팽 에튀드 3번
-   〈이별의 곡〉 앞부분 한 번(약 27.6초). 다 흐르면 반복 없이 멈춘다.
-   03 · WRITING 화면에서만 단추가 보이고, 켜져 있을 때만 청록 빛과 음파로
-   살아 있음을 보여 준다. (assets/bgm.js) */
+/* ══ 상단 바 BGM 토글 (2026-12-05 · 2026-12-15 수정) ═════════════════════
+   ♪ BGM — 무선·교신 일지·별빛교신·프로젝트·갤러리·게시판 여섯 장에는
+   각각 그 장의 한국어 서정 보컬 곡(약 2분)이 흐른다. 첫 화면(COCKPIT)과
+   06 음악에서는 흐르지 않으므로 그 두 화면에서만 단추를 감춘다.
+   켜져 있을 때만 청록 빛과 음파로 살아 있음을 보여 준다. (assets/bgm.js) */
 
 .bgm-btn {
   display: inline-flex;
@@ -5374,8 +5374,9 @@ a.radio-demo-more { text-decoration: none; }
 .bgm-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.1); border-color: rgba(127, 216, 255, 0.45); }
 .bgm-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
-/* 연재(03 · WRITING) 화면에서만 보인다 */
-html:not([data-view="story"]) .bgm-btn { display: none; }
+/* 곡이 있는 여섯 장에서 보인다 — 첫 화면과 06 음악에서는 감춘다 */
+html[data-view="home"] .bgm-btn,
+html[data-view="song"] .bgm-btn { display: none; }
 
 .bgm-note {
   font-size: 13px;
