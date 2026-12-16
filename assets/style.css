@@ -6527,3 +6527,164 @@ html.qsl-open { overflow: hidden; }
   .board-form-note { font-size: 10.5px; }
   .vboard-pin { width: 92px; }
 }
+
+/* ── 첫 화면 QSL 발급소 (조종석 안) ─────────────────────────── */
+.ck-qsl {
+  padding: 10px 12px 11px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 217, 160, 0.34);
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(255, 217, 160, 0.12), rgba(255, 217, 160, 0) 62%),
+    linear-gradient(180deg, #101724 0%, #0a0f1a 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 22px rgba(255, 217, 160, 0.08),
+    0 12px 26px rgba(0, 0, 0, 0.4);
+}
+.ck-qsl-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ck-qsl-title {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #ffd9a0;
+  text-shadow: 0 0 10px rgba(255, 217, 160, 0.3);
+}
+.ck-qsl-led {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #ffd9a0;
+  box-shadow: 0 0 8px rgba(255, 217, 160, 0.9);
+}
+.ck-qsl-sub { margin: 4px 0 7px; font-size: 10.8px; line-height: 1.45; color: var(--ink-dim); }
+.ck-qsl-form { display: flex; gap: 6px; }
+.ck-qsl-input {
+  flex: 1 1 auto; min-width: 0; height: 38px; padding: 0 11px;
+  border-radius: 10px;
+  border: 1px solid rgba(127, 216, 255, 0.3);
+  background: rgba(4, 8, 15, 0.8);
+  color: #fff;
+  font-family: var(--mono);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.ck-qsl-input::placeholder {
+  color: rgba(160, 172, 196, 0.62);
+  text-transform: none;
+  letter-spacing: 0;
+  font-family: var(--sans);
+  font-size: 12px;
+}
+.ck-qsl-input:focus { outline: 2px solid var(--cyan); outline-offset: 1px; border-color: rgba(127, 216, 255, 0.7); }
+.ck-qsl-btn {
+  flex: none; height: 38px; padding: 0 15px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 217, 160, 0.55);
+  background: linear-gradient(180deg, rgba(255, 217, 160, 0.24), rgba(255, 217, 160, 0.1));
+  color: #ffe9c4;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+.ck-qsl-btn:hover { background: rgba(255, 217, 160, 0.3); color: #fff; border-color: rgba(255, 217, 160, 0.85); }
+.ck-qsl-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.ck-qsl-msg { margin: 7px 1px 0; font-size: 11px; line-height: 1.45; color: #9ff0d0; }
+.ck-qsl-msg.is-err { color: #ffb4a8; }
+.ck-qsl-msg[hidden] { display: none; }
+
+@media (max-width: 900px) {
+  .ck-qsl { padding: 6px 9px 7px; border-radius: 13px; }
+  .ck-qsl-sub { display: none; }
+  .ck-qsl-head { margin-bottom: 4px; }
+  .ck-qsl-input, .ck-qsl-btn { height: 33px; }
+  .ck-qsl-input { font-size: 13px; }
+  .ck-qsl-btn { padding: 0 12px; font-size: 12.5px; }
+  .ck-qsl-msg { margin-top: 4px; font-size: 10.5px; }
+}
+
+/* ── QSL 카드 배경 선택 칩 · 발급소 목록 ──────────────────── */
+.qsl-bgs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 9px; }
+.qsl-bgs-label {
+  font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
+  color: var(--ink-dim); margin-right: 2px;
+}
+.qsl-bgchip {
+  display: inline-flex; align-items: center; gap: 4px;
+  height: 30px; padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink-soft);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.qsl-bgchip:hover { color: #fff; border-color: rgba(127, 216, 255, 0.45); background: rgba(255, 255, 255, 0.08); }
+.qsl-bgchip:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.qsl-bgchip.is-on { color: #0b1220; background: linear-gradient(180deg, #ffe3b3, #ffcf86); border-color: rgba(255, 217, 160, 0.85); }
+.qsl-bgchip.is-shot { border-color: rgba(127, 216, 255, 0.42); color: #bfe9ff; }
+.qsl-bgchip.is-shot.is-on { color: #04121c; background: linear-gradient(180deg, #a9e6ff, #6fcbf5); border-color: rgba(127, 216, 255, 0.85); }
+.qsl-acts { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+
+.qsl-picker {
+  position: fixed; inset: 0; z-index: 97;
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+  background: rgba(3, 5, 10, 0.84);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+}
+.qsl-picker[hidden] { display: none; }
+.qsl-picker-panel {
+  width: min(540px, 100%);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 14px 12px 12px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(180deg, #141b27, #0a0e15);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.66), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.qsl-picker-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 3px 9px; }
+.qsl-picker-title { margin: 0; font-family: var(--mono); font-size: 12px; line-height: 1.5; color: var(--ink-dim); }
+.qsl-picker-title b { color: #fff; letter-spacing: 0.04em; }
+.qsl-picker-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.qsl-picker-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  width: 100%; padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s, border-color 0.15s;
+}
+.qsl-picker-row:hover, .qsl-picker-row:focus-visible { background: rgba(127, 216, 255, 0.12); border-color: rgba(127, 216, 255, 0.45); outline: none; }
+.qsl-picker-main { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.qsl-picker-when { font-family: var(--mono); font-size: 12px; color: var(--ink-soft); }
+.qsl-picker-band { font-family: var(--mono); font-size: 11px; color: #ffd9a0; }
+.qsl-picker-tag {
+  font-size: 10.5px; font-weight: 600;
+  padding: 2px 7px; border-radius: 999px;
+  border: 1px solid rgba(127, 216, 255, 0.4);
+  color: #bfe9ff;
+  white-space: nowrap;
+}
+.qsl-picker-go { flex: none; font-family: var(--mono); font-size: 11px; color: #ffd9a0; white-space: nowrap; }
+
+@media (max-width: 560px) {
+  .qsl-bgs { gap: 5px; margin-top: 8px; }
+  .qsl-bgchip { height: 28px; padding: 0 9px; font-size: 11px; }
+  .qsl-picker { padding: 8px; align-items: flex-start; }
+  .qsl-picker-panel { max-height: calc(100dvh - 16px); padding: 11px 9px 9px; }
+  .qsl-picker-row { padding: 9px 10px; font-size: 12.5px; }
+}

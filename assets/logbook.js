@@ -86,7 +86,7 @@
     'qsl.print': '인쇄 / PDF',
     'qsl.link': '링크 복사',
     'qsl.bgSwitch': '배경 바꾸기',
-    'qsl.bgSwitchTitle': '다른 배경으로 바꾸기 · 사진 5종',
+    'qsl.bgSwitchTitle': '다른 배경으로 바꾸기 · 교신 스샷·사진 5종',
     'qsl.issuedBanner': 'QSL 카드가 발급되었습니다',
     'qsl.badge': 'QSL ✓',
     'qsl.issuedBadge': '발급됨 ✓',
@@ -103,8 +103,30 @@
     'qsl.linkOk': '바로가기 링크를 복사했습니다.',
     'qsl.linkFail': '링크를 복사하지 못했습니다. 주소를 직접 복사해 주세요.',
     'qsl.printFail': '인쇄를 준비하지 못했습니다. PNG 저장을 이용해 주세요.',
-    'qsl.note': '카드는 배경 사진 위에 이 교신의 기록만 그려 만듭니다. 배경은 사진 5종 중 한 장이 무작위로 골라지고, 콜사인과 교신 정보 말고 다른 개인정보는 담기지 않습니다.',
-    'qsl.nth': '{o} QSO'
+    'qsl.note': '카드는 배경 사진 위에 이 교신의 기록만 그려 만듭니다. 교신 스샷이 있는 교신은 그 실제 화면이 먼저 배경으로 올라가고, 배경 버튼으로 소양강·갤러리 사진으로 바꿀 수 있습니다. 콜사인과 교신 정보 말고 다른 개인정보는 담기지 않습니다.',
+    'qsl.nth': '{o} QSO',
+    'qslIssue.title': 'QSL 발급소',
+    'qslIssue.sub': '콜사인을 넣으면 그 교신의 QSL 카드를 바로 뽑아 드립니다',
+    'qslIssue.placeholder': '상대 콜사인 (예: BG2KSI)',
+    'qslIssue.btn': '발급',
+    'qslIssue.searching': '교신 기록을 찾는 중…',
+    'qslIssue.waiting': '교신 일지를 불러오는 중입니다. 잠시 뒤 다시 눌러 주세요.',
+    'qslIssue.empty': '콜사인을 입력해 주세요.',
+    'qslIssue.notFound': '{call} 님과의 교신 기록을 찾지 못했습니다. 콜사인을 다시 확인해 주세요.',
+    'qslIssue.pick': '{call} 님과의 교신 {n}건 · 카드로 뽑을 교신을 골라 주세요',
+    'qslIssue.pickClose': '닫기',
+    'qslIssue.hasShot': '교신 스샷',
+    'qslIssue.noShot': '스샷 없음',
+    'qslIssue.issuedFor': '{call} · {date} {time} KST · {band}',
+    'qsl.bgShot': '교신 스샷',
+    'qsl.bgDam': '소양강 댐',
+    'qsl.bgSun': '소양강 일몰',
+    'qsl.bgView': '소양강 전경',
+    'qsl.bgLake': '갤러리 일몰',
+    'qsl.bgShack': '섀크룸',
+    'qsl.bgPick': '배경 선택',
+    'qsl.saveAll': '배경별 모두 저장',
+    'qsl.savedAll': '배경 {n}종을 PNG로 내려받았습니다.'
   };
 
   function lang() {
@@ -780,11 +802,11 @@
   /* 배경 5종 — credit 은 그 사진을 골랐을 때 카드 우하단에 그대로 적는 문구,
      place 는 카드 좌상단에 적는 자리 — 소양강댐 사진이 아니면 댐 이름은 빠진다. */
   var QSL_BGS = [
-    { src: 'assets/qsl-soyang-dam.jpg', credit: 'Photo: Jjw / Wikimedia Commons (CC BY-SA 3.0)', place: 'Soyang Dam · Chuncheon, South Korea' },
-    { src: 'assets/qsl-soyang-sun.jpg', credit: 'Photo: *Youngjin / Wikimedia Commons (CC BY-SA 4.0)', place: 'Soyang Dam · Chuncheon, South Korea' },
-    { src: 'assets/qsl-soyang-view.jpg', credit: 'Photo: *Youngjin / Wikimedia Commons (CC BY-SA 4.0)', place: 'Soyang Dam · Chuncheon, South Korea' },
-    { src: 'assets/gallery/gallery-04-sunset-lake.jpg', credit: 'DS2YTO Gallery · Chuncheon', place: 'Chuncheon, South Korea' },
-    { src: 'assets/gallery/gallery-16-night-shack.jpg', credit: 'DS2YTO Shack · Chuncheon', place: 'Chuncheon, South Korea' }
+    { src: 'assets/qsl-soyang-dam.jpg', credit: 'Photo: Jjw / Wikimedia Commons (CC BY-SA 3.0)', place: 'Soyang Dam · Chuncheon, South Korea', lbl: 'qsl.bgDam', code: 'soyang-dam' },
+    { src: 'assets/qsl-soyang-sun.jpg', credit: 'Photo: *Youngjin / Wikimedia Commons (CC BY-SA 4.0)', place: 'Soyang Dam · Chuncheon, South Korea', lbl: 'qsl.bgSun', code: 'soyang-sun' },
+    { src: 'assets/qsl-soyang-view.jpg', credit: 'Photo: *Youngjin / Wikimedia Commons (CC BY-SA 4.0)', place: 'Soyang Dam · Chuncheon, South Korea', lbl: 'qsl.bgView', code: 'soyang-view' },
+    { src: 'assets/gallery/gallery-04-sunset-lake.jpg', credit: 'DS2YTO Gallery · Chuncheon', place: 'Chuncheon, South Korea', lbl: 'qsl.bgLake', code: 'gallery-sunset' },
+    { src: 'assets/gallery/gallery-16-night-shack.jpg', credit: 'DS2YTO Shack · Chuncheon', place: 'Chuncheon, South Korea', lbl: 'qsl.bgShack', code: 'shack' }
   ];
   var QSL_MY_GRID = 'PM37uu';
   var FONT_SANS = '"Helvetica Neue", Helvetica, Arial, "Segoe UI", Roboto, '
@@ -800,10 +822,119 @@
   /* 배경 사진 한 장씩 — state 0 없음 · 1 받는 중 · 2 준비됨 · 3 실패 */
   var qslBgs = [], qslBgIdx = 0, qslLastBg = -1, qslPrefetching = false;
   for (var bi = 0; bi < QSL_BGS.length; bi++) {
-    qslBgs.push({ src: QSL_BGS[bi].src, credit: QSL_BGS[bi].credit, place: QSL_BGS[bi].place, img: null, state: 0, cbs: [] });
+    qslBgs.push({ src: QSL_BGS[bi].src, credit: QSL_BGS[bi].credit, place: QSL_BGS[bi].place,
+      lbl: QSL_BGS[bi].lbl, code: QSL_BGS[bi].code, img: null, state: 0, cbs: [] });
   }
   var qslUI = null, qslQ = null, qslUrlDone = false;
   var qslCache = { key: '', url: '', blob: null };
+  var qslBgList = [], qslUserBg = false, qslAllBusy = false;
+
+  /* ── 교신 스샷(qsl-shots/index.json + Apps Script qslshots) ─────
+     · 상대 콜사인 일치 + 교신 시각 오차 ±3분 이내일 때만 그 교신에 붙인다.
+     · 정적 목록(repo qsl-shots/index.json)과 노트북이 새로 올린 Apps Script 목록을 합친다. */
+  var QSL_SHOTS = [];
+  var qslShotsLoaded = false, qslShotsLoading = false, qslShotsCbs = [];
+
+  function qslEsc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function utcMsOf(date, time) {
+    var ds = String(date || '');
+    if (ds.length !== 8) return NaN;
+    var tm = String(time || '0000');
+    while (tm.length < 4) tm = '0' + tm;
+    return Date.UTC(+ds.slice(0, 4), +ds.slice(4, 6) - 1, +ds.slice(6, 8),
+      +tm.slice(0, 2), +tm.slice(2, 4));
+  }
+
+  function shotKeyOf(s) {
+    return String(s.call).toUpperCase() + '|' + s.utc + '|' + String(s.band || '').toLowerCase();
+  }
+
+  function addShot(s) {
+    if (!s || !s.call || !/^\d{12}$/.test(String(s.utc || ''))) return;
+    var k = shotKeyOf(s);
+    for (var i = 0; i < QSL_SHOTS.length; i++) {
+      if (shotKeyOf(QSL_SHOTS[i]) === k) {
+        if (QSL_SHOTS[i].kind !== 'file' && s.kind === 'file') QSL_SHOTS[i] = s;
+        return;
+      }
+    }
+    QSL_SHOTS.push(s);
+  }
+
+  function loadQslShots(cb) {
+    if (cb) {
+      if (qslShotsLoaded) { cb(); return; }
+      qslShotsCbs.push(cb);
+    }
+    if (qslShotsLoaded || qslShotsLoading) return;
+    qslShotsLoading = true;
+    var left = 2;
+    function oneDone() {
+      if (--left > 0) return;
+      qslShotsLoaded = true;
+      qslShotsLoading = false;
+      var cbs = qslShotsCbs.slice();
+      qslShotsCbs = [];
+      for (var i = 0; i < cbs.length; i++) { try { cbs[i](); } catch (e) { /* 하나가 틀려도 나머지는 그린다 */ } }
+    }
+    fetch('qsl-shots/index.json', { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var arr = (d && d.shots) || [];
+        for (var i = 0; i < arr.length; i++) {
+          var a = arr[i];
+          addShot({ kind: 'file', call: String(a.call || '').toUpperCase(), utc: String(a.utc || ''),
+            band: String(a.band || ''), src: 'qsl-shots/' + String(a.file || '').replace(/^\/+/, ''), id: String(a.file || '') });
+        }
+      })
+      .catch(function () { /* 목록이 없어도 카드는 그대로 만든다 */ })
+      .then(oneDone);
+    fetch(ENDPOINT + '?action=qslshots&t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var arr = (d && d.shots) || [];
+        for (var i = 0; i < arr.length; i++) {
+          var a = arr[i];
+          if (!a || !a.utc || !a.call) continue;
+          addShot({ kind: 'api', call: String(a.call).toUpperCase(), utc: String(a.utc), band: String(a.band || ''), id: String(a.id || '') });
+        }
+      })
+      .catch(function () {})
+      .then(oneDone);
+  }
+
+  function shotFor(q) {
+    var qm = utcMsOf(q.date, q.time);
+    if (!isFinite(qm)) return null;
+    var best = null, bestDiff = 1e9;
+    for (var i = 0; i < QSL_SHOTS.length; i++) {
+      var s = QSL_SHOTS[i];
+      if (String(s.call).toUpperCase() !== String(q.call).toUpperCase()) continue;
+      if (s.band && q.band && String(s.band).toLowerCase() !== String(q.band).toLowerCase()) continue;
+      var sm = utcMsOf(String(s.utc).slice(0, 8), String(s.utc).slice(8, 12));
+      if (!isFinite(sm)) continue;
+      var diff = Math.abs(sm - qm);
+      if (diff > 180000) continue;
+      if (diff < bestDiff || (diff === bestDiff && best && best.kind !== 'file' && s.kind === 'file')) {
+        best = s; bestDiff = diff;
+      }
+    }
+    return best;
+  }
+
+  function shotKstText(utc) {
+    var ms = utcMsOf(String(utc).slice(0, 8), String(utc).slice(8, 12));
+    if (!isFinite(ms)) return '';
+    var d = new Date(ms + 9 * 3600 * 1000);
+    function two(n) { return n < 10 ? '0' + n : '' + n; }
+    return d.getUTCFullYear() + '-' + two(d.getUTCMonth() + 1) + '-' + two(d.getUTCDate())
+      + ' ' + two(d.getUTCHours()) + ':' + two(d.getUTCMinutes()) + ' KST';
+  }
 
   function qsoByKey(key) {
     for (var i = 0; i < state.qsos.length; i++) {
@@ -844,8 +975,9 @@
   function logQslReceipt(q, method) {
     try {
       var bg = '';
-      var b = qslBgs[qslBgIdx];
-      if (b && b.src) bg = String(b.src).split('/').pop().replace(/\.[a-z0-9]+$/i, '');
+      var bd = qslBgList[qslBgIdx];
+      if (bd && bd.kind === 'shot') bg = 'contact-shot';
+      else if (bd && bd.bi != null && qslBgs[bd.bi]) bg = String(qslBgs[bd.bi].src).split('/').pop().replace(/\.[a-z0-9]+$/i, '');
       var body = JSON.stringify({
         qsl: {
           call: q.call, date: q.date, band: q.band, mode: q.mode,
@@ -904,6 +1036,98 @@
     if (n > 1 && idx === qslLastBg) idx = (idx + 1 + Math.floor(Math.random() * (n - 1))) % n;
     qslLastBg = idx;
     return idx;
+  }
+
+  /* ── 이번 교신에 쓸 배경 목록 ─────────────────────────
+     · 교신 스샷이 있으면 [실제 스샷, 소양강 3종, 갤러리 2종], 없으면 [소양강 3종, 갤러리 2종]. */
+  function buildQslBgList(q, preferShot) {
+    var list = [], s = shotFor(q);
+    if (s) {
+      list.push({ kind: 'shot', shot: s, img: s._img || null, state: s._img ? 2 : 0, cbs: [],
+        place: 'WSJT-X KR screen · ' + shotKstText(s.utc),
+        credit: 'WSJT-X KR screen capture · DS2YTO' });
+    }
+    for (var i = 0; i < qslBgs.length; i++) {
+      list.push({ kind: 'static', bi: i, lbl: qslBgs[i].lbl, code: qslBgs[i].code,
+        place: qslBgs[i].place, credit: qslBgs[i].credit });
+    }
+    qslBgList = list;
+    if (s && preferShot) { qslBgIdx = 0; qslLastBg = -1; }
+    else if (!s) { qslBgIdx = pickQslBg(); }
+    else if (qslBgIdx >= list.length) qslBgIdx = 0;
+    return list;
+  }
+
+  function loadBgDesc(idx, cb) {
+    var bg = qslBgList[idx];
+    if (!bg) { cb(); return; }
+    if (bg.kind === 'static') { loadQslBgAt(bg.bi, cb); return; }
+    var s = bg.shot;
+    if (s._img) { bg.img = s._img; bg.state = 2; cb(); return; }
+    bg.cbs = bg.cbs || [];
+    bg.cbs.push(cb);
+    if (bg.state === 1) return;
+    bg.state = 1;
+    function flush() {
+      var cbs = bg.cbs; bg.cbs = [];
+      for (var i = 0; i < cbs.length; i++) { try { cbs[i](); } catch (e) { /* 하나가 틀려도 나머지는 그린다 */ } }
+    }
+    function ok(img) { s._img = img; bg.img = img; bg.state = 2; flush(); }
+    function fail() { bg.state = 3; flush(); }
+    function startSrc(src) {
+      var img = new Image();
+      img.onload = function () { ok(img); };
+      img.onerror = fail;
+      try { img.decoding = 'async'; } catch (e) { /* 무시 */ }
+      img.src = src;
+    }
+    if (s.kind === 'file') { startSrc(s.src); return; }
+    if (s._src) { startSrc(s._src); return; }
+    fetch(ENDPOINT + '?action=qslshot&id=' + encodeURIComponent(s.id) + '&t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        if (!d || !d.ok || !d.b64) { fail(); return; }
+        s._src = 'data:image/jpeg;base64,' + d.b64;
+        startSrc(s._src);
+      })
+      .catch(fail);
+  }
+
+  function bgLabel(d) {
+    if (!d) return '';
+    if (d.kind === 'shot') return t('qsl.bgShot');
+    return t(d.lbl || 'qsl.bgShot');
+  }
+
+  function bgCode(d, idx) {
+    if (d && d.kind === 'shot') return 'shot';
+    if (d && d.code) return d.code;
+    return 'bg' + idx;
+  }
+
+  /* 배경 선택 칩 — 이 카드에 쓸 수 있는 배경을 모두 늘어놓는다 */
+  function renderQslBgChips() {
+    if (!qslUI || !qslUI.bgs) return;
+    var html = '<span class="qsl-bgs-label">' + qslEsc(t('qsl.bgPick')) + '</span>';
+    for (var i = 0; i < qslBgList.length; i++) {
+      var d = qslBgList[i];
+      html += '<button class="qsl-bgchip' + (d.kind === 'shot' ? ' is-shot' : '') + (i === qslBgIdx ? ' is-on' : '') + '" type="button" data-qsl-bg="' + i + '" aria-pressed="' + (i === qslBgIdx ? 'true' : 'false') + '">'
+        + (d.kind === 'shot' ? '<span aria-hidden="true">📷</span>' : '') + qslEsc(bgLabel(d)) + '</button>';
+    }
+    qslUI.bgs.innerHTML = html;
+  }
+
+  function selectQslBg(idx, cb) {
+    if (!qslQ || !qslUI || idx < 0 || idx >= qslBgList.length) return;
+    qslBgIdx = idx;
+    qslUserBg = true;
+    renderQslBgChips();
+    var q = qslQ;
+    loadBgDesc(idx, function () {
+      if (qslQ !== q || qslBgIdx !== idx) { if (cb) cb(); return; }
+      drawQsl(qslUI.canvas, q);
+      if (cb) cb();
+    });
   }
 
   function coverDraw(ctx, img, x, y, w, h) {
@@ -1001,8 +1225,13 @@
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
 
-    /* 배경 */
-    var bg = qslBgs[qslBgIdx] || null;
+    /* 배경 — 교신 스샷이 있으면 그 실제 화면, 없으면 소양강·갤러리 사진 */
+    var bgD = qslBgList[qslBgIdx] || null;
+    var bg = null;
+    if (bgD) {
+      var bgImg = bgD.kind === 'static' ? (qslBgs[bgD.bi] && qslBgs[bgD.bi].img) : bgD.img;
+      bg = { img: bgImg || null, place: bgD.place, credit: bgD.credit };
+    }
     if (bg && bg.img) {
       coverDraw(ctx, bg.img, 0, 0, QSL_W, QSL_H);
     } else {
@@ -1227,6 +1456,7 @@
       + '</div>'
       + '<div class="qsl-issued" id="qsl-issued" role="status" hidden></div>'
       + '<div class="qsl-stage"><canvas id="qsl-canvas" width="1120" height="720"></canvas></div>'
+      + '<div class="qsl-bgs" id="qsl-bgs"></div>'
       + '<div class="qsl-acts">'
       + '<button class="qsl-act is-main" type="button" data-qsl-act="png"></button>'
       + '<button class="qsl-act" type="button" data-qsl-act="bg">'
@@ -1238,6 +1468,7 @@
       + '<button class="qsl-act" type="button" data-qsl-act="copy"></button>'
       + '<button class="qsl-act" type="button" data-qsl-act="print"></button>'
       + '<button class="qsl-act" type="button" data-qsl-act="link"></button>'
+      + '<button class="qsl-act" type="button" data-qsl-act="all"></button>'
       + '</div>'
       + '<p class="qsl-msg" id="qsl-msg" hidden></p>'
       + '<p class="qsl-note" id="qsl-note"></p>'
@@ -1255,13 +1486,15 @@
       close: host.querySelector('[data-qsl-close]'),
       issued: host.querySelector('#qsl-issued'),
       canvas: host.querySelector('#qsl-canvas'),
+      bgs: host.querySelector('#qsl-bgs'),
       acts: {
         png: host.querySelector('[data-qsl-act="png"]'),
         bg: host.querySelector('[data-qsl-act="bg"]'),
         bgLabel: host.querySelector('[data-qsl-bg-label]'),
         copy: host.querySelector('[data-qsl-act="copy"]'),
         print: host.querySelector('[data-qsl-act="print"]'),
-        link: host.querySelector('[data-qsl-act="link"]')
+        link: host.querySelector('[data-qsl-act="link"]'),
+        all: host.querySelector('[data-qsl-act="all"]')
       },
       msg: host.querySelector('#qsl-msg'),
       note: host.querySelector('#qsl-note')
@@ -1272,6 +1505,8 @@
       var node = ev.target;
       while (node && node !== host) {
         if (node.getAttribute && node.getAttribute('data-qsl-close') != null) { closeQsl(); return; }
+        var bgi = node.getAttribute && node.getAttribute('data-qsl-bg');
+        if (bgi != null) { selectQslBg(+bgi); return; }
         var act = node.getAttribute && node.getAttribute('data-qsl-act');
         if (act) { runQslAction(act); return; }
         node = node.parentNode;
@@ -1299,7 +1534,13 @@
     qslUI.acts.copy.textContent = t('qsl.copy');
     qslUI.acts.print.textContent = t('qsl.print');
     qslUI.acts.link.textContent = t('qsl.link');
+    if (qslUI.acts.all) {
+      qslUI.acts.all.textContent = t('qsl.saveAll');
+      qslUI.acts.all.title = t('qsl.saveAll');
+      qslUI.acts.all.setAttribute('aria-label', t('qsl.saveAll'));
+    }
     qslUI.note.textContent = t('qsl.note');
+    renderQslBgChips();
   }
 
   function showIssuedBanner(rec) {
@@ -1330,18 +1571,30 @@
   function openQsl(q) {
     var ui = ensureQslUI();
     qslQ = q;
-    qslBgIdx = pickQslBg();
+    qslUserBg = false;
+    buildQslBgList(q, true);
     paintQslUI();
     ui.host.hidden = false;
     document.documentElement.classList.add('qsl-open');
     ui.msg.hidden = true;
     drawQsl(ui.canvas, q);
     var idx = qslBgIdx;
-    loadQslBgAt(idx, function () {
+    loadBgDesc(idx, function () {
       if (qslQ === q && qslBgIdx === idx) drawQsl(ui.canvas, q);
       prefetchQslBgs();
     });
     showIssuedBanner(issuedOf(q));
+    /* 스샷 목록이 아직 안 왔으면, 도착하면 그 교신 스샷을 기본 배경으로 올린다 */
+    if (!qslShotsLoaded) {
+      loadQslShots(function () {
+        if (qslQ === q && !qslUserBg) {
+          buildQslBgList(q, true);
+          paintQslUI();
+          drawQsl(ui.canvas, q);
+          loadBgDesc(qslBgIdx, function () { if (qslQ === q) drawQsl(ui.canvas, q); });
+        }
+      });
+    }
     try { ui.close.focus(); } catch (e) { /* 포커스가 막혀도 열린다 */ }
   }
 
@@ -1355,16 +1608,11 @@
   /* '배경 바꾸기' — 다음 배경으로 넘기고 카드·PNG 캐시를 바로 새로 그린다.
      아직 받지 않은 사진이면 받은 뒤에 그린다 — 앨범과 카드가 어긎나지 않게. */
   function switchQslBg() {
-    if (!qslQ || !qslUI) return;
-    qslBgIdx = (qslBgIdx + 1) % qslBgs.length;
-    qslLastBg = qslBgIdx;
-    var q = qslQ, idx = qslBgIdx, ui = qslUI;
-    loadQslBgAt(idx, function () {
-      if (qslQ === q && qslBgIdx === idx) drawQsl(ui.canvas, q);
-    });
+    if (!qslQ || !qslUI || !qslBgList.length) return;
+    selectQslBg((qslBgIdx + 1) % qslBgList.length);
   }
 
-  /* ── 동작 4가지 ─────────────────────────────────────── */
+  /* ── 동작 6가지 ─────────────────────────────────────── */
   function runQslAction(act) {
     if (!qslQ) return;
     if (act === 'png') savePng();
@@ -1372,10 +1620,55 @@
     else if (act === 'copy') copyImage();
     else if (act === 'print') printCard();
     else if (act === 'link') copyLink();
+    else if (act === 'all') saveAllPngs();
   }
 
   function qslFileName() {
     return 'DS2YTO_QSL_' + String(qslQ.call).replace(/[^A-Za-z0-9]/g, '') + '_' + qslQ.date + '.png';
+  }
+
+  function qslFileNameFor(bgIdx) {
+    var d = qslBgList[bgIdx];
+    return 'DS2YTO_QSL_' + String(qslQ.call).replace(/[^A-Za-z0-9]/g, '') + '_' + qslQ.date + '_' + bgCode(d, bgIdx) + '.png';
+  }
+
+  function downloadUrl(url, name) {
+    var a = document.createElement('a');
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  /* 배경별 모두 저장 — 배경을 하나씩 그려 PNG로 내려받는다 */
+  function saveAllPngs() {
+    if (!qslQ || !qslUI || qslAllBusy) return;
+    var q = qslQ, n = qslBgList.length;
+    qslAllBusy = true;
+    qslUserBg = true;
+    var i = 0;
+    function next() {
+      if (qslQ !== q) { qslAllBusy = false; return; }
+      if (i >= n) {
+        qslAllBusy = false;
+        qslMsg(t('qsl.savedAll').replace('{n}', n), false);
+        markIssued(q, 'png');
+        return;
+      }
+      var at = i++;
+      qslBgIdx = at;
+      renderQslBgChips();
+      loadBgDesc(at, function () {
+        if (qslQ !== q) { qslAllBusy = false; return; }
+        drawQsl(qslUI.canvas, q);
+        var url = '';
+        try { url = qslUI.canvas.toDataURL('image/png'); } catch (e) { url = ''; }
+        if (url) downloadUrl(url, qslFileNameFor(at));
+        setTimeout(next, 650);
+      });
+    }
+    next();
   }
 
   /* 카드 그림은 한 번만 PNG 로 만들어 두고 저장·복사·인쇄가 함께 쓴다. */
@@ -1524,6 +1817,129 @@
     if (hit) setTimeout(function () { openQsl(hit); }, 80);
   }
 
+  /* ── 첫 화면 QSL 발급소 — 콜사인으로 내 교신과 QSL 카드를 바로 ── */
+  var issueForm = document.getElementById('qsl-issue-form');
+  var issueInput = document.getElementById('qsl-issue-call');
+  var issueMsg = document.getElementById('qsl-issue-msg');
+  var issueMsgTimer = null;
+  var picker = null;
+
+  function setIssuePlaceholder() {
+    if (issueInput) issueInput.placeholder = t('qslIssue.placeholder');
+  }
+
+  function issueSay(text, isErr) {
+    if (!issueMsg) return;
+    issueMsg.hidden = false;
+    issueMsg.textContent = text;
+    issueMsg.className = 'ck-qsl-msg' + (isErr ? ' is-err' : '');
+    clearTimeout(issueMsgTimer);
+    issueMsgTimer = setTimeout(function () { if (issueMsg) issueMsg.hidden = true; }, 8000);
+  }
+
+  function closePicker() {
+    if (!picker || picker.hidden) return;
+    picker.hidden = true;
+    if (!qslUI || qslUI.host.hidden) document.documentElement.classList.remove('qsl-open');
+  }
+
+  function ensurePicker() {
+    if (picker) return picker;
+    var host = document.createElement('div');
+    host.className = 'qsl-picker';
+    host.id = 'qsl-picker';
+    host.hidden = true;
+    host.innerHTML =
+      '<div class="qsl-picker-panel" role="dialog" aria-modal="true" aria-labelledby="qsl-picker-title">'
+      + '<div class="qsl-picker-head">'
+      + '<p class="qsl-picker-title" id="qsl-picker-title"></p>'
+      + '<button class="qsl-close" type="button" data-qsl-picker-close>'
+      + '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>'
+      + '</button></div>'
+      + '<ul class="qsl-picker-list" id="qsl-picker-list"></ul>'
+      + '</div>';
+    document.body.appendChild(host);
+    host.addEventListener('click', function (ev) {
+      if (ev.target === host) { closePicker(); return; }
+      var node = ev.target;
+      while (node && node !== host) {
+        if (node.getAttribute && node.getAttribute('data-qsl-picker-close') != null) { closePicker(); return; }
+        var pk = node.getAttribute && node.getAttribute('data-qsl-pick');
+        if (pk != null) {
+          var qq = qsoByKey(pk);
+          closePicker();
+          if (qq) openQsl(qq);
+          return;
+        }
+        node = node.parentNode;
+      }
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && picker && !picker.hidden) closePicker();
+    });
+    picker = host;
+    return host;
+  }
+
+  function openPicker(call, list) {
+    var p = ensurePicker();
+    var titleEl = p.querySelector('#qsl-picker-title');
+    titleEl.innerHTML = qslEsc(t('qslIssue.pick')).replace('{call}', '<b>' + qslEsc(call) + '</b>').replace('{n}', list.length);
+    var ul = p.querySelector('#qsl-picker-list');
+    var html = '';
+    for (var i = 0; i < list.length; i++) {
+      var q = list[i];
+      var k = kstParts(q.date, q.time);
+      var shot = shotFor(q);
+      var when = k ? (k.key.replace(/-/g, '.') + ' ' + k.hm) : '–';
+      html += '<li><button class="qsl-picker-row" type="button" data-qsl-pick="' + qslEsc(rowKey(q)) + '">'
+        + '<span class="qsl-picker-main">'
+        + '<span class="qsl-picker-when">' + qslEsc(when) + ' KST</span>'
+        + '<span class="qsl-picker-band">' + qslEsc(q.band || '—') + '</span>'
+        + (shot ? '<span class="qsl-picker-tag">\ud83d\udcf7 ' + qslEsc(t('qslIssue.hasShot')) + '</span>' : '')
+        + '</span><span class="qsl-picker-go">QSL \u2192</span></button></li>';
+    }
+    ul.innerHTML = html;
+    var cb = p.querySelector('[data-qsl-picker-close]');
+    if (cb) cb.setAttribute('aria-label', t('qslIssue.pickClose'));
+    p.hidden = false;
+    document.documentElement.classList.add('qsl-open');
+    try { (p.querySelector('.qsl-picker-row') || cb).focus(); } catch (e) { /* 포커스가 막혀도 열린다 */ }
+  }
+
+  function runIssueLookup(call) {
+    var hits = [];
+    for (var i = 0; i < state.qsos.length; i++) {
+      if (String(state.qsos[i].call).toUpperCase() === call) hits.push(state.qsos[i]);
+    }
+    hits.sort(function (a, b) { return (b.date + b.time).localeCompare(a.date + a.time); });
+    if (!hits.length) {
+      issueSay(t('qslIssue.notFound').replace('{call}', call), true);
+      return;
+    }
+    if (issueMsg) issueMsg.hidden = true;
+    if (hits.length === 1) { openQsl(hits[0]); return; }
+    openPicker(call, hits);
+  }
+
+  function doIssueLookup() {
+    if (!issueInput) return;
+    var call = String(issueInput.value || '').toUpperCase().replace(/[^A-Z0-9\/]/g, '');
+    if (!call) { issueSay(t('qslIssue.empty'), true); return; }
+    var started = Date.now();
+    (function waitLog() {
+      if (state.qsos && state.qsos.length) { runIssueLookup(call); return; }
+      if (Date.now() - started > 15000) { issueSay(t('qslIssue.waiting'), true); return; }
+      issueSay(t('qslIssue.searching'), false);
+      setTimeout(waitLog, 250);
+    })();
+  }
+
+  if (issueForm) {
+    issueForm.addEventListener('submit', function (ev) { ev.preventDefault(); doIssueLookup(); });
+    setIssuePlaceholder();
+  }
+
   /* ── 사건 ─────────────────────────────────────────────── */
   if (el.body) {
     /* 서랍 단추 — 누르면 그 콜사인의 전체 기록이 줄 아래로 펼쳐지고, 다시 누르면 접힌다. */
@@ -1603,10 +2019,12 @@
 
   document.addEventListener('langchange', function () {
     if (el.search) el.search.placeholder = t('log.search');
+    setIssuePlaceholder();
     render();
     if (qslUI && qslQ) { paintQslUI(); showIssuedBanner(issuedOf(qslQ)); }
   });
 
   if (el.search) el.search.placeholder = t('log.search');
   load();
+  loadQslShots();
 })();
