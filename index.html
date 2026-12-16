@@ -50,7 +50,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=100">
+<link rel="stylesheet" href="assets/style.css?v=101">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
@@ -519,14 +519,22 @@
         <p class="wmap-intro" data-i18n="wm.intro">사방이 막힌 1층 베란다에 출력도 낮다 보니, 내가 쏘는 전파는 2천 km도 못 가거나 태평양 물고기 밥이 되기 일쑤입니다. 그래도 할 일 없을 때 남들 전파 구경하고 눈팅하는 재미가 쏠쏠합니다. 내 목소리는 멀리 못 나가도 세상 소리를 듣는 귀만큼은 열려 있으니까요. 나이 드니까 이만한 시간 때우기가 없습니다.</p>
 
         <div class="wmap-canvas" id="wmap-canvas">
-          <svg class="wmap-svg" id="wmap-svg" viewBox="0 0 1000 500" role="img"
-               aria-label="춘천에서 들린 나라를 그린 40m 전파 상황 지도" data-i18n-aria="wm.aria"
-               preserveAspectRatio="xMidYMid meet">
-            <g class="wmap-grid" id="wmap-grid" aria-hidden="true"></g>
-            <path class="wmap-land" id="wmap-land" d=""></path>
-            <g class="wmap-arcs" id="wmap-arcs" aria-hidden="true"></g>
-            <g class="wmap-pins" id="wmap-pins"></g>
-          </svg>
+          <div class="wmap-scroll" id="wmap-scroll">
+            <svg class="wmap-svg" id="wmap-svg" viewBox="0 0 1000 500" role="img"
+                 aria-label="춘천에서 들린 나라를 그린 40m 전파 상황 지도" data-i18n-aria="wm.aria"
+                 preserveAspectRatio="xMidYMid meet">
+              <g class="wmap-grid" id="wmap-grid" aria-hidden="true"></g>
+              <path class="wmap-land" id="wmap-land" d="" vector-effect="non-scaling-stroke"></path>
+              <g class="wmap-arcs" id="wmap-arcs" aria-hidden="true"></g>
+              <g class="wmap-pins" id="wmap-pins"></g>
+            </svg>
+          </div>
+          <div class="wmap-zoom" role="group" aria-label="지도 확대" data-i18n-aria="wm.zoomAria">
+            <button class="wmap-zbtn" type="button" id="wmap-z-all" data-i18n="wm.zoomAll">🌍 전체</button>
+            <button class="wmap-zbtn" type="button" id="wmap-z-ea" data-i18n="wm.zoomEa">🔍 동아시아</button>
+            <button class="wmap-zbtn wmap-zbtn-sq" type="button" id="wmap-z-in" aria-label="확대" data-i18n-aria="wm.zoomIn">＋</button>
+            <button class="wmap-zbtn wmap-zbtn-sq" type="button" id="wmap-z-out" aria-label="축소" data-i18n-aria="wm.zoomOut">－</button>
+          </div>
         </div>
 
         <p class="wmap-pick" id="wmap-pick" hidden></p>
@@ -3890,7 +3898,7 @@
 <script src="assets/letters.js?v=1"></script>
 <script src="assets/qrz-confirmed.js?v=qrz1215"></script>
 <script src="assets/logbook.js?v=dir1215b"></script>
-<script src="assets/heardmap.js?v=wm1"></script>
+<script src="assets/heardmap.js?v=wm2"></script>
 <script src="assets/cockpit.js?v=5"></script>
 <script src="assets/bgm.js?v=10"></script>
 <script src="assets/board.js?v=4"></script>

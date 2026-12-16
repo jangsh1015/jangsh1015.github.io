@@ -2693,6 +2693,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .wmap-canvas {
+  position: relative;
   margin-top: 16px;
   padding: 8px;
   border: 1px solid rgba(120, 190, 255, 0.14);
@@ -2700,6 +2701,9 @@ a { color: inherit; text-decoration: none; }
   background:
     radial-gradient(120% 90% at 50% 0%, rgba(28, 60, 110, 0.5), rgba(5, 8, 18, 0.9) 70%),
     #05080f;
+  overflow: visible;
+}
+.wmap-scroll {
   overflow-x: auto;
   overflow-y: hidden;
   -webkit-overflow-scrolling: touch;
@@ -2711,6 +2715,49 @@ a { color: inherit; text-decoration: none; }
   touch-action: manipulation;
 }
 .wmap.is-narrow .wmap-svg { min-width: 540px; }
+
+/* 지도 확대 전환 버튼 */
+.wmap-zoom {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+}
+.wmap-zbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(140, 200, 255, 0.34);
+  background: rgba(8, 13, 28, 0.82);
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+.wmap-zbtn-sq { width: 30px; padding: 0; font-size: 14px; }
+.wmap-zbtn:hover { background: rgba(127, 216, 255, 0.18); border-color: rgba(127, 216, 255, 0.6); color: var(--ink); }
+.wmap-zbtn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.wmap-zbtn.is-on {
+  background: rgba(127, 216, 255, 0.22);
+  border-color: rgba(127, 216, 255, 0.75);
+  color: #d9f4ff;
+}
+.wmap-zbtn[disabled] { opacity: 0.4; cursor: default; }
+@media (max-width: 560px) {
+  .wmap-zoom { top: 8px; right: 8px; gap: 4px; }
+  .wmap-zbtn { height: 27px; padding: 0 8px; font-size: 10.5px; }
+  .wmap-zbtn-sq { width: 27px; }
+}
 
 .wmap-grid line { stroke: rgba(120, 175, 235, 0.13); stroke-width: 1; }
 .wmap-land { fill: rgba(96, 132, 178, 0.26); stroke: rgba(140, 200, 255, 0.34); stroke-width: 0.7; }
@@ -2733,6 +2780,25 @@ a { color: inherit; text-decoration: none; }
 .wm-pin.is-on .wm-dot { r: 8; }
 .wm-pin-nogrid { display: none; }
 
+/* 핀 옆 작은 콜사인·dB 라벨 — 고른 핀·마우스를 올린 핀에서만 보인다 */
+.wm-tag {
+  opacity: 0;
+  pointer-events: none;
+  fill: #eaf6ff;
+  font-family: var(--mono);
+  font-size: 11px;   /* 확대하면 JS 가 배율에 맞춰 다시 정한다 */
+  letter-spacing: 0.01em;
+  stroke: rgba(3, 6, 14, 0.92);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  paint-order: stroke fill;
+  transition: opacity 0.16s ease;
+}
+.wm-pin.is-on .wm-tag,
+.wm-pin.wm-tag-show .wm-tag,
+.wm-pin:hover .wm-tag,
+.wm-pin:focus-visible .wm-tag { opacity: 1; }
+
 .wm-home-dot { fill: #7fe6ff; }
 .wm-home-ring {
   fill: none;
@@ -2745,12 +2811,9 @@ a { color: inherit; text-decoration: none; }
 .wm-home-lbl {
   fill: #9fe9ff;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 11px;   /* 확대하면 JS 가 배율에 맞춰 다시 정한다 */
   letter-spacing: 0.04em;
 }
-.wmap.is-narrow .wm-home-lbl { font-size: 13px; }
-.wmap.is-narrow .wm-pin .wm-hit { r: 20; }
-.wmap.is-narrow .wm-pin .wm-dot { r: 6; }
 
 .wmap-pick {
   margin: 12px 0 0;
