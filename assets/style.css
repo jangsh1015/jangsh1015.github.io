@@ -3016,6 +3016,7 @@ html.lb-open { overflow: hidden; }
     gap: 8px;
     text-align: left;
     overflow-y: auto;
+    overflow-x: hidden;
     overscroll-behavior: contain;
     padding: 6px 6px 6px 2px;
   }
@@ -3039,8 +3040,8 @@ html.lb-open { overflow: hidden; }
   .lightbox-close-panel {
     display: grid;
     position: absolute;
-    top: -6px;
-    right: -6px;
+    top: -2px;
+    right: 0;
     z-index: 2;
     width: 42px;
     height: 42px;
