@@ -54,7 +54,15 @@
     'wm.tier0': '희귀',
     'wm.tier1': '드묾',
     'wm.tier2': '보통',
-    'wm.tier3': '근거리'
+    'wm.tier3': '근거리',
+    'sol.aria': '오늘의 태양 지수와 밴드 상태',
+    'sol.good': '좋음',
+    'sol.fair': '보통',
+    'sol.poor': '나쁨',
+    'sol.day': '낮',
+    'sol.night': '밤',
+    'sol.src': 'hamqsl.com · {t} 갱신',
+    'sol.srcNoaa': 'NOAA SWPC · {t} 기준 · 밴드 상태는 SFI·K로 계산'
   };
 
   /* 한국어 원문 보관 */

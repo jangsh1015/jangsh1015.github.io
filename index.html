@@ -50,7 +50,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=103">
+<link rel="stylesheet" href="assets/style.css?v=104">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
@@ -122,15 +122,6 @@
           <span class="ck-tag">FT8</span>
           <span class="ck-id-cap" data-i18n="hero.portraitCap">10년 전, 젊은 날의 초상</span>
         </p>
-
-        <a class="ck-ig" href="https://www.instagram.com/ds2yto/" target="_blank" rel="noopener"
-           aria-label="인스타그램 @ds2yto 열기 (새 창)" data-i18n-aria="sns.igAria">
-          <span class="ck-ig-ico" aria-hidden="true">
-            <svg viewBox="0 0 24 24" class="ico"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5.3" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor"/></svg>
-          </span>
-          <span class="ck-ig-id">@ds2yto</span>
-          <span class="ck-ig-lab" aria-hidden="true">INSTAGRAM</span>
-        </a>
 
         <div class="ck-qsl" id="qsl-issue">
           <div class="ck-qsl-head">
@@ -511,6 +502,9 @@
           </div>
           <p class="wmap-badge" id="wmap-badge">불러오는 중…</p>
         </div>
+
+        <div class="solar-strip" id="solar-strip" hidden
+             aria-label="오늘의 태양 지수와 밴드 상태" data-i18n-aria="sol.aria"></div>
 
         <p class="wmap-intro" data-i18n="wm.intro">사방이 막힌 1층 베란다에 출력도 낮다 보니, 내가 쏘는 전파는 2천 km도 못 가거나 태평양 물고기 밥이 되기 일쑤입니다. 그래도 할 일 없을 때 남들 전파 구경하고 눈팅하는 재미가 쏠쏠합니다. 내 목소리는 멀리 못 나가도 세상 소리를 듣는 귀만큼은 열려 있으니까요. 나이 드니까 이만한 시간 때우기가 없습니다.</p>
 
@@ -1437,10 +1431,10 @@
                     data-full="assets/gallery/gallery-23-wsjtx-kr-custom.jpg"
                     data-title="직접 고친 WSJT-X KR · DS2YTO 커스텀판" data-date="2026.12.15 · 40m FT8 · 내가 고친 한국어판"
                     data-caption="기본판이 답답해서 소스를 직접 손봐 고친 내 WSJT-X. 한국어 전면 개편부터 원터치 SSB 음성 스캔, 매너 낚시·그레이 라인 예약, 90일 재교신 필터, 실시간 SWR·출력 콘솔까지 손수 넣었다. 사진을 크게 열면 그 뒤 이야기가 이어진다."
-                    data-long="기본판 WSJT-X가 영 답답해서 소스를 직접 손봤다. 위쪽 두 창에는 40m(7.0735 MHz) 수신 신호가 쌓이고, 아래 패널에는 최대 호출 제한, 매너 낚시, 그레이 라인 예약, 06:00~07:30 시간 예약, 원터치 음성 스캔, SWR이 넘으면 바로 송신을 끊는 장치까지 필요한 걸 다 넣었다.&#10;&#10;화면 배치는 며칠 안 걸렸는데, 막상 실제 IC-705에 물려 돌리니 엉뚱한 데서 자꾸 걸렸다. 기존 C++·Qt 코드가 워낙 복잡하게 얽혀 있어서 한 군데를 건드리면 다른 데가 깨졌고, 음성 교신 갔다 오면 모드가 풀리거나 83 dB 무출력으로 먹통이 되기도 했다. 리모컨과 매너 낚시·SWR 차단 타이밍을 실전 교신으로 맞춰 가면서 하나씩 잡은 개인판이다."
+                    data-long="기본판 WSJT-X가 영 답답해서 소스를 직접 손봤다. 위쪽 두 창에는 40m(7.074 MHz) 수신 신호가 쌓이고, 아래 패널에는 최대 호출 제한, 매너 낚시, 그레이 라인 예약, 06:00~07:30 시간 예약, 원터치 음성 스캔, SWR이 넘으면 바로 송신을 끊는 장치까지 필요한 걸 다 넣었다.&#10;&#10;화면 배치는 며칠 안 걸렸는데, 막상 실제 IC-705에 물려 돌리니 엉뚱한 데서 자꾸 걸렸다. 기존 C++·Qt 코드가 워낙 복잡하게 얽혀 있어서 한 군데를 건드리면 다른 데가 깨졌고, 음성 교신 갔다 오면 모드가 풀리거나 83 dB 무출력으로 먹통이 되기도 했다. 리모컨과 매너 낚시·SWR 차단 타이밍을 실전 교신으로 맞춰 가면서 하나씩 잡은 개인판이다."
                     aria-label="직접 고친 WSJT-X KR 커스텀판 화면 크게 보기">
               <span class="gallery-photo is-shot">
-                <img src="assets/gallery/gallery-23-wsjtx-kr-custom.jpg" width="1335" height="1056" loading="lazy" decoding="async" alt="WSJT-X KR 커스텀판 화면. 창 제목은 ‘WSJT-X KR · DS2YTO Private v3.0.2-devel’이고 메뉴가 모두 한국어다. 40m 7.0735 MHz, 상대국 UB0UAN, 왼쪽 아래 SWR 1.0 · ALC 0% · 출력 0.0W, 오른쪽 PC 운용 패널에 최근 90일 기록과 오늘 9건이 보인다. 아래에는 ‘Custom Built by DS2YTO — 기존 WSJT-X가 아쉬워 직접 만든 나만의 커스텀판’이라는 띠가 있다">
+                <img src="assets/gallery/gallery-23-wsjtx-kr-custom.jpg" width="1335" height="1056" loading="lazy" decoding="async" alt="WSJT-X KR 커스텀판 화면. 창 제목은 ‘WSJT-X KR · DS2YTO Private v3.0.2-devel’이고 메뉴가 모두 한국어다. 40m 7.074 MHz, 상대국 UB0UAN, 왼쪽 아래 SWR 1.0 · ALC 0% · 출력 0.0W, 오른쪽 PC 운용 패널에 최근 90일 기록과 오늘 9건이 보인다. 아래에는 ‘Custom Built by DS2YTO — 기존 WSJT-X가 아쉬워 직접 만든 나만의 커스텀판’이라는 띠가 있다">
               </span>
               <span class="gallery-meta">
                 <span class="gallery-title">직접 고친 WSJT-X KR · DS2YTO 커스텀판</span>
@@ -3865,15 +3859,16 @@
   }
 })();
 </script>
-<script src="assets/i18n-en.js?v=134"></script>
-<script src="assets/i18n-ja.js?v=134"></script>
-<script src="assets/i18n-zh.js?v=134"></script>
-<script src="assets/i18n-ru.js?v=134"></script>
-<script src="assets/i18n.js?v=12"></script>
+<script src="assets/i18n-en.js?v=135"></script>
+<script src="assets/i18n-ja.js?v=135"></script>
+<script src="assets/i18n-zh.js?v=135"></script>
+<script src="assets/i18n-ru.js?v=135"></script>
+<script src="assets/i18n.js?v=13"></script>
 <script src="assets/letters.js?v=1"></script>
 <script src="assets/qrz-confirmed.js?v=qrz1215"></script>
 <script src="assets/logbook.js?v=qsl1216a"></script>
 <script src="assets/heardmap.js?v=wm2"></script>
+<script src="assets/solar.js?v=1"></script>
 <script src="assets/cockpit.js?v=5"></script>
 <script src="assets/bgm.js?v=10"></script>
 <script src="assets/board.js?v=4"></script>
