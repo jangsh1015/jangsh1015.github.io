@@ -60,13 +60,13 @@
   'ck.close': 'Close',
 
   'radio.h2': 'Amateur radio · <span class="mono">DS2YTO</span>',
-  'radio.desc': 'With the call sign <strong>DS2YTO</strong> I talk with the world above the airwaves. One transceiver that fits in a bag, one antenna, and 1–5 watts (QRP), with an occasional sneaky 10 W when the band is boring — that is all I need to enjoy FT8. I love hearing with my own ears the signals the universe sends.',
-  'radio.g1': 'A portable all-mode rig that fits in a bag. I sweep the quiet night bands with FT8.',
-  'radio.g2': 'A dual-band mobile for the car. No frequency slips away while I am on the road.',
-  'radio.g3': 'A handheld in the palm. Short exchanges over digital voice and data.',
-  'radio.g4a': 'An automatic antenna tuner that pairs with the IC-705. When the radio transmits, it matches the electrical rhythm — the impedance — between antenna and transceiver by itself, and it earns its keep even in awkward spots, like a short antenna on an apartment balcony or a single wire outdoors.',
-  'radio.g4b': 'One press of a button, and it finds the best balance among the countless coils and capacitors inside in an instant. A wave that is in step does not come back; it reaches out from the tip of the antenna.',
-  'radio.qrpTitle': 'Why I enjoy QRP at 1–5 watts and FT8',
+  'radio.desc': 'With the call sign <strong>DS2YTO</strong> I talk with the world above the airwaves. One transceiver that fits in a bag, one length of antenna, usually 1–5 W (QRP) — that is what I work FT8 with. On a night when nothing answers, I cannot help nudging it up to 10 W. What I like is catching the signals the universe lets slip with my own ears.',
+  'radio.g1': 'A portable all-mode rig that rides in my bag. At night I sweep the quiet bands with FT8.',
+  'radio.g2': 'A dual-band mobile bolted in the car. Even while driving, no frequency gets away.',
+  'radio.g3': 'A handheld in the hand. A few short words over digital voice and data.',
+  'radio.g4a': 'An automatic antenna tuner that goes with the IC-705. Before the radio transmits, it matches the electrical rhythm — the impedance — between antenna and rig by itself, and it does its job even in poor spots, like a short antenna on an apartment balcony or a single wire outdoors.',
+  'radio.g4b': 'One press, and it finds the best balance among the coils and capacitors inside in an instant. A wave that is in step does not come back — it runs out from the tip of the antenna.',
+  'radio.qrpTitle': 'Why I bother with 1–5 W',
   'radio.qrp1': 'It does not take a big output to lift a signal into the air. Most of the time I send quietly at 1–5 watts (QRP). But when nobody answers and the boredom gets the better of me, I cannot resist nudging it up to 10 watts. (A slight sin against the QRP spirit, but boredom has to be dealt with.) My heart is already shouting 1 kW — my hand has not caught up yet. The signal still reaches the edge of the sky, and the joy of that signal finally landing on someone’s receiver antenna has nothing to do with how much power was used.',
   'radio.qrp2': 'FT8 is the mode made for exchanging signals that faint. Sweeping a band gone quiet late at night, a call sign from a few thousand kilometres away rises as one line on the screen. One IC-705, one antenna, and the wait for that single line — that is the part I love. Even at low power, the sky a signal can reach is wide enough.',
   'radio.storyTitle': 'Where FT8 comes from',
@@ -404,7 +404,7 @@
   'letter.1.link': 'Read the original on KakaoStory <span aria-hidden="true">↗</span>',
 
   'proj.h2': 'Apps I planned and built myself',
-  'proj.desc': 'Whenever something was needed on site, I turned the idea straight into a program. All six open right here.',
+  'proj.desc': 'When something was needed, I built it right there. All six open from here.',
 
 
 
@@ -444,7 +444,7 @@
   'proj.note': 'The radio toolbox, the ham radio helper, the CW trainer and Five and a Half are free for anyone to use; the timetable and the charging log are for internal use, so only those who know the password can see inside.',
 
   'gal.h2': 'The little everyday · <span class="mono">Gallery</span>',
-  'gal.desc': 'A night in front of the radio, a lake under a pouring Milky Way, a few balls on a billiard table. And a neighbour met on 15 m at dawn today, a tidy SWR curve on 20 m, a contact screen that flew in from Nauru in the South Pacific, the call sign sticker I keep on my rigs, a terminal pushing Gentoo Linux up, a lab screen that grades faint signals and tunes its decoder to the antenna at hand, a radio desk with two rigs in the newly arranged shack, the WSJT-X screen I put into Korean and built myself on 15 m, the front and back of a business card in the spirit of the Voyager Golden Record, the FT8 screen on my iPhone, a glass of carrot juice on the desk every morning. And the FT8 cockpit I built myself — the only one of its kind — with the contact-made badge that rose on its screen. Swipe the photos sideways; tap one to see it large.',
+  'gal.desc': 'A night in front of the radio, a lake under a pouring Milky Way, a few balls on a billiard table. A neighbour met on 15 m before dawn, a contact screen that flew in from Nauru, the call sign sticker on my rigs, a terminal pushing Gentoo Linux up, a lab screen that grades faint signals by itself, the new shack with two rigs on one desk, the WSJT-X and FT8 cockpit I rebuilt myself, a business card in the spirit of the Voyager Golden Record, a glass of carrot juice every morning. I just gathered what I had shot. Swipe sideways; tap a photo to see it large.',
   'gal.hint': '<span class="mono">↔</span> swipe sideways · <span class="mono">23</span> photos',
   'gal.note': 'The photos are those I left on KakaoStory’s “Starlight Letters,” FT8 contact screens I shot myself at the shack, and one drawing I have kept in my heart for a long time.',
   'sns.igAria': 'Open @ds2yto on Instagram (new tab)',
@@ -504,8 +504,8 @@
   'gal.18.date': '2026.12.04 · 40 m FT8 · my own remote control',
 
   'gal.19.title': 'My own FT8 cockpit · 7.074 MHz',
-  'gal.19.cap': 'The one and only FT8 program of my own. Frequency, SWR, power, scope, waterfall, recent decodes and what my own signal is hearing — all on one screen.',
-  'gal.19.long': 'My FT8 cockpit, opened from the iPhone in my room. On 40 m at 7.074 MHz, SWR 1.4, power 100% and ALC 23% stand on one line, and below them run the scope and waterfall, the last 100 decodes and the record of what my own signal is hearing. I took the original open-source program and rebuilt it to fit my own hands and my own antenna. Rather than using a screen someone else made as it stands, changing it a line at a time and making it mine — that is the amateur’s spirit of challenge, carried on with the only program of its kind in the world. At the very bottom of the screen “Program & Idea by 장석훈” sits small.',
+  'gal.19.cap': 'My one-of-a-kind FT8 program. Frequency, SWR, power, scope, waterfall, the latest decodes and my own reception, all on one screen.',
+  'gal.19.long': 'My FT8 cockpit, opened from the iPhone in my room. On 40 m at 7.074 MHz, SWR 1.4, power 100% and ALC 23% stand in one line, and below them come the scope and waterfall, the last 100 decodes and my own reception log. I rebuilt the original open-source program for my hand and my antenna. Someone else’s screen did not fit my seat, so I keep fixing it line by line into mine. At the very bottom, ‘Program & Idea by 장석훈’ is printed small.',
   'gal.19.date': '2026.12.04 · 40 m · my own program',
 
   'gal.20.title': 'WSJT-X KR, my Korean-language build · 15 m 21.074 MHz',
