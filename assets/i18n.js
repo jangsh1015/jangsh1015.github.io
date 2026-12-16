@@ -41,7 +41,20 @@
     'vstats.updated': '마지막 기록 {time}',
     'vstats.recent': '최근 7일',
     'vstats.hits': '{date} · {n}회',
-    'vstats.dlToday': '오늘 +{n}'
+    'vstats.dlToday': '오늘 +{n}',
+    'wm.live': '🟢 {band} 수신 중 · {n}개국 청취',
+    'wm.rest': '💤 무전기 휴식 중',
+    'wm.restLast': '마지막 수신 {t}',
+    'wm.updated': '지도 갱신 {t}',
+    'wm.hours': '최근 {h}시간',
+    'wm.stations': '{n}국 수신',
+    'wm.loading': '불러오는 중…',
+    'wm.error': '지금은 전파 지도를 불러오지 못했습니다.',
+    'wm.empty': '최근 12시간 동안 들린 나라가 없습니다.',
+    'wm.tier0': '희귀',
+    'wm.tier1': '드묾',
+    'wm.tier2': '보통',
+    'wm.tier3': '근거리'
   };
 
   /* 한국어 원문 보관 */
