@@ -6688,3 +6688,8 @@ html.qsl-open { overflow: hidden; }
   .qsl-picker-panel { max-height: calc(100dvh - 16px); padding: 11px 9px 9px; }
   .qsl-picker-row { padding: 9px 10px; font-size: 12.5px; }
 }
+
+/* 모바일에서는 배경 칩이 있으므로 '배경 바꾸기' 순환 단추는 숨긴다 */
+@media (max-width: 560px) {
+  .qsl-act[data-qsl-act="bg"] { display: none; }
+}
