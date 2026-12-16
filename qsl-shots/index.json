@@ -202,17 +202,6 @@
    "bytes": 108374
   },
   {
-   "file": "shots/20261215_1730_BG2KSI_40m.jpg",
-   "call": "BG2KSI",
-   "band": "40m",
-   "kst": "2026-12-15 17:30",
-   "utc": "202612150830",
-   "qso": "BG2KSI|20261215|0832",
-   "w": 960,
-   "h": 712,
-   "bytes": 108053
-  },
-  {
    "file": "shots/20261215_1816_BG4IUF_40m.jpg",
    "call": "BG4IUF",
    "band": "40m",
