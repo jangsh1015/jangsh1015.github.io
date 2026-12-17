@@ -836,7 +836,7 @@
   'qslwall.c.kr': '韩国',
   'qslwall.note.chuncheon': '春川 · 与我同一格网',
   'ck.qsl': '收到的 QSL 卡',
-  'ck.qslSub': 'eQSL · 40 张',
+  'ck.qslSub': 'eQSL · 70 张',
   'qslbox.h2': '收到的 QSL 卡',
   'qslbox.thanks': '这些是全世界业余无线电（HAM）爱好者和短波收听（SWL）爱好者通过 eQSL 郑重寄给 DS2YTO 的通联确认卡。衷心感谢每一位从地球另一端寄来卡片、附上温暖信号的朋友。截至 {date}，我会逐一查看 eQSL 上收到的卡片，每天把 10 张慢慢搬到这里来。来卡很多，如果暂时还没看到您的卡片，请再稍等一下，很快就会挂上来。73！',
   'qslbox.issue': '还需要更多卡片的朋友，在 <strong>「01 通联日志」</strong> 的 QSL 发行处输入自己的呼号，就能按春川的不同背景（昭阳江、大龙山雪山、电台角）各多拿几张。',
@@ -849,7 +849,7 @@
   'qslbox.f.ru': '俄罗斯',
   'qslbox.f.etc': '其他',
   'qslbox.count': '点一下卡片就能看大图',
-  'qslbox.gridAria': '收到的 QSL 卡 40 张',
+  'qslbox.gridAria': '收到的 QSL 卡 70 张',
   'log.qslTeaser': '通过 eQSL 收到的 QSL 卡都放在「02 收到的 QSL 卡」里，我正从有图画和风景的卡片开始一张张地添上去。',
   'log.qslTeaserBtn': '查看收到的 QSL 卡',
 
