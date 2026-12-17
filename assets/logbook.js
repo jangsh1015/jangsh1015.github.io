@@ -807,7 +807,7 @@
     { src: 'assets/qsl-soyang-sun.jpg', credit: 'Photo: *Youngjin / Wikimedia Commons (CC BY-SA 4.0)', place: 'Soyang Dam · Chuncheon, South Korea', lbl: 'qsl.bgSun', code: 'soyang-sun' },
     { src: 'assets/qsl-soyang-view.jpg', credit: 'Photo: *Youngjin / Wikimedia Commons (CC BY-SA 4.0)', place: 'Soyang Dam · Chuncheon, South Korea', lbl: 'qsl.bgView', code: 'soyang-view' },
     /* 2026-12-17 아침 우두동에서 담은 대룡산 설산 — 사진 아래쪽에 '춘천 대룡산 · 2026.12.17' 캡션이 구워져 있다. */
-    { src: 'assets/qsl-daeryongsan-20261217.jpg', credit: 'Photo: DS2YTO · Chuncheon', place: 'Daeryongsan · Chuncheon, South Korea', lbl: 'qsl.bgDaeryong', code: 'daeryongsan' },
+    { src: 'assets/qsl-daeryongsan-snow-20261217.jpg', credit: 'Photo: DS2YTO · Chuncheon', place: 'Daeryongsan · Chuncheon, South Korea', lbl: 'qsl.bgDaeryong', code: 'daeryongsan' },
     { src: 'assets/gallery/gallery-04-sunset-lake.jpg', credit: 'DS2YTO Gallery · Chuncheon', place: 'Chuncheon, South Korea', lbl: 'qsl.bgLake', code: 'gallery-sunset' },
     { src: 'assets/gallery/gallery-16-night-shack.jpg', credit: 'DS2YTO Shack · Chuncheon', place: 'Chuncheon, South Korea', lbl: 'qsl.bgShack', code: 'shack' }
   ];
