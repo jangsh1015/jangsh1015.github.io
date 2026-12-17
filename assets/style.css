@@ -6763,7 +6763,7 @@ html.qsl-open { overflow: hidden; }
   padding: clamp(18px, 2.4vw, 28px);
 }
 
-.qsl-head { margin: 0 0 16px; }
+.qslwall-head { margin: 0 0 16px; }
 
 .qsl-kicker {
   margin: 0 0 6px;
@@ -6865,8 +6865,11 @@ html.qsl-open { overflow: hidden; }
   .qsl-when { font-size: 9px; }
 }
 
-/* 라이트박스 안에서는 카드 원본(528×336)보다 크게 늘리지 않는다 */
+/* 라이트박스 안에서는 카드 원본(528×336)보다 크게 늘리지 않고,
+   넓은 화면에서는 카드+설명 묶음이 화면 가운데에 오도록 폭을 좁힌다 */
 #qsl-lb-img { width: auto; max-width: min(100%, 620px); }
 @media (min-width: 860px) {
+  #qsl-lb .lightbox-figure { max-width: min(940px, 100%); }
   #qsl-lb-img { max-width: min(60%, 620px); }
+  #qsl-lb .lightbox-caption { min-width: 260px; max-width: 360px; }
 }
