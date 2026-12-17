@@ -1,6 +1,6 @@
 /* 日本語 — jangsh1015.github.io */
 (window.__i18nData = window.__i18nData || {}).ja = {
-  'meta.title': "DS2YTO — 交信ログ · アマチュア無線",
+  'meta.title': "DS2YTO — 交信記録 · アマチュア無線",
 
   'a11y.skip': '本文へスキップ',
   'brand': 'DS2YTO',
