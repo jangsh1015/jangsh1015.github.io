@@ -5065,10 +5065,11 @@ html[lang="zh"] body { word-break: normal; }
   box-shadow: 0 0 6px rgba(110, 240, 168, 0.8);
 }
 
+/* 키캡은 이제 01 교신 일지 하나 — FUNCTION SELECT 박스 한 줄을 통째로 채운다 */
 .ck-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 13px 10px;
+  grid-template-columns: 1fr;
+  gap: 12px;
 }
 
 /* 실물 키캡 — 컬러 LED 네온 베젤 (시안 1) */
@@ -5134,7 +5135,6 @@ html[lang="zh"] body { word-break: normal; }
   filter: brightness(0.97);
 }
 .ck-btn[data-view="logbook"]  { --kc: #34d399; --kc-rgb: 52, 211, 153; }
-.ck-btn[data-view="wmap"]     { --kc: #38bdf8; --kc-rgb: 56, 189, 248; }
 
 .ck-btn-no {
   position: absolute;
@@ -5275,8 +5275,7 @@ html[lang="zh"] body { word-break: normal; }
 
 /* ── 뷰 전환: 고른 장만 보인다 ─────────────────────────── */
 .ck-main > .section { display: none; }
-html[data-view="logbook"] #logbook,
-html[data-view="wmap"] #logbook { display: block; }
+html[data-view="logbook"] #logbook { display: block; }
 .ck-main > .section:first-of-type { border-top: 0; }
 .ck-main .section { padding: 34px 0 72px; }
 .ck-main .section .wrap { padding-left: 26px; padding-right: 26px; }
@@ -6489,7 +6488,7 @@ html.qsl-open { overflow: hidden; }
 .vboard-del:hover { background: rgba(255, 118, 138, 0.18); }
 .vboard-del:disabled { opacity: 0.5; cursor: default; }
 
-/* PC 조종석: 키 두 개(교신 일지 · 전파 지도)가 한 줄을 나눠 가진다 */
+/* PC 조종석: 01 교신 일지 키캡 하나가 FUNCTION SELECT 박스 한 줄을 통째로 쓴다 */
 @media (min-width: 901px) {
   .ck-grid { grid-template-rows: minmax(0, 132px); }
 }
@@ -6500,7 +6499,7 @@ html.qsl-open { overflow: hidden; }
 @media (max-width: 900px) {
   .board-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .board-form { padding: 18px 16px 16px; }
-  /* 키 두 개가 한 줄 — 조종석 전체를 세로 가운데에 둔다 */
+  /* 키 하나가 한 줄 전체 — 조종석 전체를 세로 가운데에 둔다 */
   .ck-grid { grid-template-rows: 118px; }
   html[data-view="home"] .ck-panel { flex: 0 0 auto; }
   html[data-view="home"] .ck-side-inner { justify-content: center; }

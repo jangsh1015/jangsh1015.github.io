@@ -1,6 +1,6 @@
 /* ── 조종석(cockpit) 화면 전환 ──────────────────────────────────────
    · 한 화면 홈(계기판)에서 실물 버튼을 누르면 그 장만 열린다.
-   · 남은 장은 둘 — 교신 일지(#logbook)와 그 안의 전파 지도(#wmap).
+   · 남은 장은 하나 — 교신 일지(#logbook). 그 안에 전파 지도(#wmap)가 있다.
    · 폭 901px 이상(PC)에서는 왼쪽 조종석 + 오른쪽 교신 일지의 2단 대시보드로
      자동 전환되고, 처음 들어오면 교신 일지가 오른쪽에 떠 있다.
    ────────────────────────────────────────────────────────────────── */
@@ -9,12 +9,11 @@
   var MQ = window.matchMedia('(min-width: 901px)');
   var ROUTES = {
     '': 'home', top: 'home', home: 'home',
-    logbook: 'logbook', wmap: 'wmap', map: 'wmap'
+    logbook: 'logbook'
   };
   var TITLES = {
     home: 'COCKPIT',
-    logbook: '01 · LOGBOOK',
-    wmap: '02 · MAP'
+    logbook: '01 · LOGBOOK'
   };
   var nameEl = document.getElementById('ck-view-name');
   var navEl = document.querySelector('.nav');
@@ -51,30 +50,17 @@
     root.setAttribute('data-view', v);
   }
 
-  /* 전파 지도 단추로 들어오면 지도 카드가 화면 위쪽에 오게 맞춘다 */
-  function scrollToMap() {
-    var el = document.getElementById('wmap');
-    if (!el) return;
-    var top = el.getBoundingClientRect().top + (window.pageYOffset || 0) - 64;
-    try { window.scrollTo({ top: top, behavior: 'auto' }); }
-    catch (e) { window.scrollTo(0, top); }
-  }
-
   function show(scroll) {
     var v = target();
     var changed = v !== last;
     mark(v);
     if (scroll) {
-      if (v === 'wmap') {
-        scrollToMap();
-      } else {
-        try { window.scrollTo({ top: 0, behavior: 'auto' }); }
-        catch (e) { window.scrollTo(0, 0); }
-      }
+      try { window.scrollTo({ top: 0, behavior: 'auto' }); }
+      catch (e) { window.scrollTo(0, 0); }
     }
     if (changed) {
       // 지금 보이는 장의 등장 효과(reveal)를 확실히 켠다
-      var sec = document.getElementById(v === 'wmap' ? 'logbook' : v);
+      var sec = document.getElementById(v);
       if (sec) {
         var rev = sec.querySelectorAll('.reveal');
         for (var j = 0; j < rev.length; j++) rev[j].classList.add('in');
