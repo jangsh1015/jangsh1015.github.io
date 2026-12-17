@@ -806,8 +806,9 @@
     { src: 'assets/qsl-soyang-dam.jpg', credit: 'Photo: Jjw / Wikimedia Commons (CC BY-SA 3.0)', place: 'Soyang Dam · Chuncheon, South Korea', lbl: 'qsl.bgDam', code: 'soyang-dam' },
     { src: 'assets/qsl-soyang-sun.jpg', credit: 'Photo: *Youngjin / Wikimedia Commons (CC BY-SA 4.0)', place: 'Soyang Dam · Chuncheon, South Korea', lbl: 'qsl.bgSun', code: 'soyang-sun' },
     { src: 'assets/qsl-soyang-view.jpg', credit: 'Photo: *Youngjin / Wikimedia Commons (CC BY-SA 4.0)', place: 'Soyang Dam · Chuncheon, South Korea', lbl: 'qsl.bgView', code: 'soyang-view' },
-    /* 2026-12-17 아침 우두동에서 담은 대룡산 설산 — 사진 아래쪽에 '춘천 대룡산 · 2026.12.17' 캡션이 구워져 있다. */
-    { src: 'assets/qsl-daeryongsan-snow-20261217.jpg', credit: 'Photo: DS2YTO · Chuncheon', place: 'Daeryongsan · Chuncheon, South Korea', lbl: 'qsl.bgDaeryong', code: 'daeryongsan' },
+    /* 2026-12-17 아침 우두동에서 담은 대룡산 설산 — cap 은 카드 아래줄 왼쪽에 카드 글씨로 적는 사진 캡션.
+       (사진에 글자를 구워 넣으면 카드의 하단 그라데이션에 눌려 흐려지므로 카드가 직접 그린다) */
+    { src: 'assets/qsl-daeryongsan-snow.jpg', credit: 'Photo: DS2YTO · Chuncheon', place: 'Daeryongsan · Chuncheon, South Korea', lbl: 'qsl.bgDaeryong', code: 'daeryongsan', cap: '춘천 대룡산 · 2026.12.17' },
     { src: 'assets/gallery/gallery-04-sunset-lake.jpg', credit: 'DS2YTO Gallery · Chuncheon', place: 'Chuncheon, South Korea', lbl: 'qsl.bgLake', code: 'gallery-sunset' },
     { src: 'assets/gallery/gallery-16-night-shack.jpg', credit: 'DS2YTO Shack · Chuncheon', place: 'Chuncheon, South Korea', lbl: 'qsl.bgShack', code: 'shack' }
   ];
@@ -826,7 +827,7 @@
   var qslBgs = [], qslBgIdx = 0, qslLastBg = -1, qslPrefetching = false;
   for (var bi = 0; bi < QSL_BGS.length; bi++) {
     qslBgs.push({ src: QSL_BGS[bi].src, credit: QSL_BGS[bi].credit, place: QSL_BGS[bi].place,
-      lbl: QSL_BGS[bi].lbl, code: QSL_BGS[bi].code, img: null, state: 0, cbs: [] });
+      lbl: QSL_BGS[bi].lbl, code: QSL_BGS[bi].code, cap: QSL_BGS[bi].cap, img: null, state: 0, cbs: [] });
   }
   var qslUI = null, qslQ = null, qslUrlDone = false;
   var qslCache = { key: '', url: '', blob: null };
@@ -1052,7 +1053,7 @@
         credit: 'WSJT-X KR screen capture · DS2YTO' });
     }
     for (var i = 0; i < qslBgs.length; i++) {
-      list.push({ kind: 'static', bi: i, lbl: qslBgs[i].lbl, code: qslBgs[i].code,
+      list.push({ kind: 'static', bi: i, lbl: qslBgs[i].lbl, code: qslBgs[i].code, cap: qslBgs[i].cap,
         place: qslBgs[i].place, credit: qslBgs[i].credit });
     }
     qslBgList = list;
@@ -1234,7 +1235,7 @@
     var bg = null;
     if (bgD) {
       var bgImg = bgD.kind === 'static' ? (qslBgs[bgD.bi] && qslBgs[bgD.bi].img) : bgD.img;
-      bg = { img: bgImg || null, place: bgD.place, credit: bgD.credit };
+      bg = { img: bgImg || null, place: bgD.place, credit: bgD.credit, cap: bgD.cap };
     }
     if (bg && bg.img) {
       coverDraw(ctx, bg.img, 0, 0, QSL_W, QSL_H);
@@ -1428,6 +1429,12 @@
     ctx.fillStyle = 'rgba(228,234,244,0.9)';
     ctx.textAlign = 'right';
     if (bg && bg.credit) ctx.fillText(bg.credit, 1068, 688);
+    /* 사진에 붙은 짧은 캡션 (예: 춘천 대룡산 · 2026.12.17) — 같은 아래줄 왼쪽에 */
+    if (bg && bg.cap) {
+      ctx.font = '500 12.5px ' + FONT_SANS;
+      ctx.fillStyle = 'rgba(232,238,247,0.92)';
+      drawTracked(ctx, bg.cap, 74, 688, 0.5);
+    }
     ctx.restore();
     ctx.textAlign = 'left';
 
