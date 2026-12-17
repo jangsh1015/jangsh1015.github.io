@@ -839,6 +839,8 @@
   'ck.qslSub': 'eQSL · 40 张',
   'qslbox.h2': '收到的 QSL 卡',
   'qslbox.thanks': '这些是全世界业余无线电（HAM）爱好者和短波收听（SWL）爱好者通过 eQSL 郑重寄给 DS2YTO 的通联确认卡。衷心感谢每一位从地球另一端寄来卡片、附上温暖信号的朋友。截至 {date}，我会逐一查看 eQSL 上收到的卡片，每天把 10 张慢慢搬到这里来。来卡很多，如果暂时还没看到您的卡片，请再稍等一下，很快就会挂上来。73！',
+  'qslbox.issue': '另外，在 <strong>「01 通联日志」</strong> 里搜索自己的呼号，点一下那一行的 <b>QSL</b> 按钮，就能自己生成并保存以春川（昭阳江、大龙山雪山、电台角）为背景的 DS2YTO QSL 卡。',
+  'qslbox.issueBtn': '前往通联日志的 QSL 发行处',
   'qslbox.filterAria': '按国家查看',
   'qslbox.f.all': '全部',
   'qslbox.f.kr': '韩国',

@@ -7060,6 +7060,39 @@ html[data-view="qslbox"] #qslbox { display: block; }
   color: var(--ink-soft);
 }
 
+/* 안내문 끝에 덧붙이는 '내 QSL 카드 직접 발급' 안내 + 교신 일지로 가는 단추 */
+.qslbox-issue {
+  margin: 14px 0 0;
+  max-width: 760px;
+  font-size: 14px;
+  line-height: 1.9;
+  color: var(--ink-soft);
+}
+.qslbox-issue strong { color: #fff; font-weight: 700; }
+.qslbox-issue b {
+  display: inline-block;
+  padding: 0 6px;
+  border: 1px solid rgba(244, 114, 182, 0.45);
+  border-radius: 6px;
+  background: rgba(244, 114, 182, 0.12);
+  color: #ffd0e6;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.7;
+}
+.qslbox-go { margin: 16px 0 0; }
+.qslbox-go .btn-ghost {
+  border-color: rgba(244, 114, 182, 0.38);
+  background: rgba(244, 114, 182, 0.10);
+}
+.qslbox-go .btn-ghost:hover {
+  border-color: rgba(244, 114, 182, 0.62);
+  background: rgba(244, 114, 182, 0.18);
+}
+.qslbox-go .btn:focus-visible { outline: 2px solid #f472b6; outline-offset: 2px; }
+
 .qslbox-bar {
   display: flex;
   align-items: center;
@@ -7114,6 +7147,9 @@ html[data-view="qslbox"] #qslbox { display: block; }
 
 @media (max-width: 560px) {
   .qslbox-thanks { font-size: 13.5px; line-height: 1.9; }
+  .qslbox-issue { font-size: 13px; line-height: 1.85; }
+  .qslbox-go { margin-top: 14px; }
+  .qslbox-go .btn { padding: 10px 15px; font-size: 13px; gap: 8px; }
   .qslbox-count { display: none; }
   .qsl-teaser { padding: 12px 14px; }
   .qsl-teaser-text { font-size: 12.5px; }
