@@ -822,5 +822,17 @@
   'board.adminEmpty': '没有可删除的留言。',
   'board.adminLoading': '加载中…',
   'board.adminLoadFail': '无法加载留言列表。',
-  'toTop.aria': '回到顶部'
+  'toTop.aria': '回到顶部',
+  'qslwall.h3': '收到的 QSL 卡片',
+  'qslwall.sub': '从 eQSL.cc 收到的 201 张中挑出各国代表 10 张，远的电台排在前面。点按卡片可放大查看。',
+  'qslwall.close': '关闭',
+  'qslwall.prev': '上一张',
+  'qslwall.next': '下一张',
+  'qslwall.c.nr': '瑙鲁',
+  'qslwall.c.br': '巴西',
+  'qslwall.c.ru': '俄罗斯',
+  'qslwall.c.cn': '中国',
+  'qslwall.c.jp': '日本',
+  'qslwall.c.kr': '韩国',
+  'qslwall.note.chuncheon': '春川 · 与我同一格网'
 };

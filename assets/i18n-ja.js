@@ -823,5 +823,17 @@
   'board.adminEmpty': '削除する書き込みはありません。',
   'board.adminLoading': '読み込み中…',
   'board.adminLoadFail': '書き込み一覧を読み込めませんでした。',
-  'toTop.aria': 'ページの先頭へ'
+  'toTop.aria': 'ページの先頭へ',
+  'qslwall.h3': '届いたQSLカード',
+  'qslwall.sub': 'eQSL.ccで受け取った201枚から、国ごとの代表10枚を選びました。遠い局から順に並んでいます。カードを押すと大きく見られます。',
+  'qslwall.close': '閉じる',
+  'qslwall.prev': '前のカード',
+  'qslwall.next': '次のカード',
+  'qslwall.c.nr': 'ナウル',
+  'qslwall.c.br': 'ブラジル',
+  'qslwall.c.ru': 'ロシア',
+  'qslwall.c.cn': '中国',
+  'qslwall.c.jp': '日本',
+  'qslwall.c.kr': '韓国',
+  'qslwall.note.chuncheon': '春川 · 私と同じグリッド'
 };

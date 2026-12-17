@@ -822,5 +822,17 @@
   'board.adminEmpty': 'Нет сообщений для удаления.',
   'board.adminLoading': 'Загрузка…',
   'board.adminLoadFail': 'Не удалось загрузить список сообщений.',
-  'toTop.aria': 'Наверх'
+  'toTop.aria': 'Наверх',
+  'qslwall.h3': 'Полученные QSL-карты',
+  'qslwall.sub': 'Десять карточек из 201, пришедшей на eQSL.cc, — сначала дальние. Нажмите на карточку, чтобы увеличить.',
+  'qslwall.close': 'Закрыть',
+  'qslwall.prev': 'Предыдущая карточка',
+  'qslwall.next': 'Следующая карточка',
+  'qslwall.c.nr': 'Науру',
+  'qslwall.c.br': 'Бразилия',
+  'qslwall.c.ru': 'Россия',
+  'qslwall.c.cn': 'Китай',
+  'qslwall.c.jp': 'Япония',
+  'qslwall.c.kr': 'Южная Корея',
+  'qslwall.note.chuncheon': 'Чхунчхон · тот же квадрат, что у меня'
 };

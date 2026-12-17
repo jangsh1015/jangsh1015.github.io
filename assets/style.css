@@ -6755,3 +6755,118 @@ html.qsl-open { overflow: hidden; }
   color: rgba(136, 146, 176, 0.8);
   white-space: nowrap;
 }
+
+/* ── 받은 QSL 카드 (eQSL) ─────────────────────────────────── */
+
+.qsl-wall {
+  margin-top: 18px;
+  padding: clamp(18px, 2.4vw, 28px);
+}
+
+.qsl-head { margin: 0 0 16px; }
+
+.qsl-kicker {
+  margin: 0 0 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+.qsl-h {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.qsl-sub {
+  margin: 7px 0 0;
+  max-width: 64ch;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--ink-dim);
+}
+
+.qsl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(196px, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qsl-item { min-width: 0; }
+
+.qsl-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.qsl-card:hover,
+.qsl-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: rgba(127, 216, 255, 0.42);
+  box-shadow: 0 18px 40px rgba(40, 80, 160, 0.26);
+}
+.qsl-card:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.qsl-card:active { transform: translateY(-1px) scale(0.995); }
+
+.qsl-shot { display: block; background: #05070f; }
+.qsl-shot img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 528 / 336;
+  object-fit: cover;
+}
+
+.qsl-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 9px 11px 11px;
+}
+.qsl-call {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: #cfe9ff;
+}
+.qsl-place { font-size: 11.5px; color: var(--ink-soft); }
+.qsl-when {
+  flex-basis: 100%;
+  font-size: 10px;
+  letter-spacing: 0.02em;
+  color: rgba(136, 146, 176, 0.9);
+}
+
+@media (max-width: 560px) {
+  .qsl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .qsl-meta { padding: 8px 9px 9px; gap: 1px 6px; }
+  .qsl-call { font-size: 11.5px; }
+  .qsl-place { font-size: 10.5px; }
+  .qsl-when { font-size: 9px; }
+}
+
+/* 라이트박스 안에서는 카드 원본(528×336)보다 크게 늘리지 않는다 */
+#qsl-lb-img { width: auto; max-width: min(100%, 620px); }
+@media (min-width: 860px) {
+  #qsl-lb-img { max-width: min(60%, 620px); }
+}

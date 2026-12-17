@@ -62,7 +62,9 @@
     'sol.day': '낮',
     'sol.night': '밤',
     'sol.src': 'hamqsl.com · {t} 갱신',
-    'sol.srcNoaa': 'NOAA SWPC · {t} 기준 · 밴드 상태는 SFI·K로 계산'
+    'sol.srcNoaa': 'NOAA SWPC · {t} 기준 · 밴드 상태는 SFI·K로 계산',
+
+    'qsl.note.chuncheon': '춘천 · 나와 같은 그리드'
   };
 
   /* 한국어 원문 보관 */

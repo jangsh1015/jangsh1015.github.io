@@ -823,5 +823,17 @@
   'board.adminEmpty': 'No posts to delete.',
   'board.adminLoading': 'Loading…',
   'board.adminLoadFail': 'Could not load the post list.',
-  'toTop.aria': 'Back to top'
+  'toTop.aria': 'Back to top',
+  'qslwall.h3': 'Received QSL cards',
+  'qslwall.sub': 'Ten representative cards from the 201 that arrived on eQSL.cc — the far ones first. Tap a card to see it larger.',
+  'qslwall.close': 'Close',
+  'qslwall.prev': 'Previous card',
+  'qslwall.next': 'Next card',
+  'qslwall.c.nr': 'Nauru',
+  'qslwall.c.br': 'Brazil',
+  'qslwall.c.ru': 'Russia',
+  'qslwall.c.cn': 'China',
+  'qslwall.c.jp': 'Japan',
+  'qslwall.c.kr': 'South Korea',
+  'qslwall.note.chuncheon': 'Chuncheon · the same grid square as me'
 };
