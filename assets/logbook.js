@@ -86,7 +86,7 @@
     'qsl.print': '인쇄 / PDF',
     'qsl.link': '링크 복사',
     'qsl.bgSwitch': '배경 바꾸기',
-    'qsl.bgSwitchTitle': '다른 배경으로 바꾸기 · 교신 스샷·사진 5종',
+    'qsl.bgSwitchTitle': '다른 배경으로 바꾸기 · 교신 스샷·사진 6종',
     'qsl.issuedBanner': 'QSL 카드가 발급되었습니다',
     'qsl.badge': 'QSL ✓',
     'qsl.issuedBadge': '발급됨 ✓',
@@ -103,7 +103,7 @@
     'qsl.linkOk': '바로가기 링크를 복사했습니다.',
     'qsl.linkFail': '링크를 복사하지 못했습니다. 주소를 직접 복사해 주세요.',
     'qsl.printFail': '인쇄를 준비하지 못했습니다. PNG 저장을 이용해 주세요.',
-    'qsl.note': '카드는 배경 사진 위에 이 교신의 기록만 그려 만듭니다. 교신 스샷이 있는 교신은 그 실제 화면이 먼저 배경으로 올라가고, 배경 버튼으로 소양강·갤러리 사진으로 바꿀 수 있습니다. 콜사인과 교신 정보 말고 다른 개인정보는 담기지 않습니다.',
+    'qsl.note': '카드는 배경 사진 위에 이 교신의 기록만 그려 만듭니다. 교신 스샷이 있는 교신은 그 실제 화면이 먼저 배경으로 올라가고, 배경 버튼으로 소양강·대룡산 설산·갤러리 사진으로 바꿀 수 있습니다. 콜사인과 교신 정보 말고 다른 개인정보는 담기지 않습니다.',
     'qsl.nth': '{o} QSO',
     'qslIssue.title': 'QSL 발급소',
     'qslIssue.sub': '콜사인을 넣으면 그 교신의 QSL 카드를 바로 뽑아 드립니다',
@@ -124,6 +124,7 @@
     'qsl.bgView': '소양강 전경',
     'qsl.bgLake': '갤러리 일몰',
     'qsl.bgShack': '섀크룸',
+    'qsl.bgDaeryong': '대룡산 설산',
     'qsl.bgPick': '배경 선택',
     'qsl.saveAll': '배경별 모두 저장',
     'qsl.savedAll': '배경 {n}종을 PNG로 내려받았습니다.'
@@ -799,12 +800,14 @@
      ─────────────────────────────────────────────────────── */
   var QSL_LS = 'ds2yto_qsl_issued_v1';
   var QSL_W = 1120, QSL_H = 720, QSL_DPR = 1.5;
-  /* 배경 5종 — credit 은 그 사진을 골랐을 때 카드 우하단에 그대로 적는 문구,
+  /* 배경 6종 — credit 은 그 사진을 골랐을 때 카드 우하단에 그대로 적는 문구,
      place 는 카드 좌상단에 적는 자리 — 소양강댐 사진이 아니면 댐 이름은 빠진다. */
   var QSL_BGS = [
     { src: 'assets/qsl-soyang-dam.jpg', credit: 'Photo: Jjw / Wikimedia Commons (CC BY-SA 3.0)', place: 'Soyang Dam · Chuncheon, South Korea', lbl: 'qsl.bgDam', code: 'soyang-dam' },
     { src: 'assets/qsl-soyang-sun.jpg', credit: 'Photo: *Youngjin / Wikimedia Commons (CC BY-SA 4.0)', place: 'Soyang Dam · Chuncheon, South Korea', lbl: 'qsl.bgSun', code: 'soyang-sun' },
     { src: 'assets/qsl-soyang-view.jpg', credit: 'Photo: *Youngjin / Wikimedia Commons (CC BY-SA 4.0)', place: 'Soyang Dam · Chuncheon, South Korea', lbl: 'qsl.bgView', code: 'soyang-view' },
+    /* 2026-12-17 아침 우두동에서 담은 대룡산 설산 — 사진 아래쪽에 '춘천 대룡산 · 2026.12.17' 캡션이 구워져 있다. */
+    { src: 'assets/qsl-daeryongsan-20261217.jpg', credit: 'Photo: DS2YTO · Chuncheon', place: 'Daeryongsan · Chuncheon, South Korea', lbl: 'qsl.bgDaeryong', code: 'daeryongsan' },
     { src: 'assets/gallery/gallery-04-sunset-lake.jpg', credit: 'DS2YTO Gallery · Chuncheon', place: 'Chuncheon, South Korea', lbl: 'qsl.bgLake', code: 'gallery-sunset' },
     { src: 'assets/gallery/gallery-16-night-shack.jpg', credit: 'DS2YTO Shack · Chuncheon', place: 'Chuncheon, South Korea', lbl: 'qsl.bgShack', code: 'shack' }
   ];
@@ -1039,7 +1042,8 @@
   }
 
   /* ── 이번 교신에 쓸 배경 목록 ─────────────────────────
-     · 교신 스샷이 있으면 [실제 스샷, 소양강 3종, 갤러리 2종], 없으면 [소양강 3종, 갤러리 2종]. */
+     · 교신 스샷이 있으면 [실제 스샷, 소양강 3종, 대룡산 설산, 갤러리 2종],
+       없으면 [소양강 3종, 대룡산 설산, 갤러리 2종]. */
   function buildQslBgList(q, preferShot) {
     var list = [], s = shotFor(q);
     if (s) {
@@ -1225,7 +1229,7 @@
     ctx.textAlign = 'left';
     ctx.textBaseline = 'alphabetic';
 
-    /* 배경 — 교신 스샷이 있으면 그 실제 화면, 없으면 소양강·갤러리 사진 */
+    /* 배경 — 교신 스샷이 있으면 그 실제 화면, 없으면 소양강·대룡산·갤러리 사진 */
     var bgD = qslBgList[qslBgIdx] || null;
     var bg = null;
     if (bgD) {
