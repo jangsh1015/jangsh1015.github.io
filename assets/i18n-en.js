@@ -840,7 +840,7 @@
   'ck.qslSub': 'eQSL · 40 cards',
   'qslbox.h2': 'Received QSL cards',
   'qslbox.thanks': 'These are the QSL cards that amateur radio (HAM) operators and shortwave listeners (SWL) around the world have kindly sent to DS2YTO through eQSL. My sincere thanks to everyone who sent a card along with a warm signal, even from the far side of the Earth. As of {date}, I go through the cards that have arrived on eQSL and move ten of them here each day. If your card has not appeared yet, please bear with me a little — it will be up soon. 73!',
-  'qslbox.issue': 'You can also have a DS2YTO QSL card of your own contact, on a Chuncheon background — the Soyang River, Daeryongsan in snow, or the shack. Search your callsign in <strong>“01 Logbook”</strong>, press the <b>QSL</b> button on your row, and save the card as a PNG.',
+  'qslbox.issue': 'If you would like more cards, enter your own callsign at the QSL counter in <strong>“01 Logbook”</strong> — you can take a few more, one for each Chuncheon background (the Soyang River, Daeryongsan in snow, or the shack).',
   'qslbox.issueBtn': 'To the QSL counter in the log',
   'qslbox.filterAria': 'View by country',
   'qslbox.f.all': 'All',

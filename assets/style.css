@@ -7069,19 +7069,6 @@ html[data-view="qslbox"] #qslbox { display: block; }
   color: var(--ink-soft);
 }
 .qslbox-issue strong { color: #fff; font-weight: 700; }
-.qslbox-issue b {
-  display: inline-block;
-  padding: 0 6px;
-  border: 1px solid rgba(244, 114, 182, 0.45);
-  border-radius: 6px;
-  background: rgba(244, 114, 182, 0.12);
-  color: #ffd0e6;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  line-height: 1.7;
-}
 .qslbox-go { margin: 16px 0 0; }
 .qslbox-go .btn-ghost {
   border-color: rgba(244, 114, 182, 0.38);
