@@ -50,7 +50,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=109">
+<link rel="stylesheet" href="assets/style.css?v=110">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
@@ -147,6 +147,13 @@
               <span class="ck-btn-ico" aria-hidden="true">📊</span>
               <span class="ck-btn-name" data-i18n="ck.logbook">교신 일지</span>
               <span class="ck-btn-sub" data-i18n="ck.logbookSub">실시간 기록</span>
+            </a>
+            <a class="ck-btn" href="#qslbox" data-view="qslbox">
+              <span class="ck-btn-no">02</span>
+              <span class="ck-btn-led" aria-hidden="true"></span>
+              <span class="ck-btn-ico" aria-hidden="true">📬</span>
+              <span class="ck-btn-name" data-i18n="ck.qsl">받은 QSL 카드</span>
+              <span class="ck-btn-sub" data-i18n="ck.qslSub">eQSL · 40장</span>
             </a>
           </nav>
         </div>
@@ -292,135 +299,13 @@
         <p class="log-stale" id="log-stale" hidden></p>
       </article>
 
-      <section class="glass qsl-wall" id="qsl-wall" aria-labelledby="qsl-wall-h">
-        <div class="qslwall-head">
-          <p class="qsl-kicker">eQSL · InBox</p>
-          <h3 class="qsl-h" id="qsl-wall-h" data-i18n="qslwall.h3">받은 QSL 카드</h3>
-          <p class="qsl-sub" data-i18n="qslwall.sub">eQSL.cc로 받은 201장 가운데 나라별 대표 10장입니다. 먼 곳에서 온 카드부터 놓았고, 카드를 누르면 크게 볼 수 있습니다.</p>
-        </div>
-        <ul class="qsl-grid">
-          <li class="qsl-item">
-            <button class="qsl-card" type="button" aria-haspopup="dialog"
-                    data-call="PY6091SWL" data-date="2026-12-14 22:27" data-band="40M" data-mode="FT8"
-                    data-snr="−18 dB" data-grid="" data-tag="SWL" data-note="Camaçari, Bahia">
-              <span class="qsl-shot"><img src="assets/received-qsl/py6091swl.jpg" alt="PY6091SWL eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
-              <span class="qsl-meta">
-                <span class="qsl-call">PY6091SWL</span>
-                <span class="qsl-place" data-i18n="qslwall.c.br">브라질</span>
-                <span class="qsl-when mono">2026-12-14 · 40M FT8</span>
-              </span>
-            </button>
-          </li>
-          <li class="qsl-item">
-            <button class="qsl-card" type="button" aria-haspopup="dialog"
-                    data-call="C21TS" data-date="2026-02-03 14:36" data-band="40M" data-mode="FT8"
-                    data-snr="−16 dB" data-grid="RI39" data-note="IOTA OC-031">
-              <span class="qsl-shot"><img src="assets/received-qsl/c21ts.jpg" alt="C21TS eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
-              <span class="qsl-meta">
-                <span class="qsl-call">C21TS</span>
-                <span class="qsl-place" data-i18n="qslwall.c.nr">나우루</span>
-                <span class="qsl-when mono">2026-02-03 · 40M FT8</span>
-              </span>
-            </button>
-          </li>
-          <li class="qsl-item">
-            <button class="qsl-card" type="button" aria-haspopup="dialog"
-                    data-call="R0AX" data-date="2026-11-07 14:51" data-band="40M" data-mode="FT8"
-                    data-snr="−16 dB" data-grid="NO56GG" data-note="RDA KK-08">
-              <span class="qsl-shot"><img src="assets/received-qsl/r0ax.jpg" alt="R0AX eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
-              <span class="qsl-meta">
-                <span class="qsl-call">R0AX</span>
-                <span class="qsl-place" data-i18n="qslwall.c.ru">러시아</span>
-                <span class="qsl-when mono">2026-11-07 · 40M FT8</span>
-              </span>
-            </button>
-          </li>
-          <li class="qsl-item">
-            <button class="qsl-card" type="button" aria-haspopup="dialog"
-                    data-call="R0LHD" data-date="2026-02-18 09:18" data-band="40M" data-mode="FT8"
-                    data-snr="−05 dB" data-grid="PN63CI" data-note="Primorye">
-              <span class="qsl-shot"><img src="assets/received-qsl/r0lhd.jpg" alt="R0LHD eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
-              <span class="qsl-meta">
-                <span class="qsl-call">R0LHD</span>
-                <span class="qsl-place" data-i18n="qslwall.c.ru">러시아</span>
-                <span class="qsl-when mono">2026-02-18 · 40M FT8</span>
-              </span>
-            </button>
-          </li>
-          <li class="qsl-item">
-            <button class="qsl-card" type="button" aria-haspopup="dialog"
-                    data-call="BG1SVF" data-date="2026-12-13 09:10" data-band="40M" data-mode="FT8"
-                    data-snr="−14 dB" data-grid="OM89FT" data-note="Beijing">
-              <span class="qsl-shot"><img src="assets/received-qsl/bg1svf.jpg" alt="BG1SVF eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
-              <span class="qsl-meta">
-                <span class="qsl-call">BG1SVF</span>
-                <span class="qsl-place" data-i18n="qslwall.c.cn">중국</span>
-                <span class="qsl-when mono">2026-12-13 · 40M FT8</span>
-              </span>
-            </button>
-          </li>
-          <li class="qsl-item">
-            <button class="qsl-card" type="button" aria-haspopup="dialog"
-                    data-call="BG4UCZ" data-date="2026-12-08 22:26" data-band="40M" data-mode="FT8"
-                    data-snr="−15 dB" data-grid="PM02DA" data-note="Jingjiang, Jiangsu">
-              <span class="qsl-shot"><img src="assets/received-qsl/bg4ucz.jpg" alt="BG4UCZ eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
-              <span class="qsl-meta">
-                <span class="qsl-call">BG4UCZ</span>
-                <span class="qsl-place" data-i18n="qslwall.c.cn">중국</span>
-                <span class="qsl-when mono">2026-12-08 · 40M FT8</span>
-              </span>
-            </button>
-          </li>
-          <li class="qsl-item">
-            <button class="qsl-card" type="button" aria-haspopup="dialog"
-                    data-call="JF1BKN" data-date="2026-12-09 06:30" data-band="40M" data-mode="FT8"
-                    data-snr="−25 dB" data-grid="QM06IP" data-note="Hitachi, Ibaraki">
-              <span class="qsl-shot"><img src="assets/received-qsl/jf1bkn.jpg" alt="JF1BKN eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
-              <span class="qsl-meta">
-                <span class="qsl-call">JF1BKN</span>
-                <span class="qsl-place" data-i18n="qslwall.c.jp">일본</span>
-                <span class="qsl-when mono">2026-12-09 · 40M FT8</span>
-              </span>
-            </button>
-          </li>
-          <li class="qsl-item">
-            <button class="qsl-card" type="button" aria-haspopup="dialog"
-                    data-call="JG7MRR" data-date="2026-02-13 21:35" data-band="40M" data-mode="FT8"
-                    data-snr="+02 dB" data-grid="PM08LH" data-note="JCC 060102 · Sendai, Miyagi">
-              <span class="qsl-shot"><img src="assets/received-qsl/jg7mrr.jpg" alt="JG7MRR eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
-              <span class="qsl-meta">
-                <span class="qsl-call">JG7MRR</span>
-                <span class="qsl-place" data-i18n="qslwall.c.jp">일본</span>
-                <span class="qsl-when mono">2026-02-13 · 40M FT8</span>
-              </span>
-            </button>
-          </li>
-          <li class="qsl-item">
-            <button class="qsl-card" type="button" aria-haspopup="dialog"
-                    data-call="HL2DNU" data-date="2026-12-14 10:43" data-band="40M" data-mode="FT8"
-                    data-snr="+12 dB" data-grid="PM37UU" data-note="Chuncheon" data-note-i18n="qslwall.note.chuncheon">
-              <span class="qsl-shot"><img src="assets/received-qsl/hl2dnu.jpg" alt="HL2DNU eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
-              <span class="qsl-meta">
-                <span class="qsl-call">HL2DNU</span>
-                <span class="qsl-place" data-i18n="qslwall.c.kr">대한민국</span>
-                <span class="qsl-when mono">2026-12-14 · 40M FT8</span>
-              </span>
-            </button>
-          </li>
-          <li class="qsl-item">
-            <button class="qsl-card" type="button" aria-haspopup="dialog"
-                    data-call="HL5BPF" data-date="2026-12-06 01:42" data-band="40M" data-mode="FT8"
-                    data-snr="−18 dB" data-grid="PM45NP" data-note="Ulsan">
-              <span class="qsl-shot"><img src="assets/received-qsl/hl5bpf.jpg" alt="HL5BPF eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
-              <span class="qsl-meta">
-                <span class="qsl-call">HL5BPF</span>
-                <span class="qsl-place" data-i18n="qslwall.c.kr">대한민국</span>
-                <span class="qsl-when mono">2026-12-06 · 40M FT8</span>
-              </span>
-            </button>
-          </li>
-        </ul>
-      </section>
+      <div class="glass qsl-teaser">
+        <p class="qsl-teaser-text" data-i18n="log.qslTeaser">eQSL로 받은 QSL 카드는 「02 받은 QSL 카드」에 따로 모아 두었습니다. 그림과 풍경이 있는 카드부터 한 장씩 늘려 갑니다.</p>
+        <a class="btn btn-ghost btn-sm" href="#qslbox">
+          <span data-i18n="log.qslTeaserBtn">받은 QSL 카드 보기</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="ico"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
 
       <section class="glass qth-wall" id="qth-wall" aria-labelledby="qth-h">
         <div class="qth-head">
@@ -494,6 +379,511 @@
       </div>
     </div>
   </section>
+
+    <section class="section" id="qslbox">
+      <div class="wrap">
+        <header class="sec-head qslbox-head">
+          <p class="eyebrow">02 — Received eQSL</p>
+          <h2 data-i18n="qslbox.h2">받은 QSL 카드</h2>
+          <p class="sec-desc qslbox-thanks" data-i18n="qslbox.thanks">전 세계 아마추어무선(HAM) 국장님들과 단파 청취(SWL) 팬분들이 eQSL을 통해 DS2YTO 앞으로 정성껏 보내주신 교신 확인 카드입니다. 지구 반대편에서까지 반가운 신호와 함께 카드를 보내주신 모든 분들께 진심으로 감사드립니다. {date} 기준 eQSL에 도착한 카드를 확인해 매일 10장씩 차근차근 옮겨 올리고 있습니다. 보내주신 카드가 많아 아직 본인 카드가 보이지 않더라도 조금만 기다려 주시면 곧 올라갑니다. 73!</p>
+        </header>
+
+        <div class="qslbox-bar">
+          <div class="qsl-filter" id="qsl-filter" role="group" aria-label="나라별로 보기" data-i18n-aria="qslbox.filterAria">
+            <button class="qsl-chip is-on" type="button" data-filter="all" aria-pressed="true"><span data-i18n="qslbox.f.all">전체</span><b class="qsl-chip-n">40</b></button>
+            <button class="qsl-chip" type="button" data-filter="kr" aria-pressed="false"><span data-i18n="qslbox.f.kr">대한민국</span><b class="qsl-chip-n">8</b></button>
+            <button class="qsl-chip" type="button" data-filter="jp" aria-pressed="false"><span data-i18n="qslbox.f.jp">일본</span><b class="qsl-chip-n">15</b></button>
+            <button class="qsl-chip" type="button" data-filter="cn" aria-pressed="false"><span data-i18n="qslbox.f.cn">중국</span><b class="qsl-chip-n">13</b></button>
+            <button class="qsl-chip" type="button" data-filter="ru" aria-pressed="false"><span data-i18n="qslbox.f.ru">러시아</span><b class="qsl-chip-n">2</b></button>
+            <button class="qsl-chip" type="button" data-filter="etc" aria-pressed="false"><span data-i18n="qslbox.f.etc">그 밖</span><b class="qsl-chip-n">2</b></button>
+          </div>
+          <p class="qslbox-count" data-i18n="qslbox.count">카드를 누르면 크게 볼 수 있습니다.</p>
+        </div>
+
+        <ul class="qsl-grid" id="qsl-grid" aria-label="받은 QSL 카드 40장" data-i18n-aria="qslbox.gridAria">
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="PY6091SWL" data-date="2026-12-14 22:27" data-band="40M" data-mode="FT8"
+                    data-snr="−18 dB" data-country="br" data-tag="SWL" data-note="Camaçari, Bahia">
+              <span class="qsl-shot"><img src="assets/received-qsl/py6091swl.jpg" alt="PY6091SWL eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">PY6091SWL</span>
+                <span class="qsl-place" data-i18n="qslwall.c.br">브라질</span>
+                <span class="qsl-when mono">2026-12-14 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="C21TS" data-date="2026-02-03 14:36" data-band="40M" data-mode="FT8"
+                    data-snr="−16 dB" data-country="nr" data-grid="RI39" data-note="IOTA OC-031">
+              <span class="qsl-shot"><img src="assets/received-qsl/c21ts.jpg" alt="C21TS eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">C21TS</span>
+                <span class="qsl-place" data-i18n="qslwall.c.nr">나우루</span>
+                <span class="qsl-when mono">2026-02-03 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="R0AX" data-date="2026-11-07 14:51" data-band="40M" data-mode="FT8"
+                    data-snr="−16 dB" data-country="ru" data-grid="NO56GG" data-note="RDA KK-08">
+              <span class="qsl-shot"><img src="assets/received-qsl/r0ax.jpg" alt="R0AX eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">R0AX</span>
+                <span class="qsl-place" data-i18n="qslwall.c.ru">러시아</span>
+                <span class="qsl-when mono">2026-11-07 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="R0LHD" data-date="2026-02-18 09:18" data-band="40M" data-mode="FT8"
+                    data-snr="−05 dB" data-country="ru" data-grid="PN63CI" data-note="Primorye">
+              <span class="qsl-shot"><img src="assets/received-qsl/r0lhd.jpg" alt="R0LHD eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">R0LHD</span>
+                <span class="qsl-place" data-i18n="qslwall.c.ru">러시아</span>
+                <span class="qsl-when mono">2026-02-18 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="BG1SVF" data-date="2026-12-13 09:10" data-band="40M" data-mode="FT8"
+                    data-snr="−14 dB" data-country="cn" data-grid="OM89FT" data-note="Beijing">
+              <span class="qsl-shot"><img src="assets/received-qsl/bg1svf.jpg" alt="BG1SVF eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">BG1SVF</span>
+                <span class="qsl-place" data-i18n="qslwall.c.cn">중국</span>
+                <span class="qsl-when mono">2026-12-13 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="BG4UCZ" data-date="2026-12-08 22:26" data-band="40M" data-mode="FT8"
+                    data-snr="−15 dB" data-country="cn" data-grid="PM02DA" data-note="Jingjiang, Jiangsu">
+              <span class="qsl-shot"><img src="assets/received-qsl/bg4ucz.jpg" alt="BG4UCZ eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">BG4UCZ</span>
+                <span class="qsl-place" data-i18n="qslwall.c.cn">중국</span>
+                <span class="qsl-when mono">2026-12-08 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="JF1BKN" data-date="2026-12-09 06:30" data-band="40M" data-mode="FT8"
+                    data-snr="−25 dB" data-country="jp" data-grid="QM06IP" data-note="Hitachi, Ibaraki">
+              <span class="qsl-shot"><img src="assets/received-qsl/jf1bkn.jpg" alt="JF1BKN eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">JF1BKN</span>
+                <span class="qsl-place" data-i18n="qslwall.c.jp">일본</span>
+                <span class="qsl-when mono">2026-12-09 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="JG7MRR" data-date="2026-02-13 21:35" data-band="40M" data-mode="FT8"
+                    data-snr="+02 dB" data-country="jp" data-grid="PM08LH" data-note="JCC 060102 · Sendai, Miyagi">
+              <span class="qsl-shot"><img src="assets/received-qsl/jg7mrr.jpg" alt="JG7MRR eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">JG7MRR</span>
+                <span class="qsl-place" data-i18n="qslwall.c.jp">일본</span>
+                <span class="qsl-when mono">2026-02-13 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="HL2DNU" data-date="2026-12-14 10:43" data-band="40M" data-mode="FT8"
+                    data-snr="+12 dB" data-country="kr" data-grid="PM37UU" data-note="Chuncheon" data-note-i18n="qslwall.note.chuncheon">
+              <span class="qsl-shot"><img src="assets/received-qsl/hl2dnu.jpg" alt="HL2DNU eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">HL2DNU</span>
+                <span class="qsl-place" data-i18n="qslwall.c.kr">대한민국</span>
+                <span class="qsl-when mono">2026-12-14 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="HL5BPF" data-date="2026-12-06 01:42" data-band="40M" data-mode="FT8"
+                    data-snr="−18 dB" data-country="kr" data-grid="PM45NP" data-note="Ulsan">
+              <span class="qsl-shot"><img src="assets/received-qsl/hl5bpf.jpg" alt="HL5BPF eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">HL5BPF</span>
+                <span class="qsl-place" data-i18n="qslwall.c.kr">대한민국</span>
+                <span class="qsl-when mono">2026-12-06 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="7K4GDC" data-date="2026-02-14 09:09" data-band="40M" data-mode="FT8"
+                    data-snr="−03 dB" data-country="jp" data-note="Hokkaido">
+              <span class="qsl-shot"><img src="assets/received-qsl/7k4gdc.jpg" alt="7K4GDC eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">7K4GDC</span>
+                <span class="qsl-place" data-i18n="qslwall.c.jp">일본</span>
+                <span class="qsl-when mono">2026-02-14 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="BA4OO" data-date="2026-11-09 08:55" data-band="40M" data-mode="FT8"
+                    data-snr="−19 dB" data-country="cn" data-note="Tianjin">
+              <span class="qsl-shot"><img src="assets/received-qsl/ba4oo.jpg" alt="BA4OO eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">BA4OO</span>
+                <span class="qsl-place" data-i18n="qslwall.c.cn">중국</span>
+                <span class="qsl-when mono">2026-11-09 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="DS2QXU" data-date="2026-12-13 03:28" data-band="40M" data-mode="FT8"
+                    data-snr="−19 dB" data-country="kr">
+              <span class="qsl-shot"><img src="assets/received-qsl/ds2qxu.jpg" alt="DS2QXU eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">DS2QXU</span>
+                <span class="qsl-place" data-i18n="qslwall.c.kr">대한민국</span>
+                <span class="qsl-when mono">2026-12-13 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="JA0NFP" data-date="2026-12-03 08:42" data-band="40M" data-mode="FT8"
+                    data-snr="−11 dB" data-country="jp">
+              <span class="qsl-shot"><img src="assets/received-qsl/ja0nfp.jpg" alt="JA0NFP eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">JA0NFP</span>
+                <span class="qsl-place" data-i18n="qslwall.c.jp">일본</span>
+                <span class="qsl-when mono">2026-12-03 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="BD3POT" data-date="2026-11-25 10:36" data-band="40M" data-mode="FT8"
+                    data-snr="−14 dB" data-country="cn">
+              <span class="qsl-shot"><img src="assets/received-qsl/bd3pot.jpg" alt="BD3POT eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">BD3POT</span>
+                <span class="qsl-place" data-i18n="qslwall.c.cn">중국</span>
+                <span class="qsl-when mono">2026-11-25 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="DS2ZED" data-date="2026-12-06 06:05" data-band="40M" data-mode="FT8"
+                    data-snr="−20 dB" data-country="kr" data-note="Gangneung, Gangwon">
+              <span class="qsl-shot"><img src="assets/received-qsl/ds2zed.jpg" alt="DS2ZED eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">DS2ZED</span>
+                <span class="qsl-place" data-i18n="qslwall.c.kr">대한민국</span>
+                <span class="qsl-when mono">2026-12-06 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="JI1BHO" data-date="2026-02-17 09:08" data-band="40M" data-mode="FT8"
+                    data-snr="+04 dB" data-country="jp">
+              <span class="qsl-shot"><img src="assets/received-qsl/ji1bho.jpg" alt="JI1BHO eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">JI1BHO</span>
+                <span class="qsl-place" data-i18n="qslwall.c.jp">일본</span>
+                <span class="qsl-when mono">2026-02-17 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="BA4WEC" data-date="2026-12-14 22:48" data-band="40M" data-mode="FT8"
+                    data-snr="−16 dB" data-country="cn" data-note="Suzhou, Jiangsu">
+              <span class="qsl-shot"><img src="assets/received-qsl/ba4wec.jpg" alt="BA4WEC eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">BA4WEC</span>
+                <span class="qsl-place" data-i18n="qslwall.c.cn">중국</span>
+                <span class="qsl-when mono">2026-12-14 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="HL4CNR" data-date="2026-02-14 08:55" data-band="40M" data-mode="FT8"
+                    data-snr="−07 dB" data-country="kr">
+              <span class="qsl-shot"><img src="assets/received-qsl/hl4cnr.jpg" alt="HL4CNR eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">HL4CNR</span>
+                <span class="qsl-place" data-i18n="qslwall.c.kr">대한민국</span>
+                <span class="qsl-when mono">2026-02-14 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="JH7OHS" data-date="2026-11-07 14:21" data-band="40M" data-mode="FT8"
+                    data-snr="−18 dB" data-country="jp">
+              <span class="qsl-shot"><img src="assets/received-qsl/jh7ohs.jpg" alt="JH7OHS eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">JH7OHS</span>
+                <span class="qsl-place" data-i18n="qslwall.c.jp">일본</span>
+                <span class="qsl-when mono">2026-11-07 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="BD8SN" data-date="2026-02-14 22:41" data-band="40M" data-mode="FT8"
+                    data-snr="−22 dB" data-country="cn" data-note="Kunming, Yunnan">
+              <span class="qsl-shot"><img src="assets/received-qsl/bd8sn.jpg" alt="BD8SN eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">BD8SN</span>
+                <span class="qsl-place" data-i18n="qslwall.c.cn">중국</span>
+                <span class="qsl-when mono">2026-02-14 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="DS4AKP" data-date="2026-11-21 06:53" data-band="40M" data-mode="FT8"
+                    data-snr="−09 dB" data-country="kr" data-note="Changwon, Gyeongnam">
+              <span class="qsl-shot"><img src="assets/received-qsl/ds4akp.jpg" alt="DS4AKP eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">DS4AKP</span>
+                <span class="qsl-place" data-i18n="qslwall.c.kr">대한민국</span>
+                <span class="qsl-when mono">2026-11-21 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="JA0ECY" data-date="2026-12-04 08:32" data-band="40M" data-mode="FT8"
+                    data-snr="−12 dB" data-country="jp">
+              <span class="qsl-shot"><img src="assets/received-qsl/ja0ecy.jpg" alt="JA0ECY eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">JA0ECY</span>
+                <span class="qsl-place" data-i18n="qslwall.c.jp">일본</span>
+                <span class="qsl-when mono">2026-12-04 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="BG4EVK" data-date="2026-11-20 08:33" data-band="40M" data-mode="FT8"
+                    data-snr="−22 dB" data-country="cn">
+              <span class="qsl-shot"><img src="assets/received-qsl/bg4evk.jpg" alt="BG4EVK eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">BG4EVK</span>
+                <span class="qsl-place" data-i18n="qslwall.c.cn">중국</span>
+                <span class="qsl-when mono">2026-11-20 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="HL2KV" data-date="2026-11-26 00:57" data-band="40M" data-mode="FT8"
+                    data-snr="−04 dB" data-country="kr">
+              <span class="qsl-shot"><img src="assets/received-qsl/hl2kv.jpg" alt="HL2KV eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">HL2KV</span>
+                <span class="qsl-place" data-i18n="qslwall.c.kr">대한민국</span>
+                <span class="qsl-when mono">2026-11-26 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="JH8CGU" data-date="2026-02-17 09:44" data-band="40M" data-mode="FT8"
+                    data-snr="+07 dB" data-country="jp">
+              <span class="qsl-shot"><img src="assets/received-qsl/jh8cgu.jpg" alt="JH8CGU eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">JH8CGU</span>
+                <span class="qsl-place" data-i18n="qslwall.c.jp">일본</span>
+                <span class="qsl-when mono">2026-02-17 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="BD1DQG" data-date="2026-11-10 11:43" data-band="40M" data-mode="FT8"
+                    data-snr="−12 dB" data-country="cn">
+              <span class="qsl-shot"><img src="assets/received-qsl/bd1dqg.jpg" alt="BD1DQG eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">BD1DQG</span>
+                <span class="qsl-place" data-i18n="qslwall.c.cn">중국</span>
+                <span class="qsl-when mono">2026-11-10 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="HL5JLA" data-date="2026-12-14 04:12" data-band="40M" data-mode="FT8"
+                    data-snr="−13 dB" data-country="kr">
+              <span class="qsl-shot"><img src="assets/received-qsl/hl5jla.jpg" alt="HL5JLA eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">HL5JLA</span>
+                <span class="qsl-place" data-i18n="qslwall.c.kr">대한민국</span>
+                <span class="qsl-when mono">2026-12-14 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="JA3GZF" data-date="2026-12-14 06:48" data-band="40M" data-mode="FT8"
+                    data-snr="−20 dB" data-country="jp">
+              <span class="qsl-shot"><img src="assets/received-qsl/ja3gzf.jpg" alt="JA3GZF eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">JA3GZF</span>
+                <span class="qsl-place" data-i18n="qslwall.c.jp">일본</span>
+                <span class="qsl-when mono">2026-12-14 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="BD7LMA" data-date="2026-02-13 21:29" data-band="40M" data-mode="FT8"
+                    data-snr="−09 dB" data-country="cn">
+              <span class="qsl-shot"><img src="assets/received-qsl/bd7lma.jpg" alt="BD7LMA eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">BD7LMA</span>
+                <span class="qsl-place" data-i18n="qslwall.c.cn">중국</span>
+                <span class="qsl-when mono">2026-02-13 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="7M1KJW" data-date="2026-02-18 09:35" data-band="40M" data-mode="FT8"
+                    data-snr="−18 dB" data-country="jp" data-note="Tokyo">
+              <span class="qsl-shot"><img src="assets/received-qsl/7m1kjw.jpg" alt="7M1KJW eQSL" width="529" height="337" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">7M1KJW</span>
+                <span class="qsl-place" data-i18n="qslwall.c.jp">일본</span>
+                <span class="qsl-when mono">2026-02-18 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="BH4SKY" data-date="2026-12-14 22:35" data-band="40M" data-mode="FT8"
+                    data-snr="−19 dB" data-country="cn" data-note="Suzhou, Jiangsu">
+              <span class="qsl-shot"><img src="assets/received-qsl/bh4sky.jpg" alt="BH4SKY eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">BH4SKY</span>
+                <span class="qsl-place" data-i18n="qslwall.c.cn">중국</span>
+                <span class="qsl-when mono">2026-12-14 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="JA6JQV" data-date="2026-11-30 05:40" data-band="40M" data-mode="FT8"
+                    data-snr="−06 dB" data-country="jp">
+              <span class="qsl-shot"><img src="assets/received-qsl/ja6jqv.jpg" alt="JA6JQV eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">JA6JQV</span>
+                <span class="qsl-place" data-i18n="qslwall.c.jp">일본</span>
+                <span class="qsl-when mono">2026-11-30 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="BD4UJ" data-date="2026-11-27 06:34" data-band="40M" data-mode="FT8"
+                    data-snr="−18 dB" data-country="cn">
+              <span class="qsl-shot"><img src="assets/received-qsl/bd4uj.jpg" alt="BD4UJ eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">BD4UJ</span>
+                <span class="qsl-place" data-i18n="qslwall.c.cn">중국</span>
+                <span class="qsl-when mono">2026-11-27 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="JH1CTV" data-date="2026-12-13 06:26" data-band="40M" data-mode="FT8"
+                    data-snr="−23 dB" data-country="jp">
+              <span class="qsl-shot"><img src="assets/received-qsl/jh1ctv.jpg" alt="JH1CTV eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">JH1CTV</span>
+                <span class="qsl-place" data-i18n="qslwall.c.jp">일본</span>
+                <span class="qsl-when mono">2026-12-13 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="BD8FPI" data-date="2026-02-13 21:25" data-band="40M" data-mode="FT8"
+                    data-snr="−21 dB" data-country="cn" data-note="Sichuan">
+              <span class="qsl-shot"><img src="assets/received-qsl/bd8fpi.jpg" alt="BD8FPI eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">BD8FPI</span>
+                <span class="qsl-place" data-i18n="qslwall.c.cn">중국</span>
+                <span class="qsl-when mono">2026-02-13 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="JA5KBK" data-date="2026-02-17 09:48" data-band="40M" data-mode="FT8"
+                    data-snr="−05 dB" data-country="jp">
+              <span class="qsl-shot"><img src="assets/received-qsl/ja5kbk.jpg" alt="JA5KBK eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">JA5KBK</span>
+                <span class="qsl-place" data-i18n="qslwall.c.jp">일본</span>
+                <span class="qsl-when mono">2026-02-17 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="BI4UMB" data-date="2026-12-08 09:43" data-band="40M" data-mode="FT8"
+                    data-snr="−17 dB" data-country="cn">
+              <span class="qsl-shot"><img src="assets/received-qsl/bi4umb.jpg" alt="BI4UMB eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">BI4UMB</span>
+                <span class="qsl-place" data-i18n="qslwall.c.cn">중국</span>
+                <span class="qsl-when mono">2026-12-08 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="JA7NOX" data-date="2026-02-13 21:00" data-band="40M" data-mode="FT8"
+                    data-snr="−16 dB" data-country="jp">
+              <span class="qsl-shot"><img src="assets/received-qsl/ja7nox.jpg" alt="JA7NOX eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">JA7NOX</span>
+                <span class="qsl-place" data-i18n="qslwall.c.jp">일본</span>
+                <span class="qsl-when mono">2026-02-13 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+          <li class="qsl-item">
+            <button class="qsl-card" type="button" aria-haspopup="dialog"
+                    data-call="JA8IML" data-date="2026-02-06 10:13" data-band="40M" data-mode="FT8"
+                    data-snr="−10 dB" data-country="jp" data-note="Sapporo">
+              <span class="qsl-shot"><img src="assets/received-qsl/ja8iml.jpg" alt="JA8IML eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
+              <span class="qsl-meta">
+                <span class="qsl-call">JA8IML</span>
+                <span class="qsl-place" data-i18n="qslwall.c.jp">일본</span>
+                <span class="qsl-when mono">2026-02-06 · 40M FT8</span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
 
     </div>
   </div>
@@ -1633,18 +2023,18 @@
   }
 })();
 </script>
-<script src="assets/i18n-en.js?v=142"></script>
-<script src="assets/i18n-ja.js?v=142"></script>
-<script src="assets/i18n-zh.js?v=142"></script>
-<script src="assets/i18n-ru.js?v=142"></script>
-<script src="assets/i18n.js?v=15"></script>
+<script src="assets/i18n-en.js?v=143"></script>
+<script src="assets/i18n-ja.js?v=143"></script>
+<script src="assets/i18n-zh.js?v=143"></script>
+<script src="assets/i18n-ru.js?v=143"></script>
+<script src="assets/i18n.js?v=16"></script>
 <script src="assets/qrz-confirmed.js?v=qrz1217"></script>
 <script src="assets/logbook.js?v=qsl1217c"></script>
-<script src="assets/qsl-cards.js?v=1"></script>
+<script src="assets/qsl-cards.js?v=2"></script>
 <script src="assets/qth-gallery.js?v=1"></script>
 <script src="assets/heardmap.js?v=wm3"></script>
 <script src="assets/solar.js?v=2"></script>
-<script src="assets/cockpit.js?v=7"></script>
+<script src="assets/cockpit.js?v=8"></script>
 <script src="assets/bgm.js?v=11"></script>
 </body>
 </html>
