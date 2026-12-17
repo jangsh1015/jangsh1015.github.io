@@ -834,5 +834,21 @@
   'qslwall.c.cn': '中国',
   'qslwall.c.jp': '日本',
   'qslwall.c.kr': '韩国',
-  'qslwall.note.chuncheon': '春川 · 与我同一格网'
+  'qslwall.note.chuncheon': '春川 · 与我同一格网',
+
+  'qth.h3': '春川 QTH 与电台室',
+  'qth.sub': '电台室在一楼阳台的桌上——45° 倾斜的导线和 10W 以下的 IC-705。照片是那个角落和春川的山水：大龙山雪景与昭阳江大坝。点按照片可以放大查看。',
+  'qth.c.shack': 'DS2YTO 电台室 · IC-705 5W',
+  'qth.c.snow': '大龙山雪景',
+  'qth.c.dam': '昭阳江大坝',
+  'qth.c.sun': '昭阳江夕照',
+  'qth.c.view': '昭阳江全景',
+  'qth.n.shack': '一楼阳台桌上的三脚架上放着 IC-705，屏幕显示 7.074 MHz；旁边的笔记本电脑上 WSJT-X 正画着 40m 的水瀑图。',
+  'qth.n.snow': '2026年12月17日，大龙山的山脊落满了雪，脊线上立着天线塔。',
+  'qth.n.dam': '昭阳江大坝。山影原样映在平静的水面上，一条小船驶过。',
+  'qth.n.sun': '冬日下午的昭阳江，太阳低低地落在坝下的水面上。',
+  'qth.n.view': '沿着坝坡延伸的道路，以及远处层叠的山脊。',
+  'qth.close': '关闭',
+  'qth.prev': '上一张',
+  'qth.next': '下一张'
 };

@@ -835,5 +835,21 @@
   'qslwall.c.cn': 'China',
   'qslwall.c.jp': 'Japan',
   'qslwall.c.kr': 'South Korea',
-  'qslwall.note.chuncheon': 'Chuncheon · the same grid square as me'
+  'qslwall.note.chuncheon': 'Chuncheon · the same grid square as me',
+
+  'qth.h3': 'Chuncheon QTH & shack',
+  'qth.sub': 'The shack is on the first-floor veranda desk — a 45° tilted wire and an IC-705 run below 10 W. The photos are that spot and the hills and water of Chuncheon: Daeryongsan in snow and Soyang Dam. Tap a photo to see it larger.',
+  'qth.c.shack': 'DS2YTO shack · IC-705 5W',
+  'qth.c.snow': 'Daeryongsan in snow',
+  'qth.c.dam': 'Soyang Dam',
+  'qth.c.sun': 'Sunset over Soyang',
+  'qth.c.view': 'Soyang panorama',
+  'qth.n.shack': 'The IC-705 on a tripod on the first-floor veranda desk, reading 7.074 MHz; the laptop beside it draws the 40m waterfall in WSJT-X.',
+  'qth.n.snow': 'On 17 December 2026 the ridge of Daeryongsan lay under snow, with antenna towers standing along the top.',
+  'qth.n.dam': 'Soyang Dam — the hill mirrored in still water, with a single boat crossing.',
+  'qth.n.sun': 'A winter afternoon at Soyang; the sun settles low over the water below the dam.',
+  'qth.n.view': 'The road running along the dam face, and ridge after ridge of mountains beyond.',
+  'qth.close': 'Close',
+  'qth.prev': 'Previous photo',
+  'qth.next': 'Next photo'
 };
