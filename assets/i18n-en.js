@@ -1,9 +1,9 @@
 /* English — jangsh1015.github.io */
 (window.__i18nData = window.__i18nData || {}).en = {
-  'meta.title': "Seokhoon Jang · DS2YTO — starlight, radio waves, and the little everyday",
+  'meta.title': "DS2YTO — Logbook · Amateur Radio",
 
   'a11y.skip': 'Skip to content',
-  'brand': 'Seokhoon Jang<em>DS2YTO</em>',
+  'brand': 'DS2YTO',
   'lang.aria': 'Choose language',
   'bgm.play': 'Play background music',
   'bgm.pause': 'Pause background music',
@@ -32,13 +32,15 @@
   'hero.tagQrp': 'QRP · 1–5 W · 10 W when bored',
   'hero.foot': 'Program & Idea by Seokhoon Jang',
   'hero.portraitCap': 'A portrait from 10 years ago',
-  'hero.leadShort': 'I send out radio waves from Chuncheon and record the universe and the everyday.',
+  'hero.leadShort': 'Every callsign I meet in the sky goes down here, one line at a time.',
   'ck.aria': 'Cockpit — choose a section',
   'ck.navAria': 'Main sections',
   'ck.radio': 'Radio',
   'ck.radioSub': 'Rig · FT8',
   'ck.logbook': 'Logbook',
   'ck.logbookSub': 'Live contacts',
+  'ck.map': 'Radio map',
+  'ck.mapSub': '40m heard',
   'ck.story': 'Starlight',
   'ck.storySub': 'Episodes 1–27',
   'ck.projects': 'Projects',

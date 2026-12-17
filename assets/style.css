@@ -5133,13 +5133,8 @@ html[lang="zh"] body { word-break: normal; }
     0 3px 7px rgba(0, 0, 0, 0.42);
   filter: brightness(0.97);
 }
-.ck-btn[data-view="radio"]    { --kc: #38bdf8; --kc-rgb: 56, 189, 248; }
 .ck-btn[data-view="logbook"]  { --kc: #34d399; --kc-rgb: 52, 211, 153; }
-.ck-btn[data-view="story"]    { --kc: #a78bfa; --kc-rgb: 167, 139, 250; }
-.ck-btn[data-view="projects"] { --kc: #fbbf24; --kc-rgb: 251, 191, 36; }
-.ck-btn[data-view="gallery"]  { --kc: #fb7185; --kc-rgb: 251, 113, 133; }
-.ck-btn[data-view="song"]     { --kc: #2dd4bf; --kc-rgb: 45, 212, 191; }
-.ck-btn[data-view="board"]    { --kc: #7fd8ff; --kc-rgb: 127, 216, 255; }
+.ck-btn[data-view="wmap"]     { --kc: #38bdf8; --kc-rgb: 56, 189, 248; }
 
 .ck-btn-no {
   position: absolute;
@@ -5172,6 +5167,7 @@ html[lang="zh"] body { word-break: normal; }
   filter: drop-shadow(0 3px 7px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 12px rgba(var(--kc-rgb), 0.35)) saturate(1.06);
 }
 .ck-btn-name {
+  flex: none;
   font-size: 15px;
   max-width: 100%;
   overflow: hidden;
@@ -5182,6 +5178,7 @@ html[lang="zh"] body { word-break: normal; }
   line-height: 1.25;
 }
 .ck-btn-sub {
+  flex: none;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -5276,30 +5273,12 @@ html[lang="zh"] body { word-break: normal; }
   box-shadow: 0 0 7px var(--cyan);
 }
 
-/* ── 뷰 전환: 고른 섹션만 보인다 ─────────────────────────── */
+/* ── 뷰 전환: 고른 장만 보인다 ─────────────────────────── */
 .ck-main > .section { display: none; }
-html[data-view="radio"] #radio,
 html[data-view="logbook"] #logbook,
-html[data-view="story"] #story,
-html[data-view="projects"] #projects,
-html[data-view="gallery"] #gallery,
-html[data-view="song"] #song,
-html[data-view="board"] #board { display: block; }
+html[data-view="wmap"] #logbook { display: block; }
 .ck-main > .section:first-of-type { border-top: 0; }
 .ck-main .section { padding: 34px 0 72px; }
-
-/* ── 06 음악의 영상이 흐르는 동안 ─────────────────────────────
-   그 장을 display:none으로 지우면 유튜브 플레이어가 멈춘다.
-   그래서 영상이 흐르는 동안에는 06 장을 화면 밖에 그대로 두어
-   다른 장으로 옮겨도 음악이 끊기지 않게 한다. (assets/bgm.js) */
-html.music-playing:not([data-view="song"]) #song {
-  display: block;
-  position: absolute;
-  top: 0;
-  left: -30000px;
-  width: 100%;
-  pointer-events: none;
-}
 .ck-main .section .wrap { padding-left: 26px; padding-right: 26px; }
 
 /* ── 소개 영상 창 ────────────────────────────────────────── */
@@ -5439,12 +5418,14 @@ html.ck-modal-open { overflow: hidden; }
   }
   .ck-side-inner { padding: 22px 20px 20px; gap: 14px; min-height: 100%; }
   .ck-id-photo { width: 66px; height: 66px; }
+  .ck-id-mark { width: 76px; height: 76px; }
   .ck-id-name { font-size: 21px; }
   .ck-btn { min-height: 108px; }
   .ck-btn-ico { font-size: 38px; }
   .ck-btn-name { font-size: 15px; }
   .ck-grid { grid-auto-rows: minmax(0, 128px); align-content: space-between; }
-  .ck-plate { margin-top: auto; }
+  .ck-qrz { margin-top: auto; }
+  .ck-plate { margin-top: 0; }
   .ck-side-foot { margin-top: 2px; }
   .nav-inner { max-width: none; padding-left: 24px; padding-right: 24px; }
   .ck-main { min-height: calc(100dvh - var(--navh)); }
@@ -5863,9 +5844,8 @@ a.radio-demo-more { text-decoration: none; }
 .bgm-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.1); border-color: rgba(127, 216, 255, 0.45); }
 .bgm-btn:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 
-/* 곡이 있는 여섯 장에서 보인다 — 첫 화면과 06 음악에서는 감춘다 */
-html[data-view="home"] .bgm-btn,
-html[data-view="song"] .bgm-btn { display: none; }
+/* 교신 일지에서 보인다 — 첫 화면에서는 감춘다 */
+html[data-view="home"] .bgm-btn { display: none; }
 
 .bgm-note {
   font-size: 13px;
@@ -6509,24 +6489,22 @@ html.qsl-open { overflow: hidden; }
 .vboard-del:hover { background: rgba(255, 118, 138, 0.18); }
 .vboard-del:disabled { opacity: 0.5; cursor: default; }
 
-/* PC 조종석: 보조 키(07)는 한 줄만 차지한다 */
+/* PC 조종석: 키 두 개(교신 일지 · 전파 지도)가 한 줄을 나눠 가진다 */
 @media (min-width: 901px) {
-  .ck-grid { grid-template-rows: repeat(3, minmax(0, 128px)) auto; align-content: start; }
-  .ck-btn-aux { padding: 11px 14px; }
+  .ck-grid { grid-template-rows: minmax(0, 132px); }
 }
 @media (min-width: 901px) and (max-width: 1150px) {
-  .ck-grid { grid-template-rows: repeat(3, minmax(0, 112px)) auto; }
+  .ck-grid { grid-template-rows: minmax(0, 116px); }
 }
 
 @media (max-width: 900px) {
   .board-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .board-form { padding: 18px 16px 16px; }
-  /* 보조 키(07)는 한 줄만 차지하고, 나머지 3줄이 높이를 나눠 가진다 */
-  .ck-grid { grid-template-rows: repeat(3, minmax(0, 1fr)) auto; }
-  .ck-btn-aux { min-height: 0; padding: 9px 12px; }
-  .ck-btn-aux .ck-btn-ico { font-size: 17px; }
-  .ck-btn-aux .ck-btn-name { font-size: 12.5px; }
-  .ck-btn-aux .ck-btn-sub { display: none; }
+  /* 키 두 개가 한 줄 — 조종석 전체를 세로 가운데에 둔다 */
+  .ck-grid { grid-template-rows: 118px; }
+  html[data-view="home"] .ck-panel { flex: 0 0 auto; }
+  html[data-view="home"] .ck-side-inner { justify-content: center; }
+  html[data-view="home"] .ck-qrz { display: none; }
 }
 @media (max-width: 520px) {
   .board-item-body { font-size: 13px; }
@@ -6699,4 +6677,82 @@ html.qsl-open { overflow: hidden; }
 /* 모바일에서는 배경 칩이 있으므로 '배경 바꾸기' 순환 단추는 숨긴다 */
 @media (max-width: 560px) {
   .qsl-act[data-qsl-act="bg"] { display: none; }
+}
+
+/* ── 시그니처 원형 스티커 (인물 사진 자리) ───────────────────
+   assets/ds2yto-sticker.png — 검정 원판 + 흰 테두리 + DS2YTO AMATEUR RADIO.
+   화면 배경이 어두워 원판이 그대로 스티커처럼 앉는다. */
+.ck-id-mark {
+  flex: none;
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+}
+.ck-id-mark img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 1px 12px rgba(127, 216, 255, 0.18));
+}
+
+/* 폰 첫 화면에서는 스티커를 크게 — 이름 대신 콜사인을 세운다 */
+@media (max-width: 900px) {
+  html[data-view="home"] .ck-id {
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    text-align: center;
+  }
+  html[data-view="home"] .ck-id-mark {
+    width: 132px;
+    height: 132px;
+  }
+  html[data-view="home"] .ck-id-kicker { justify-content: center; }
+  html[data-view="home"] .ck-id-name { font-size: 26px; letter-spacing: 0.01em; }
+  html[data-view="home"] .ck-id-lead { max-width: 26ch; margin-left: auto; margin-right: auto; }
+  html[data-view="home"] .ck-id-tags { justify-content: center; }
+}
+
+/* ── QRZ 바로가기 판 (조종석 아래) ─────────────────────────
+   로그북 원본이 있는 QRZ.com으로 바로 가는 작은 판. 교신 일지 맨 아래 링크와 같은 곳. */
+.ck-qrz {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 9px 13px 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(127, 216, 255, 0.22);
+  background:
+    radial-gradient(120% 90% at 50% 0%, rgba(127, 216, 255, 0.08), rgba(127, 216, 255, 0) 70%),
+    linear-gradient(180deg, #0a1322 0%, #060b15 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--ink-soft);
+  text-decoration: none;
+  transition: border-color 0.15s ease, filter 0.15s ease;
+}
+.ck-qrz:hover { border-color: rgba(127, 216, 255, 0.5); filter: brightness(1.08); }
+.ck-qrz:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.ck-qrz-k {
+  grid-column: 1;
+  font-family: var(--mono);
+  font-size: 8.5px;
+  letter-spacing: 0.2em;
+  color: rgba(136, 146, 176, 0.9);
+}
+.ck-qrz-n {
+  grid-column: 2;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #bfe6ff;
+}
+.ck-qrz-s {
+  grid-column: 3;
+  font-family: var(--mono);
+  font-size: 8px;
+  letter-spacing: 0.14em;
+  color: rgba(136, 146, 176, 0.8);
+  white-space: nowrap;
 }

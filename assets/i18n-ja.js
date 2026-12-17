@@ -1,9 +1,9 @@
 /* 日本語 — jangsh1015.github.io */
 (window.__i18nData = window.__i18nData || {}).ja = {
-  'meta.title': "チャン・ソクフン · DS2YTO — 星の光と電波、ささやかな日常",
+  'meta.title': "DS2YTO — 交信ログ · アマチュア無線",
 
   'a11y.skip': '本文へスキップ',
-  'brand': 'チャン・ソクフン<em>DS2YTO</em>',
+  'brand': 'DS2YTO',
   'lang.aria': '言語を選ぶ',
   'bgm.play': 'BGM を再生',
   'bgm.pause': 'BGM を停止',
@@ -32,13 +32,15 @@
   'hero.tagQrp': 'QRP · 1〜5W・たまに10W',
   'hero.foot': 'Program & Idea by Seokhoon Jang',
   'hero.portraitCap': '10年前、若き日の肖像',
-  'hero.leadShort': '春川から電波を飛ばし、宇宙と日常を記録しています。',
+  'hero.leadShort': '空で出会ったコールサインを、一局ずつ書き留めています。',
   'ck.aria': '計器盤 — セクションを選ぶ',
   'ck.navAria': '主なセクション',
   'ck.radio': '無線',
   'ck.radioSub': '無線機 · FT8',
   'ck.logbook': '交信日誌',
   'ck.logbookSub': 'リアルタイム',
+  'ck.map': '電波マップ',
+  'ck.mapSub': '40m 受信',
   'ck.story': '星の便り',
   'ck.storySub': '第1〜27話',
   'ck.projects': 'プロジェクト',

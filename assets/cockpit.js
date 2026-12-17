@@ -1,23 +1,20 @@
 /* ── 조종석(cockpit) 화면 전환 ──────────────────────────────────────
-   · 한 화면 홈(계기판)에서 실물 버튼을 누르면 그 섹션만 열린다.
-   · 주소 해시(#radio #logbook #story #projects #gallery #song #board)로 바로 열린다.
-   · 폭 901px 이상(PC)에서는 왼쪽 조종석 + 오른쪽 내용의 2단 대시보드로
-     자동 전환되고, 처음 들어오면 무선(RADIO) 뷰가 오른쪽에 떠 있다.
+   · 한 화면 홈(계기판)에서 실물 버튼을 누르면 그 장만 열린다.
+   · 남은 장은 둘 — 교신 일지(#logbook)와 그 안의 전파 지도(#wmap).
+   · 폭 901px 이상(PC)에서는 왼쪽 조종석 + 오른쪽 교신 일지의 2단 대시보드로
+     자동 전환되고, 처음 들어오면 교신 일지가 오른쪽에 떠 있다.
    ────────────────────────────────────────────────────────────────── */
 (function () {
   var root = document.documentElement;
   var MQ = window.matchMedia('(min-width: 901px)');
   var ROUTES = {
     '': 'home', top: 'home', home: 'home',
-    radio: 'radio', logbook: 'logbook', story: 'story', writing: 'story',
-    projects: 'projects', gallery: 'gallery', song: 'song', music: 'song',
-    board: 'board'
+    logbook: 'logbook', wmap: 'wmap', map: 'wmap'
   };
   var TITLES = {
     home: 'COCKPIT',
-    radio: '01 · RADIO', logbook: '02 · LOGBOOK', story: '03 · WRITING',
-    projects: '04 · PROJECTS', gallery: '05 · GALLERY', song: '06 · MUSIC',
-    board: '07 · BOARD'
+    logbook: '01 · LOGBOOK',
+    wmap: '02 · MAP'
   };
   var nameEl = document.getElementById('ck-view-name');
   var navEl = document.querySelector('.nav');
@@ -38,19 +35,9 @@
 
   function target() {
     var v = hashView();
-    if (!v) v = MQ.matches ? 'radio' : 'home';
-    if (v === 'home' && MQ.matches) v = 'radio'; // PC에는 빈 오른쪽 화면을 두지 않는다
+    if (!v) v = MQ.matches ? 'logbook' : 'home';
+    if (v === 'home' && MQ.matches) v = 'logbook'; // PC에는 빈 오른쪽 화면을 두지 않는다
     return v;
-  }
-
-  function closeOverlays() {
-    var lb = document.getElementById('lightbox');
-    if (lb && !lb.hidden) {
-      var c = lb.querySelector('.lightbox-close');
-      if (c) c.click();
-    }
-    var pm = document.getElementById('ck-profile-modal');
-    if (pm && !pm.hidden) closeProfile();
   }
 
   function mark(v) {
@@ -64,61 +51,41 @@
     root.setAttribute('data-view', v);
   }
 
+  /* 전파 지도 단추로 들어오면 지도 카드가 화면 위쪽에 오게 맞춘다 */
+  function scrollToMap() {
+    var el = document.getElementById('wmap');
+    if (!el) return;
+    var top = el.getBoundingClientRect().top + (window.pageYOffset || 0) - 64;
+    try { window.scrollTo({ top: top, behavior: 'auto' }); }
+    catch (e) { window.scrollTo(0, top); }
+  }
+
   function show(scroll) {
     var v = target();
     var changed = v !== last;
     mark(v);
     if (scroll) {
-      try { window.scrollTo({ top: 0, behavior: 'auto' }); }
-      catch (e) { window.scrollTo(0, 0); }
+      if (v === 'wmap') {
+        scrollToMap();
+      } else {
+        try { window.scrollTo({ top: 0, behavior: 'auto' }); }
+        catch (e) { window.scrollTo(0, 0); }
+      }
     }
     if (changed) {
-      closeOverlays();
-      // 지금 보이는 섹션의 등장 효과(reveal)를 확실히 켠다
-      var sec = document.getElementById(v);
+      // 지금 보이는 장의 등장 효과(reveal)를 확실히 켠다
+      var sec = document.getElementById(v === 'wmap' ? 'logbook' : v);
       if (sec) {
         var rev = sec.querySelectorAll('.reveal');
         for (var j = 0; j < rev.length; j++) rev[j].classList.add('in');
       }
-      // 숨겨진 동안 폭을 재지 못한 스크립트(갤러리 좌우 넘김 등)를 다시 깨운다
+      // 숨겨진 동안 폭을 재지 못한 스크립트(전파 지도 등)를 다시 깨운다
       window.requestAnimationFrame(function () {
         window.dispatchEvent(new Event('resize'));
       });
     }
     last = v;
   }
-
-  /* ── 프로필 소개 창 (사진을 누르면 크게 뜬다) ─────────────── */
-  var pmModal = document.getElementById('ck-profile-modal');
-  var pmOpen = document.getElementById('ck-profile-open');
-  var pmClose = document.getElementById('ck-profile-close');
-  var pmLastFocus = null;
-
-  function openProfile() {
-    if (!pmModal) return;
-    pmLastFocus = document.activeElement;
-    pmModal.hidden = false;
-    root.classList.add('ck-modal-open');
-    if (pmClose) pmClose.focus();
-  }
-
-  function closeProfile() {
-    if (!pmModal) return;
-    pmModal.hidden = true;
-    root.classList.remove('ck-modal-open');
-    if (pmLastFocus && pmLastFocus.focus) pmLastFocus.focus();
-  }
-
-  if (pmOpen) pmOpen.addEventListener('click', openProfile);
-  if (pmClose) pmClose.addEventListener('click', closeProfile);
-  if (pmModal) {
-    pmModal.addEventListener('click', function (e) {
-      if (e.target === pmModal) closeProfile();
-    });
-  }
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && pmModal && !pmModal.hidden) closeProfile();
-  });
 
   /* ── 조종석 시계 (KST · UTC) ──────────────────────────── */
   var kstEl = document.getElementById('ck-clock-kst');

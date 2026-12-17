@@ -1,9 +1,9 @@
 /* 简体中文 — jangsh1015.github.io */
 (window.__i18nData = window.__i18nData || {}).zh = {
-  'meta.title': "张锡勋 · DS2YTO — 星光与电波，小小的日常",
+  'meta.title': "DS2YTO — 通联日志 · 业余无线电",
 
   'a11y.skip': '跳到正文',
-  'brand': '张锡勋<em>DS2YTO</em>',
+  'brand': 'DS2YTO',
   'lang.aria': '选择语言',
   'bgm.play': '播放背景音乐',
   'bgm.pause': '关闭背景音乐',
@@ -31,13 +31,15 @@
   'hero.tagQrp': 'QRP · 1~5W（偶尔10W）',
   'hero.foot': 'Program & Idea by Seokhoon Jang',
   'hero.portraitCap': '十年前，年轻时的肖像',
-  'hero.leadShort': '在春川发射电波，记录宇宙与日常。',
+  'hero.leadShort': '在空中遇见的每一个呼号，都一行一行记在这里。',
   'ck.aria': '仪表台 — 选择栏目',
   'ck.navAria': '主要栏目',
   'ck.radio': '电台',
   'ck.radioSub': '设备 · FT8',
   'ck.logbook': '通联日志',
   'ck.logbookSub': '实时记录',
+  'ck.map': '电波地图',
+  'ck.mapSub': '40m 收听',
   'ck.story': '星光通信',
   'ck.storySub': '第1~27篇',
   'ck.projects': '项目',

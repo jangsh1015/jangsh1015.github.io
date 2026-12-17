@@ -1,9 +1,9 @@
 /* Русский — jangsh1015.github.io */
 (window.__i18nData = window.__i18nData || {}).ru = {
-  'meta.title': "Чан Сокхун · DS2YTO — звёздный свет, радиоволны и маленькие будни",
+  'meta.title': "DS2YTO — журнал связей · Amateur Radio",
 
   'a11y.skip': 'Перейти к содержанию',
-  'brand': 'Чан Сокхун<em>DS2YTO</em>',
+  'brand': 'DS2YTO',
   'lang.aria': 'Выбрать язык',
   'bgm.play': 'Включить фоновую музыку',
   'bgm.pause': 'Выключить фоновую музыку',
@@ -31,13 +31,15 @@
   'hero.tagQrp': 'QRP · 1–5 Вт · иногда 10 Вт',
   'hero.foot': 'Program & Idea by Seokhoon Jang',
   'hero.portraitCap': 'Портрет 10-летней давности',
-  'hero.leadShort': 'Из Чхунчхона я посылаю в эфир радиоволны и записываю вселенную и повседневность.',
+  'hero.leadShort': 'Каждый позывной, встреченный в эфире, записываю сюда — строка за строкой.',
   'ck.aria': 'Пульт — выберите раздел',
   'ck.navAria': 'Основные разделы',
   'ck.radio': 'Радио',
   'ck.radioSub': 'Аппарат · FT8',
   'ck.logbook': 'Журнал',
   'ck.logbookSub': 'В реальном времени',
+  'ck.map': 'Карта эфира',
+  'ck.mapSub': '40m приём',
   'ck.story': 'Звёздный свет',
   'ck.storySub': 'Эпизоды 1–27',
   'ck.projects': 'Проекты',
