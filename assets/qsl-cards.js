@@ -6,7 +6,7 @@
      이 값만 고치면 다섯 언어 안내문이 한꺼번에 바뀐다.
    언어를 바꾸면 열려 있는 카드와 날짜도 다시 채운다. */
 (function () {
-  var UPDATED_DATE = '2026-12-19';
+  var UPDATED_DATE = '2026-12-20';
 
   var box = document.getElementById('qslbox');
   var lb = document.getElementById('qsl-lb');
