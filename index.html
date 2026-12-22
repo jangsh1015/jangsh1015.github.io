@@ -51,7 +51,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=118">
+<link rel="stylesheet" href="assets/style.css?v=119">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
@@ -162,6 +162,13 @@
               <span class="ck-btn-ico" aria-hidden="true">🗺️</span>
               <span class="ck-btn-name" data-i18n="ck.areas">구역 정복</span>
               <span class="ck-btn-sub" data-i18n="ck.areasSub">일본·중국 0~9 구역</span>
+            </a>
+            <a class="ck-btn" href="#cwlog" data-view="cwlog">
+              <span class="ck-btn-no">04</span>
+              <span class="ck-btn-led" aria-hidden="true"></span>
+              <span class="ck-btn-ico" aria-hidden="true">📡</span>
+              <span class="ck-btn-name" data-i18n="ck.cwrx">CW 수신</span>
+              <span class="ck-btn-sub" data-i18n="ck.cwrxSub">SWL · 7.022 MHz</span>
             </a>
           </nav>
         </div>
@@ -1976,6 +1983,54 @@
       </div>
     </section>
 
+    <section class="section" id="cwlog">
+      <div class="wrap">
+        <header class="sec-head cw-head">
+          <p class="eyebrow">04 — CW Rx</p>
+          <h2 data-i18n="cw.h2">CW 수신 <span class="mono">SWL</span></h2>
+          <p class="sec-desc" data-i18n="cw.desc">40m CW 대역(7.022 MHz)에서 전파를 내보내지 않고 수신만 해서, 실제로 들린 CW 호출을 한 줄씩 적어 둡니다. 단방향 수신 기록이라 교신 일지와는 따로 셉니다.</p>
+          <p class="cw-note" data-i18n="cw.note">40m CW(7.022 MHz)를 전파 송신 없이 수신만 해 기록합니다. 새벽 00:00~06:00 자동 전환(선택 주간 10:00~15:00).</p>
+        </header>
+
+        <p class="cw-badge" id="cw-badge"><span class="cw-badge-led" aria-hidden="true"></span><span data-i18n="cw.badge">SWL · CW 수신 전용 (DS2YTO/SWL)</span></p>
+
+        <div class="cw-sum">
+          <div class="glass cw-stat">
+            <span class="cw-stat-num mono" id="cw-total">—</span>
+            <span class="cw-stat-label" data-i18n="cw.sTotal">누적 수신</span>
+          </div>
+          <div class="glass cw-stat">
+            <span class="cw-stat-num mono" id="cw-today">—</span>
+            <span class="cw-stat-label" data-i18n="cw.sToday">오늘 수신</span>
+          </div>
+          <div class="glass cw-stat">
+            <span class="cw-stat-num mono cw-stat-time" id="cw-upd">—</span>
+            <span class="cw-stat-label" data-i18n="cw.sUpd">최종 갱신 (KST)</span>
+          </div>
+        </div>
+
+        <section class="glass cw-panel" aria-labelledby="cw-list-h">
+          <h3 class="cw-h" id="cw-list-h" data-i18n="cw.listH">수신 기록</h3>
+          <div class="cw-cols" aria-hidden="true">
+            <span data-i18n="cw.tTime">시각 (KST)</span>
+            <span data-i18n="cw.tCall">콜사인</span>
+            <span data-i18n="cw.tFreq">주파수</span>
+            <span data-i18n="cw.tWpm">속도</span>
+            <span data-i18n="cw.tSnr">신호</span>
+            <span data-i18n="cw.tText">원문 · 한글 풀이</span>
+            <span data-i18n="cw.tSwl">SWL 카드</span>
+          </div>
+          <ol class="cw-list" id="cw-list"></ol>
+          <div class="cw-empty" id="cw-empty" hidden>
+            <span class="cw-empty-ico" aria-hidden="true">···—···</span>
+            <p class="cw-empty-h" data-i18n="cw.emptyH">아직 수신 기록이 없습니다</p>
+            <p class="cw-empty-d" data-i18n="cw.emptyD">7.022 MHz에서 실제 CW 호출을 들으면 여기에 한 줄씩 쌓입니다. 지금은 대역이 조용합니다.</p>
+          </div>
+          <p class="cw-foot" id="cw-foot" role="status">불러오는 중…</p>
+        </section>
+      </div>
+    </section>
+
     </div>
   </div>
 </main>
@@ -3114,20 +3169,21 @@
   }
 })();
 </script>
-<script src="assets/i18n-en.js?v=156"></script>
-<script src="assets/i18n-ja.js?v=156"></script>
-<script src="assets/i18n-zh.js?v=156"></script>
-<script src="assets/i18n-ru.js?v=156"></script>
+<script src="assets/i18n-en.js?v=157"></script>
+<script src="assets/i18n-ja.js?v=157"></script>
+<script src="assets/i18n-zh.js?v=157"></script>
+<script src="assets/i18n-ru.js?v=157"></script>
 <script src="assets/i18n.js?v=17"></script>
 <script src="assets/qrz-confirmed.js?v=qrz1222"></script>
 <script src="assets/logbook.js?v=log1222"></script>
 <script src="assets/qsl-cards.js?v=7"></script>
 <script src="assets/areas.js?v=1"></script>
+<script src="assets/cwlog.js?v=1"></script>
 <script src="assets/qth-gallery.js?v=1"></script>
 <script src="assets/heardmap.js?v=wm3"></script>
 <script src="assets/dxstats.js?v=dx2"></script>
 <script src="assets/solar.js?v=2"></script>
-<script src="assets/cockpit.js?v=9"></script>
+<script src="assets/cockpit.js?v=10"></script>
 <script src="assets/bgm.js?v=11"></script>
 </body>
 </html>

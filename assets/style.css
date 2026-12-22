@@ -7796,3 +7796,149 @@ html[data-view="areas"] #areas { display: block; }
   .vshow-sub { font-size: 12.5px; }
   .vshow-photo figcaption { font-size: 11.5px; }
 }
+
+/* ── 04 CW 수신 (SWL) ─────────────────────────────────────── */
+html[data-view="cwlog"] #cwlog { display: block; }
+.ck-btn[data-view="cwlog"] { --kc: #7fd8ff; --kc-rgb: 127, 216, 255; }
+
+#cwlog.section { padding-top: 62px; }
+#cwlog .sec-head { margin-bottom: clamp(16px, 2.4vw, 24px); }
+.cw-head { max-width: 820px; }
+.cw-note {
+  margin: 14px 0 0;
+  padding: 1px 0 1px 14px;
+  border-left: 2px solid rgba(127, 216, 255, 0.5);
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+.cw-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 6px 12px;
+  border: 1px solid rgba(127, 216, 255, 0.35);
+  border-radius: 999px;
+  background: rgba(127, 216, 255, 0.07);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+}
+.cw-badge-led {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 8px var(--cyan);
+}
+.cw-sum {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.cw-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 16px 18px 14px;
+}
+.cw-stat-num {
+  font-family: var(--mono);
+  font-size: clamp(22px, 3vw, 30px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.cw-stat-time { font-size: clamp(15px, 2vw, 20px); }
+.cw-stat-label {
+  font-size: 10.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.cw-panel { margin-top: 16px; padding: clamp(16px, 2.6vw, 24px); }
+.cw-h {
+  margin: 0 0 10px;
+  font-size: clamp(17px, 2.2vw, 20px);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+.cw-cols,
+.cw-item {
+  display: grid;
+  grid-template-columns: 92px 88px 62px 72px 68px minmax(0, 1fr) 66px;
+  gap: 10px;
+  align-items: center;
+}
+.cw-cols {
+  padding: 0 4px 8px;
+  border-bottom: 1px solid var(--line);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+.cw-list { list-style: none; margin: 0; padding: 0; }
+.cw-item {
+  padding: 10px 4px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 13px;
+  line-height: 1.5;
+}
+.cw-item:last-child { border-bottom: 0; }
+.cw-t { color: var(--ink-soft); font-size: 12px; white-space: nowrap; }
+.cw-c { color: var(--cyan); font-weight: 700; font-size: 13.5px; letter-spacing: 0.02em; }
+.cw-f, .cw-w, .cw-s { color: var(--ink-soft); font-size: 12px; white-space: nowrap; }
+.cw-x { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cw-raw { font-weight: 600; font-size: 12.5px; color: var(--ink); word-break: break-word; }
+.cw-ko { font-style: normal; font-size: 12px; color: var(--ink-dim); word-break: keep-all; }
+.cw-swl {
+  justify-self: start;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-dim);
+  background: rgba(255, 255, 255, 0.04);
+}
+.cw-swl.is-y { border-color: rgba(110, 240, 168, 0.5); color: #6ef0a8; background: rgba(110, 240, 168, 0.08); }
+.cw-swl.is-dry { border-color: rgba(255, 217, 160, 0.45); color: var(--gold); background: rgba(255, 217, 160, 0.07); }
+.cw-empty {
+  padding: 34px 16px 30px;
+  text-align: center;
+  border: 1px dashed var(--line-strong);
+  border-radius: 16px;
+}
+.cw-empty-ico {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--mono);
+  letter-spacing: 0.25em;
+  color: var(--cyan);
+  opacity: 0.7;
+}
+.cw-empty-h { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: var(--ink); }
+.cw-empty-d { margin: 0 auto; max-width: 46ch; font-size: 13px; line-height: 1.75; color: var(--ink-dim); }
+.cw-foot { margin: 10px 2px 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.02em; color: var(--ink-dim); }
+.cw-foot:empty { display: none; }
+
+@media (max-width: 760px) {
+  .cw-sum { gap: 8px; }
+  .cw-stat { padding: 12px 12px 10px; }
+  .cw-cols { display: none; }
+  .cw-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 12px;
+    padding: 12px 2px;
+  }
+  .cw-x { flex-basis: 100%; order: 6; margin-top: 2px; }
+  .cw-swl { order: 5; margin-left: auto; }
+}
