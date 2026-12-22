@@ -7380,6 +7380,14 @@ html[data-view="areas"] #areas { display: block; }
 #areas.section { padding-top: 62px; }
 #areas .sec-head { margin-bottom: clamp(20px, 3vw, 30px); }
 .areas-head { max-width: 780px; }
+.areas-note {
+  margin: 14px 0 0;
+  padding: 1px 0 1px 14px;
+  border-left: 2px solid rgba(245, 158, 11, 0.5);
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
 
 .areas-sum {
   display: grid;
@@ -7657,6 +7665,7 @@ html[data-view="areas"] #areas { display: block; }
   #areas.section { padding-top: 54px; }
 }
 @media (max-width: 640px) {
+  .areas-note { margin-top: 12px; padding-left: 12px; font-size: 13px; line-height: 1.75; }
   .areas-sum { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .area-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .areas-progwrap { flex-basis: 100%; }

@@ -907,6 +907,7 @@
   "ck.areasSub": "日本·中国 0~9 区",
   "areas.h2": "分区征服 <span class=\"mono\">ZONES</span>",
   "areas.desc": "从实时通联日志自动统计日本（JA）与中国（BY）的 0~9 区。有新通联时会立即反映。",
+  "areas.note": "目前正用小功率一格一格慢慢填满，期待今后能通联到更多国家。",
   "areas.sTotal": "通联总数",
   "areas.sCalls": "独立呼号",
   "areas.sCountries": "国家/地区",

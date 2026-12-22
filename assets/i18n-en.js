@@ -908,6 +908,7 @@
   "ck.areasSub": "Japan · China zones 0–9",
   "areas.h2": "Zone Conquest <span class=\"mono\">ZONES</span>",
   "areas.desc": "Counts Japan (JA) and China (BY) zones 0–9 automatically from the live logbook. A new contact shows up the moment it is logged.",
+  "areas.note": "For now, I'm filling these in one by one at low power — looking forward to reaching many more countries ahead.",
   "areas.sTotal": "Total QSOs",
   "areas.sCalls": "Unique calls",
   "areas.sCountries": "Countries",

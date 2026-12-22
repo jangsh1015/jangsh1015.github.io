@@ -908,6 +908,7 @@
   "ck.areasSub": "日本・中国 0〜9エリア",
   "areas.h2": "ゾーン制覇 <span class=\"mono\">ZONES</span>",
   "areas.desc": "リアルタイムの交信日誌から、日本（JA）と中国（BY）の 0〜9 エリアを自動で集計します。新しい交信が入るとすぐに反映されます。",
+  "areas.note": "今は小さな出力で一つずつ埋めているところです。これからもっと多くの国とつながるのを楽しみにしています。",
   "areas.sTotal": "全交信",
   "areas.sCalls": "ユニークコールサイン",
   "areas.sCountries": "国・地域",
