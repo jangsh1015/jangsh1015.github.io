@@ -1,7 +1,7 @@
 /* ── 조종석(cockpit) 화면 전환 ──────────────────────────────────────
    · 한 화면 홈(계기판)에서 실물 버튼을 누르면 그 장만 열린다.
-   · 남은 장은 둘 — 교신 일지(#logbook), 받은 QSL 카드(#qslbox).
-     교신 일지 안에 전파 지도(#wmap)와 춘천 QTH(#qth-wall)가 있다.
+   · 남은 장은 셋 — 교신 일지(#logbook), 받은 QSL 카드(#qslbox),
+     구역 정복(#areas). 교신 일지 안에 전파 지도(#wmap)와 춘천 QTH(#qth-wall)가 있다.
    · 폭 901px 이상(PC)에서는 왼쪽 조종석 + 오른쪽 교신 일지의 2단 대시보드로
      자동 전환되고, 처음 들어오면 교신 일지가 오른쪽에 떠 있다.
    ────────────────────────────────────────────────────────────────── */
@@ -11,12 +11,14 @@
   var ROUTES = {
     '': 'home', top: 'home', home: 'home',
     logbook: 'logbook',
-    qslbox: 'qslbox'
+    qslbox: 'qslbox',
+    areas: 'areas'
   };
   var TITLES = {
     home: 'COCKPIT',
     logbook: '01 · LOGBOOK',
-    qslbox: '02 · RECEIVED QSL'
+    qslbox: '02 · RECEIVED QSL',
+    areas: '03 · ZONES'
   };
   var nameEl = document.getElementById('ck-view-name');
   var navEl = document.querySelector('.nav');

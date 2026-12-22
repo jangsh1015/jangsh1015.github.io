@@ -50,7 +50,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=114">
+<link rel="stylesheet" href="assets/style.css?v=115">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
@@ -154,6 +154,13 @@
               <span class="ck-btn-ico" aria-hidden="true">📬</span>
               <span class="ck-btn-name" data-i18n="ck.qsl">받은 QSL 카드</span>
               <span class="ck-btn-sub" data-i18n="ck.qslSub">eQSL · 120장</span>
+            </a>
+            <a class="ck-btn" href="#areas" data-view="areas">
+              <span class="ck-btn-no">03</span>
+              <span class="ck-btn-led" aria-hidden="true"></span>
+              <span class="ck-btn-ico" aria-hidden="true">🗺️</span>
+              <span class="ck-btn-name" data-i18n="ck.areas">구역 정복</span>
+              <span class="ck-btn-sub" data-i18n="ck.areasSub">일본·중국 0~9 구역</span>
             </a>
           </nav>
         </div>
@@ -964,7 +971,7 @@
           </li>
           <li class="qsl-item">
             <button class="qsl-card" type="button" aria-haspopup="dialog"
-                    data-call="JA3AMM" data-date="2026-02-17 09:24" data-band="40M" data-mode="FT8" data-snr="−+01 dB" data-country="jp" data-grid="PM74LL" data-note="노을 지는 바다">
+                    data-call="JA3AMM" data-date="2026-02-17 09:24" data-band="40M" data-mode="FT8" data-snr="+01 dB" data-country="jp" data-grid="PM74LL" data-note="노을 지는 바다">
               <span class="qsl-shot"><img src="assets/received-qsl/ja3amm.jpg" alt="JA3AMM eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
               <span class="qsl-meta">
                 <span class="qsl-call">JA3AMM</span>
@@ -975,7 +982,7 @@
           </li>
           <li class="qsl-item">
             <button class="qsl-card" type="button" aria-haspopup="dialog"
-                    data-call="JA3GAK" data-date="2026-02-05 11:33" data-band="40M" data-mode="FT8" data-snr="−+00 dB" data-country="jp" data-grid="PM74QK" data-note="만화 운영자">
+                    data-call="JA3GAK" data-date="2026-02-05 11:33" data-band="40M" data-mode="FT8" data-snr="+00 dB" data-country="jp" data-grid="PM74QK" data-note="만화 운영자">
               <span class="qsl-shot"><img src="assets/received-qsl/ja3gak.jpg" alt="JA3GAK eQSL" width="528" height="336" loading="lazy" decoding="async"></span>
               <span class="qsl-meta">
                 <span class="qsl-call">JA3GAK</span>
@@ -1830,6 +1837,113 @@
             </button>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <section class="section" id="areas">
+      <div class="wrap">
+        <header class="sec-head areas-head">
+          <p class="eyebrow">03 — Zones</p>
+          <h2 data-i18n="areas.h2">구역 정복 <span class="mono">ZONES</span></h2>
+          <p class="sec-desc" data-i18n="areas.desc">실시간 교신 일지에서 일본(JA)과 중국(BY)의 0~9 구역을 자동으로 집계합니다. 새 교신이 들어오면 그 자리에서 바로 반영됩니다.</p>
+        </header>
+
+        <div class="areas-sum">
+          <div class="glass areas-stat">
+            <span class="areas-stat-num mono" id="area-total">—</span>
+            <span class="areas-stat-label" data-i18n="areas.sTotal">전체 교신</span>
+          </div>
+          <div class="glass areas-stat">
+            <span class="areas-stat-num mono" id="area-calls">—</span>
+            <span class="areas-stat-label" data-i18n="areas.sCalls">고유 콜사인</span>
+          </div>
+          <div class="glass areas-stat">
+            <span class="areas-stat-num mono" id="area-countries">—</span>
+            <span class="areas-stat-label" data-i18n="areas.sCountries">나라</span>
+          </div>
+          <div class="glass areas-stat">
+            <span class="areas-stat-num mono" id="area-grids">—</span>
+            <span class="areas-stat-label" data-i18n="areas.sGrids">4자리 그리드</span>
+          </div>
+        </div>
+        <p class="areas-foot" id="areas-foot" role="status">불러오는 중…</p>
+
+        <section class="glass areas-block areas-jp" id="areas-jp" aria-labelledby="areas-jp-h">
+          <div class="areas-block-head">
+            <div class="areas-block-title">
+              <h3 class="areas-h" id="areas-jp-h" data-i18n="areas.jpH">🇯🇵 일본 구역 (1~0)</h3>
+              <p class="areas-sub" data-i18n="areas.jpSub">JA · 7J–8N · 10개 구역</p>
+            </div>
+            <div class="areas-progwrap" id="areas-jp-progwrap">
+              <span class="areas-prog-text" id="areas-jp-prog-text">— / 10</span>
+              <div class="areas-prog" id="areas-jp-prog" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-label="일본 구역 진행률" data-i18n-aria="areas.jpProgAria">
+                <span class="areas-prog-fill" id="areas-jp-prog-fill"></span>
+              </div>
+            </div>
+          </div>
+          <ol class="area-grid" id="areas-jp-grid" aria-label="일본 0~9 구역" data-i18n-aria="areas.jpGridAria"></ol>
+        </section>
+
+        <section class="glass areas-block areas-cn" id="areas-cn" aria-labelledby="areas-cn-h">
+          <div class="areas-block-head">
+            <div class="areas-block-title">
+              <h3 class="areas-h" id="areas-cn-h" data-i18n="areas.cnH">🇨🇳 중국 구역 (1~0)</h3>
+              <p class="areas-sub" data-i18n="areas.cnSub">BY · BA–BH · BI · 10개 구역</p>
+            </div>
+            <div class="areas-progwrap" id="areas-cn-progwrap">
+              <span class="areas-prog-text" id="areas-cn-prog-text">— / 10</span>
+              <div class="areas-prog" id="areas-cn-prog" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" aria-label="중국 구역 진행률" data-i18n-aria="areas.cnProgAria">
+                <span class="areas-prog-fill" id="areas-cn-prog-fill"></span>
+              </div>
+            </div>
+          </div>
+          <ol class="area-grid" id="areas-cn-grid" aria-label="중국 0~9 구역" data-i18n-aria="areas.cnGridAria"></ol>
+        </section>
+
+        <section class="glass areas-block" id="areas-ctry" aria-labelledby="areas-ctry-h">
+          <div class="areas-block-head">
+            <div class="areas-block-title">
+              <h3 class="areas-h" id="areas-ctry-h" data-i18n="areas.ctryH">나라별 집계</h3>
+              <p class="areas-sub" data-i18n="areas.ctrySub">교신이 많은 나라부터</p>
+            </div>
+          </div>
+          <div class="areas-tablewrap">
+            <table class="areas-table">
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="areas.tCountry">나라</th>
+                  <th scope="col" class="num" data-i18n="areas.tQso">교신</th>
+                  <th scope="col" class="num" data-i18n="areas.tCalls">고유 콜사인</th>
+                  <th scope="col" class="num" data-i18n="areas.tGrids">그리드</th>
+                </tr>
+              </thead>
+              <tbody id="areas-ctry-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="glass areas-block" id="areas-gridwrap" aria-labelledby="areas-grids-h">
+          <div class="areas-block-head">
+            <div class="areas-block-title">
+              <h3 class="areas-h" id="areas-grids-h" data-i18n="areas.gridsH">4자리 그리드 스퀘어</h3>
+              <p class="areas-sub" data-i18n="areas.gridsSub">교신이 쌓인 그리드 스퀘어를 나라별로 모았습니다.</p>
+            </div>
+          </div>
+          <div class="areas-gridgroups">
+            <div class="areas-gridgroup areas-gridgroup-jp">
+              <h4 class="areas-gridh"><span data-i18n="areas.gJp">일본</span> <b id="areas-gjp-n">0</b></h4>
+              <ul class="areas-chips" id="areas-gjp"></ul>
+            </div>
+            <div class="areas-gridgroup areas-gridgroup-cn">
+              <h4 class="areas-gridh"><span data-i18n="areas.gCn">중국</span> <b id="areas-gcn-n">0</b></h4>
+              <ul class="areas-chips" id="areas-gcn"></ul>
+            </div>
+            <div class="areas-gridgroup areas-gridgroup-etc">
+              <h4 class="areas-gridh"><span data-i18n="areas.gEtc">기타</span> <b id="areas-getc-n">0</b></h4>
+              <ul class="areas-chips" id="areas-getc"></ul>
+            </div>
+          </div>
+        </section>
       </div>
     </section>
 
@@ -2971,14 +3085,15 @@
   }
 })();
 </script>
-<script src="assets/i18n-en.js?v=153"></script>
-<script src="assets/i18n-ja.js?v=153"></script>
-<script src="assets/i18n-zh.js?v=153"></script>
-<script src="assets/i18n-ru.js?v=153"></script>
+<script src="assets/i18n-en.js?v=154"></script>
+<script src="assets/i18n-ja.js?v=154"></script>
+<script src="assets/i18n-zh.js?v=154"></script>
+<script src="assets/i18n-ru.js?v=154"></script>
 <script src="assets/i18n.js?v=17"></script>
 <script src="assets/qrz-confirmed.js?v=qrz1222"></script>
 <script src="assets/logbook.js?v=log1222"></script>
 <script src="assets/qsl-cards.js?v=7"></script>
+<script src="assets/areas.js?v=1"></script>
 <script src="assets/qth-gallery.js?v=1"></script>
 <script src="assets/heardmap.js?v=wm3"></script>
 <script src="assets/dxstats.js?v=dx2"></script>
