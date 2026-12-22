@@ -965,5 +965,10 @@
   "areas.c.kr": "韩国",
   "areas.c.ru": "俄罗斯",
   "areas.c.tw": "台湾",
-  "areas.c.nr": "瑙鲁"
+  "areas.c.nr": "瑙鲁",
+
+  "vshow.h3": "🎬 操作画面介绍 — IC-705 · DX 看板 · WSJT-Z",
+  "vshow.sub": "用自制程序享受业余无线电爱好。把 IC-705 控制面板、DX 提醒看板和 WSJT-Z 同屏显示，观看 40m FT8 通信的样子。",
+  "vshow.yt": "在 YouTube 上观看",
+  "vshow.cap": "真实的电台室 — 左上为自制 IC-705 控制面板，右侧为自制 DX 提醒看板，中间是 WSJT-Z 和首页，右侧三脚架上放着 IC-705。"
 };

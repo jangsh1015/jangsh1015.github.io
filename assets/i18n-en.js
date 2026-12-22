@@ -966,5 +966,10 @@
   "areas.c.kr": "South Korea",
   "areas.c.ru": "Russia",
   "areas.c.tw": "Taiwan",
-  "areas.c.nr": "Nauru"
+  "areas.c.nr": "Nauru",
+
+  "vshow.h3": "🎬 Operating screen — IC-705 · DX board · WSJT-Z",
+  "vshow.sub": "Amateur radio as a hobby, enjoyed with home-built programs. The IC-705 control panel, the DX alert board and WSJT-Z on one screen while watching a 40m FT8 contact.",
+  "vshow.yt": "Watch on YouTube",
+  "vshow.cap": "The real shack — home-built IC-705 control panel at upper left, home-built DX alert board at right, WSJT-Z and the homepage in the middle, and the IC-705 on its tripod at right."
 };
