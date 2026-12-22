@@ -89,6 +89,16 @@
     'dxs.r3': '북미',
     'dxs.r4': '유럽·러시아',
     'dxs.r5': '기타',
+    'dxs.dailyH': '일별 전파 기록',
+    'dxs.dailySub': '날짜별 최장거리 · 수신 · 피크 권역 (KST)',
+    'dxs.dailyAria': '일별 전파 기록',
+    'dxs.dailyNone': '아직 일별 기록이 없습니다.',
+    'dxs.dailyMore': '더 보기 ({n}일)',
+    'dxs.dailyLess': '접기',
+    'dxs.dailyRxCum': '누적 {n}건 · {c}개국',
+    'dxs.dailyRxInc': '+{n}건 · {c}개국',
+    'dxs.dailyCumTip': '누적 수신 {n}건',
+    'dxs.dailyHour': '{h}시',
 
     'qsl.note.chuncheon': '춘천 · 나와 같은 그리드'
   };

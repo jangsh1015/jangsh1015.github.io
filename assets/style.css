@@ -7345,3 +7345,28 @@ html[data-view="qslbox"] #qslbox { display: block; }
   .dxs-cell { min-height: 22px; font-size: 8px; letter-spacing: -0.05em; border-radius: 3px; }
   .dxs-hrow.is-hd span { font-size: 9.5px; }
 }
+
+/* ── DX 보드 · 일별 전파 기록 ─────────────────────────────────── */
+.dxd { margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(120, 190, 255, 0.14); }
+.dxd-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; margin-bottom: 8px; }
+.dxd-sub { font-family: var(--mono); font-size: 11px; color: var(--ink-dim); }
+.dxd-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; font-family: var(--mono); }
+.dxd-item { display: grid; grid-template-columns: 46px minmax(160px, 1.3fr) minmax(140px, 0.95fr) minmax(120px, 0.8fr); align-items: center; gap: 4px 12px; padding: 7px 11px; border: 1px solid rgba(120, 190, 255, 0.12); border-radius: 10px; background: rgba(9, 14, 27, 0.6); color: var(--ink-soft); font-size: 12px; }
+.dxd-item:first-child { border-color: rgba(127, 216, 255, 0.34); }
+.dxd-day { color: var(--ink); font-weight: 700; letter-spacing: 0.01em; font-variant-numeric: tabular-nums; }
+.dxd-top { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dxd-rx { text-align: right; color: var(--ink-soft); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dxd-peak { text-align: right; white-space: nowrap; }
+.dxd-hh { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.dxd-empty { padding: 10px 12px; border: 1px dashed rgba(120, 190, 255, 0.18); border-radius: 10px; font-family: var(--mono); font-size: 12px; color: var(--ink-dim); list-style: none; }
+.dxd-more { appearance: none; margin-top: 8px; width: 100%; padding: 7px 12px; border-radius: 10px; border: 1px solid var(--line-strong); background: rgba(8, 13, 28, 0.7); color: var(--ink-soft); font: inherit; font-family: var(--mono); font-size: 12px; cursor: pointer; }
+.dxd-more:hover { color: var(--ink); border-color: rgba(127, 216, 255, 0.45); }
+.dxd-more:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.dxd-more[hidden] { display: none; }
+@media (max-width: 760px) {
+  .dxd-item { grid-template-columns: 44px minmax(0, 1fr); grid-template-areas: "day top" "rx peak"; row-gap: 3px; }
+  .dxd-day { grid-area: day; }
+  .dxd-top { grid-area: top; }
+  .dxd-rx { grid-area: rx; text-align: left; font-size: 11px; }
+  .dxd-peak { grid-area: peak; text-align: right; font-size: 11px; }
+}

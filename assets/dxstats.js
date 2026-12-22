@@ -16,11 +16,14 @@
     list: document.getElementById('dxs-list'),
     heat: document.getElementById('dxs-heat'),
     foot: document.getElementById('dxs-foot'),
+    daily: document.getElementById('dxd-list'),
+    more: document.getElementById('dxd-more'),
     tToday: document.getElementById('dxs-tab-today'),
     tAll: document.getElementById('dxs-tab-all')
   };
 
-  var state = { data: null, tab: 'today' };
+  var state = { data: null, tab: 'today', dailyOpen: false };
+  var DAILY_DAYS = 7;
   var REG = ['dxs.r0', 'dxs.r1', 'dxs.r2', 'dxs.r3', 'dxs.r4', 'dxs.r5'];
   var DARK = [14, 26, 36], MID = [16, 86, 100], CYAN = [56, 232, 255];
 
@@ -203,6 +206,57 @@
     el.foot.textContent = bits.join(' · ');
   }
 
+  /* 일별 전파 기록 — 최신 7일, 나머지는 '더 보기' 토글 */
+  function paintDaily(d) {
+    if (!el.daily) return;
+    var list = (d && d.daily) || [];
+    if (!list.length) {
+      el.daily.innerHTML = '<li class="dxd-empty">' + esc(t('dxs.dailyNone')) + '</li>';
+      if (el.more) el.more.hidden = true;
+      return;
+    }
+    var show = state.dailyOpen ? list.length : Math.min(list.length, DAILY_DAYS);
+    var h = '';
+    for (var i = 0; i < show; i++) {
+      var r = list[i] || {};
+      var day = String(r.day || '');
+      var md = day.length === 10 ? day.slice(5) : day;
+      var flag = ctryFlag(r.top_country);
+      var top = r.top_call ? (esc(r.top_call) + ' · ' +
+        (flag ? '<span class="dxd-flag" aria-hidden="true">' + flag + '</span> ' : '') +
+        esc(ctryName(r.top_country)) + ' · ' + num(r.top_km) + ' km') : '—';
+      var rx, rxTip;
+      if (r.day_rx == null) {
+        rx = t('dxs.dailyRxCum').replace('{n}', num(r.total_rx)).replace('{c}', r.countries || 0);
+        rxTip = '';
+      } else {
+        rx = t('dxs.dailyRxInc').replace('{n}', num(r.day_rx)).replace('{c}', r.countries || 0);
+        rxTip = t('dxs.dailyCumTip').replace('{n}', num(r.total_rx));
+      }
+      var pi = Number(r.peak_region), ph = Number(r.peak_hour);
+      var peak = (pi >= 0 && pi <= 5 && ph >= 0) ?
+        ('<span class="dxd-rg dxs-rg' + pi + '">' + esc(t(REG[pi])) + '</span> ' +
+          '<span class="dxd-hh">' + esc(t('dxs.dailyHour').replace('{h}', pad2(ph))) + '</span>') : '—';
+      h += '<li class="dxd-item">' +
+        '<span class="dxd-day">' + esc(md) + '</span>' +
+        '<span class="dxd-top">' + top + '</span>' +
+        '<span class="dxd-rx"' + (rxTip ? ' title="' + esc(rxTip) + '"' : '') + '>' + esc(rx) + '</span>' +
+        '<span class="dxd-peak">' + peak + '</span>' +
+        '</li>';
+    }
+    el.daily.innerHTML = h;
+    if (el.more) {
+      if (list.length > DAILY_DAYS) {
+        el.more.hidden = false;
+        el.more.textContent = state.dailyOpen ? t('dxs.dailyLess')
+          : t('dxs.dailyMore').replace('{n}', list.length - DAILY_DAYS);
+        el.more.setAttribute('aria-expanded', state.dailyOpen ? 'true' : 'false');
+      } else {
+        el.more.hidden = true;
+      }
+    }
+  }
+
   function render() {
     paintTabs();
     var d = state.data;
@@ -212,11 +266,13 @@
       if (el.list) el.list.innerHTML = '<li class="dxs-empty">' + esc(t('dxs.empty')) + '</li>';
       if (el.heat) el.heat.innerHTML = '';
       if (el.foot) el.foot.textContent = '';
+      paintDaily(d);
       return;
     }
     paintList(d);
     paintHeat(d);
     paintFoot(d);
+    paintDaily(d);
   }
 
   function load() {
@@ -246,6 +302,12 @@
         if (state.data) paintList(state.data);
       });
     });
+    if (el.more) {
+      el.more.addEventListener('click', function () {
+        state.dailyOpen = !state.dailyOpen;
+        if (state.data) paintDaily(state.data);
+      });
+    }
   }
 
   wire();
