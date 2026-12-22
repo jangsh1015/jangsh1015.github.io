@@ -756,7 +756,7 @@
           + qslTag
           + '</span>';
         html += '<tr>'
-          + '<td class="log-t"><span class="log-date">' + (k ? k.md : '–') + '</span> '
+          + '<td class="log-t"><span class="log-date">' + (k ? k.key.replace(/-/g, '.') : '–') + '</span> '
           + '<span class="log-time">' + (k ? k.hm : '') + '</span></td>'
           + '<td class="log-c"><span class="log-callrow"><b class="mono">' + q.call + '</b>' + qslBtn + '</span>' + drawerBtn
           + tags

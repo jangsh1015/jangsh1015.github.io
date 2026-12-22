@@ -64,6 +64,32 @@
     'sol.src': 'hamqsl.com · {t} 갱신',
     'sol.srcNoaa': 'NOAA SWPC · {t} 기준 · 밴드 상태는 SFI·K로 계산',
 
+    'dxs.h3': '📡 DX 보드 — 최장거리 수신 Top 5 · 시간대별 전파 열림',
+    'dxs.sub': '춘천 PM37uu에서 실제로 들은 40m 전파를 데스크탑 DX 보드가 집계합니다. 15분마다 자동으로 갱신됩니다.',
+    'dxs.topH': '최장거리 수신 Top 5',
+    'dxs.tabsAria': '최장거리 수신 기준',
+    'dxs.today': '오늘',
+    'dxs.all': '누적',
+    'dxs.heatH': '시간대별 전파 열림 (KST)',
+    'dxs.heatSub': '2시간 단위 · 누적 수신 건수',
+    'dxs.heatAria': '시간대별 전파 열림 히트맵',
+    'dxs.loading': '불러오는 중…',
+    'dxs.error': '지금은 DX 보드 기록을 불러오지 못했습니다.',
+    'dxs.empty': '아직 집계된 기록이 없습니다.',
+    'dxs.todayNone': '오늘은 아직 기록이 없습니다.',
+    'dxs.allNone': '누적 기록이 없습니다.',
+    'dxs.updated': '갱신 {t}',
+    'dxs.footRx': '누적 수신 {n}건',
+    'dxs.footC': '{c}개국',
+    'dxs.footLast': '마지막 디코드 {t}',
+    'dxs.cellTip': '{r} · {h}시 · {n}건',
+    'dxs.r0': '일본',
+    'dxs.r1': '중국·대만',
+    'dxs.r2': '호주권',
+    'dxs.r3': '북미',
+    'dxs.r4': '유럽·러시아',
+    'dxs.r5': '기타',
+
     'qsl.note.chuncheon': '춘천 · 나와 같은 그리드'
   };
 

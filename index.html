@@ -50,7 +50,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=112">
+<link rel="stylesheet" href="assets/style.css?v=113">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
@@ -244,6 +244,38 @@
         </div>
 
         <p class="wmap-foot" id="wmap-foot"></p>
+      </section>
+
+      <section class="glass dxs" id="dxstats" aria-labelledby="dxs-h">
+        <div class="dxs-head">
+          <div class="dxs-headtxt">
+            <h3 class="dxs-h" id="dxs-h" data-i18n="dxs.h3">📡 DX 보드 — 최장거리 수신 Top 5 · 시간대별 전파 열림</h3>
+            <p class="dxs-sub" data-i18n="dxs.sub">춘천 PM37uu에서 실제로 들은 40m 전파를 데스크탑 DX 보드가 집계합니다. 15분마다 자동으로 갱신됩니다.</p>
+          </div>
+          <p class="dxs-upd" id="dxs-upd"></p>
+        </div>
+
+        <div class="dxs-body">
+          <div class="dxs-top">
+            <div class="dxs-tabrow">
+              <h4 class="dxs-h4" data-i18n="dxs.topH">최장거리 수신 Top 5</h4>
+              <div class="dxs-tabs" role="tablist" aria-label="최장거리 수신 기준" data-i18n-aria="dxs.tabsAria">
+                <button class="dxs-tab is-on" type="button" id="dxs-tab-today" data-tab="today" role="tab" aria-selected="true" aria-controls="dxs-list" data-i18n="dxs.today">오늘</button>
+                <button class="dxs-tab" type="button" id="dxs-tab-all" data-tab="all" role="tab" aria-selected="false" aria-controls="dxs-list" data-i18n="dxs.all">누적</button>
+              </div>
+            </div>
+            <ol class="dxs-list" id="dxs-list" role="tabpanel" aria-labelledby="dxs-tab-today"></ol>
+          </div>
+          <div class="dxs-heatwrap">
+            <div class="dxs-heathead">
+              <h4 class="dxs-h4" data-i18n="dxs.heatH">시간대별 전파 열림 (KST)</h4>
+              <span class="dxs-heatsub" data-i18n="dxs.heatSub">2시간 단위 · 누적 수신 건수</span>
+            </div>
+            <div class="dxs-heat" id="dxs-heat" role="table" aria-label="시간대별 전파 열림 히트맵" data-i18n-aria="dxs.heatAria"></div>
+          </div>
+        </div>
+
+        <p class="dxs-foot" id="dxs-foot"></p>
       </section>
 
       <section class="glass log-dir" id="log-dir" aria-labelledby="log-dir-h">
@@ -2810,16 +2842,17 @@
   }
 })();
 </script>
-<script src="assets/i18n-en.js?v=150"></script>
-<script src="assets/i18n-ja.js?v=150"></script>
-<script src="assets/i18n-zh.js?v=150"></script>
-<script src="assets/i18n-ru.js?v=150"></script>
+<script src="assets/i18n-en.js?v=151"></script>
+<script src="assets/i18n-ja.js?v=151"></script>
+<script src="assets/i18n-zh.js?v=151"></script>
+<script src="assets/i18n-ru.js?v=151"></script>
 <script src="assets/i18n.js?v=16"></script>
 <script src="assets/qrz-confirmed.js?v=qrz1222"></script>
-<script src="assets/logbook.js?v=qsl1217c"></script>
+<script src="assets/logbook.js?v=log1222"></script>
 <script src="assets/qsl-cards.js?v=6"></script>
 <script src="assets/qth-gallery.js?v=1"></script>
 <script src="assets/heardmap.js?v=wm3"></script>
+<script src="assets/dxstats.js?v=dx1"></script>
 <script src="assets/solar.js?v=2"></script>
 <script src="assets/cockpit.js?v=8"></script>
 <script src="assets/bgm.js?v=11"></script>

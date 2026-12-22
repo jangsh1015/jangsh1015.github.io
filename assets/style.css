@@ -4838,7 +4838,8 @@ html[lang="zh"] body { word-break: normal; }
   .log-stat { padding: 14px 15px 12px; }
   .log-stat-label { font-size: 10px; letter-spacing: 0.08em; }
   .log-card { padding: 12px 10px 12px; }
-  .log-table th, .log-table td { padding: 9px 7px; }
+  .log-table th, .log-table td { padding: 9px 5px; }
+  .log-t { font-size: 10.5px; letter-spacing: -0.03em; }
   .log-table th:nth-child(5), .log-table td:nth-child(5) { display: none; }
   .log-table th:nth-child(6), .log-table td:nth-child(6) { display: none; }
   .log-pwr-m { display: block; margin-top: 3px; font-size: 10.5px; }
@@ -7140,4 +7141,207 @@ html[data-view="qslbox"] #qslbox { display: block; }
   .qslbox-count { display: none; }
   .qsl-teaser { padding: 12px 14px; }
   .qsl-teaser-text { font-size: 12.5px; }
+}
+
+/* ── DX 보드 (최장거리 수신 Top 5 · 시간대별 전파 열림) ─────────── */
+
+.dxs {
+  margin-top: 18px;
+  padding: clamp(16px, 3vw, 26px);
+}
+.dxs-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+.dxs-h {
+  margin: 0;
+  font-size: clamp(17px, 2.4vw, 21px);
+  letter-spacing: -0.01em;
+}
+.dxs-sub {
+  margin: 6px 0 0;
+  max-width: 46em;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-dim);
+}
+.dxs-upd {
+  margin: 0;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(8, 13, 28, 0.7);
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.01em;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.dxs-upd:empty { display: none; }
+.dxs-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-top: 16px;
+  align-items: start;
+}
+.dxs-h4 {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+}
+.dxs-tabrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+  margin-bottom: 8px;
+}
+.dxs-tabs {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: rgba(8, 13, 28, 0.7);
+}
+.dxs-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--ink-dim);
+  font: inherit;
+  font-family: var(--mono);
+  font-size: 12px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.dxs-tab:hover { color: var(--ink); }
+.dxs-tab.is-on {
+  background: rgba(127, 216, 255, 0.18);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px rgba(127, 216, 255, 0.45);
+}
+.dxs-tab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+.dxs-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+.dxs-item {
+  display: grid;
+  grid-template-columns: 24px minmax(64px, 0.9fr) minmax(92px, 1.25fr) 44px 86px 56px 86px;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border: 1px solid rgba(120, 190, 255, 0.12);
+  border-radius: 11px;
+  background: rgba(9, 14, 27, 0.6);
+  color: var(--ink-soft);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.dxs-rk { text-align: center; color: var(--cyan); font-weight: 700; }
+.dxs-call { color: var(--ink); font-weight: 700; letter-spacing: 0.01em; }
+.dxs-ctry { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dxs-grid { color: var(--ink-dim); }
+.dxs-km { text-align: right; color: var(--ink); }
+.dxs-snr { text-align: right; color: var(--ink-dim); }
+.dxs-t { text-align: right; color: var(--ink-dim); white-space: nowrap; }
+.dxs-item:nth-child(1) { border-color: rgba(127, 216, 255, 0.34); }
+.dxs-empty {
+  padding: 10px 12px;
+  border: 1px dashed rgba(120, 190, 255, 0.18);
+  border-radius: 11px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-dim);
+  list-style: none;
+}
+
+.dxs-heathead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin-bottom: 8px;
+}
+.dxs-heatsub { font-family: var(--mono); font-size: 11px; color: var(--ink-dim); }
+.dxs-heat { display: grid; gap: 4px; font-family: var(--mono); }
+.dxs-hrow {
+  display: grid;
+  grid-template-columns: 92px repeat(12, minmax(0, 1fr));
+  gap: 3px;
+  align-items: center;
+}
+.dxs-hrow.is-hd span {
+  text-align: center;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  color: var(--ink-dim);
+}
+.dxs-hlab {
+  font-size: 11.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--ink-soft);
+}
+.dxs-rg0 { color: #58a6ff; }
+.dxs-rg1 { color: #f0a500; }
+.dxs-rg2 { color: #3fb950; }
+.dxs-rg3 { color: #38e8ff; }
+.dxs-rg4 { color: #a78bfa; }
+.dxs-rg5 { color: #8b949e; }
+.dxs-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 25px;
+  padding: 2px 0;
+  border-radius: 4px;
+  background: rgba(14, 26, 36, 0.92);
+  color: var(--ink-soft);
+  font-size: 10.5px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.dxs-cell.is-zero { color: transparent; }
+.dxs-cell.is-hot { color: #04121a; font-weight: 700; }
+
+.dxs-foot {
+  margin: 12px 0 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--ink-dim);
+}
+
+@media (max-width: 760px) {
+  .dxs-item {
+    grid-template-columns: 22px minmax(52px, 0.9fr) minmax(64px, 1.2fr) auto;
+    grid-template-areas:
+      "rk call ctry km"
+      "rk grid grid snr";
+    row-gap: 3px;
+  }
+  .dxs-rk { grid-area: rk; align-self: start; }
+  .dxs-call { grid-area: call; }
+  .dxs-ctry { grid-area: ctry; }
+  .dxs-km { grid-area: km; }
+  .dxs-grid { grid-area: grid; font-size: 11px; }
+  .dxs-snr { grid-area: snr; }
+  .dxs-t { display: none; }
+  .dxs-hrow { grid-template-columns: 56px repeat(12, minmax(0, 1fr)); gap: 1px; }
+  .dxs-hlab { font-size: 10.5px; }
+  .dxs-cell { min-height: 22px; font-size: 8px; letter-spacing: -0.05em; border-radius: 3px; }
+  .dxs-hrow.is-hd span { font-size: 9.5px; }
 }
