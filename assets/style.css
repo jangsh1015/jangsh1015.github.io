@@ -4932,6 +4932,10 @@ html[lang="zh"] body { word-break: normal; }
   .nav-live { height: 28px; padding: 0 9px 0 8px; gap: 5px; font-size: 10.5px; }
   .nav-live-dot { width: 6px; height: 6px; }
 }
+@media (max-width: 360px) {
+  .nav-live { padding: 0 8px 0 7px; font-size: 10px; letter-spacing: -0.02em; }
+  .nav-live-dot { width: 5px; height: 5px; }
+}
 
 /* ── 셸 ──────────────────────────────────────────────────── */
 .ck-shell { display: block; }
