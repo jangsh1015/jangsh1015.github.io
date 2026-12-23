@@ -872,7 +872,7 @@
   'qslwall.c.kr': 'South Korea',
   'qslwall.note.chuncheon': 'Chuncheon · the same grid square as me',
   'ck.qsl': 'Received QSL',
-  'ck.qslSub': 'eQSL · 120 cards',
+  'ck.qslSub': 'eQSL · 130 cards',
   'qslbox.h2': 'Received QSL cards',
   'qslbox.thanks': 'These are the QSL cards that amateur radio (HAM) operators and shortwave listeners (SWL) around the world have kindly sent to DS2YTO through eQSL. My sincere thanks to everyone who sent a card along with a warm signal, even from the far side of the Earth. As of {date}, I go through the cards that have arrived on eQSL and move ten of them here each day. If your card has not appeared yet, please bear with me a little — it will be up soon. 73!',
   'qslbox.issue': 'If you would like more cards, enter your own callsign at the QSL counter in <strong>“01 Logbook”</strong> — you can take a few more, one for each Chuncheon background (the Soyang River, Daeryongsan in snow, or the shack).',
@@ -885,7 +885,7 @@
   'qslbox.f.ru': 'Russia',
   'qslbox.f.etc': 'Others',
   'qslbox.count': 'Tap a card to see it larger',
-  'qslbox.gridAria': '120 received QSL cards',
+  'qslbox.gridAria': '130 received QSL cards',
   'log.qslTeaser': 'The QSL cards I receive through eQSL have a room of their own under “02 Received QSL”, and I am adding more of them, the pretty ones first.',
   'log.qslTeaserBtn': 'See the received QSL cards',
 
