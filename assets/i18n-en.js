@@ -5,6 +5,7 @@
   'a11y.skip': 'Skip to content',
   'brand': 'DS2YTO',
   'lang.aria': 'Choose language',
+  'live.obs': 'LIVE · 40m Band Monitor',
   'bgm.play': 'Play background music',
   'bgm.pause': 'Pause background music',
   'bgm.title': 'Background music',

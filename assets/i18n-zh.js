@@ -5,6 +5,7 @@
   'a11y.skip': '跳到正文',
   'brand': 'DS2YTO',
   'lang.aria': '选择语言',
+  'live.obs': 'LIVE · 40m 传播监测站',
   'bgm.play': '播放背景音乐',
   'bgm.pause': '关闭背景音乐',
   'bgm.title': '背景音乐',

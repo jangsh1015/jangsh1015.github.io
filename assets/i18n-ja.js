@@ -5,6 +5,7 @@
   'a11y.skip': '本文へスキップ',
   'brand': 'DS2YTO',
   'lang.aria': '言語を選ぶ',
+  'live.obs': 'LIVE · 40m 電波観測所',
   'bgm.play': 'BGM を再生',
   'bgm.pause': 'BGM を停止',
   'bgm.title': 'BGM',

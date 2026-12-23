@@ -4889,6 +4889,50 @@ html[lang="zh"] body { word-break: normal; }
   box-shadow: 0 0 6px rgba(110, 240, 168, 0.85);
 }
 
+/* 헤더 LIVE 배지 — 24시간 40m 전파 관측소(YouTube) 링크 */
+.nav-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 86, 86, 0.42);
+  background: rgba(255, 70, 70, 0.09);
+  color: #ffd9d9;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  flex: none;
+  transition: color 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.25s;
+}
+.nav-live:hover {
+  color: #fff;
+  background: rgba(255, 70, 70, 0.17);
+  border-color: rgba(255, 100, 100, 0.72);
+  box-shadow: 0 0 16px rgba(255, 70, 70, 0.24);
+}
+.nav-live:focus-visible { outline: 2px solid #ff6b6b; outline-offset: 2px; }
+.nav-live-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: #ff4d4d;
+  box-shadow: 0 0 8px rgba(255, 77, 77, 0.9);
+  animation: navLivePulse 1.8s ease-in-out infinite;
+}
+@keyframes navLivePulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 4px rgba(255, 77, 77, 0.7); }
+  50% { opacity: 0.45; box-shadow: 0 0 11px rgba(255, 77, 77, 1); }
+}
+@media (max-width: 520px) {
+  .nav-live { height: 28px; padding: 0 9px 0 8px; gap: 5px; font-size: 10.5px; }
+  .nav-live-dot { width: 6px; height: 6px; }
+}
+
 /* ── 셸 ──────────────────────────────────────────────────── */
 .ck-shell { display: block; }
 .ck-side { position: relative; }
@@ -5451,6 +5495,7 @@ html.ck-modal-open { overflow: hidden; }
 /* 인쇄·모션 최소화 */
 @media (prefers-reduced-motion: reduce) {
   .ck-live { animation: none; }
+  .nav-live-dot { animation: none; }
   .ck-btn { transition: none; }
   .ck-btn::after, .ck-btn.is-on .ck-btn-led { animation: none; }
   .km-room-eq i { animation: none; transform: scaleY(0.55); }
