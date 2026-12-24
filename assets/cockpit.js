@@ -1,7 +1,9 @@
 /* ── 조종석(cockpit) 화면 전환 ──────────────────────────────────────
    · 한 화면 홈(계기판)에서 실물 버튼을 누르면 그 장만 열린다.
    · 남은 장은 넷 — 교신 일지(#logbook), 받은 QSL 카드(#qslbox),
-     구역 정복(#areas), CW 수신(#cwlog). 교신 일지 안에 전파 지도(#wmap)와 춘천 QTH(#qth-wall)가 있다.
+     구역 정복(#areas), CW 수신(#cwlog). 교신 일지 맨 위에는 24시간 유튜브
+     생방을 담은 라이브 관측소(#live-station)가 있고, #live-station으로 바로 올 수도 있다.
+     교신 일지 안에 전파 지도(#wmap)와 춘천 QTH(#qth-wall)가 있다.
    · 폭 901px 이상(PC)에서는 왼쪽 조종석 + 오른쪽 교신 일지의 2단 대시보드로
      자동 전환되고, 처음 들어오면 교신 일지가 오른쪽에 떠 있다.
    ────────────────────────────────────────────────────────────────── */
@@ -10,6 +12,7 @@
   var MQ = window.matchMedia('(min-width: 901px)');
   var ROUTES = {
     '': 'home', top: 'home', home: 'home',
+    'live-station': 'live',
     logbook: 'logbook',
     qslbox: 'qslbox',
     areas: 'areas',
@@ -17,6 +20,7 @@
   };
   var TITLES = {
     home: 'COCKPIT',
+    live: 'LIVE · 40m FT8',
     logbook: '01 · LOGBOOK',
     qslbox: '02 · RECEIVED QSL',
     areas: '03 · ZONES',
@@ -67,8 +71,11 @@
     }
     if (changed) {
       // 지금 보이는 장의 등장 효과(reveal)를 확실히 켠다
-      var sec = document.getElementById(v);
-      if (sec) {
+      // (교신 일지 맨 위에는 라이브 관측소(#live-station)가 함께 떠 있다)
+      var ids = (v === 'logbook' || v === 'live') ? [v, 'live-station'] : [v];
+      for (var s = 0; s < ids.length; s++) {
+        var sec = document.getElementById(ids[s]);
+        if (!sec) continue;
         var rev = sec.querySelectorAll('.reveal');
         for (var j = 0; j < rev.length; j++) rev[j].classList.add('in');
       }

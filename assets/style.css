@@ -7991,3 +7991,97 @@ html[data-view="cwlog"] #cwlog { display: block; }
   .cw-x { flex-basis: 100%; order: 6; margin-top: 2px; }
   .cw-swl { order: 5; margin-left: auto; }
 }
+
+/* ── LIVE · 40m FT8 전파 관측소 (24시간 유튜브 생방) ─────────────────
+   첫 화면(조종석) 옆 맨 위에 놓는 16:9 다크 글래스 카드. 교신 일지(01) 맨
+   앞에 함께 보이고, #live-station 해시로 단독으로도 열린다. 고정 채널
+   주소(embed/live_stream?channel=)라 재부팅으로 방송 ID가 바뀌어도 늘
+   지금 켜져 있는 생방이 연결된다. */
+html[data-view="logbook"] #live-station,
+html[data-view="live"] #live-station { display: block; }
+
+#live-station.section { padding-top: 24px; padding-bottom: 30px; }
+.live-st-head { max-width: none; margin-bottom: clamp(14px, 2vw, 20px); }
+.live-st-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: #ffc2c2;
+  letter-spacing: 0.18em;
+  text-transform: none;
+}
+.live-st-head h2 { font-size: clamp(22px, 2.7vw, 34px); letter-spacing: -0.03em; }
+.live-st-desc { margin-top: 10px; max-width: 64em; font-size: 14.5px; line-height: 1.75; }
+
+.live-st-card {
+  padding: clamp(8px, 1.2vw, 14px);
+  border-radius: 20px;
+  border-color: rgba(127, 216, 255, 0.18);
+  background:
+    linear-gradient(180deg, rgba(127, 216, 255, 0.06), rgba(255, 255, 255, 0.015) 44%, rgba(0, 0, 0, 0.2)),
+    rgba(6, 10, 20, 0.62);
+}
+.live-st-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 13px;
+  border: 1px solid rgba(127, 216, 255, 0.16);
+  background: #04060d;
+  box-shadow: 0 14px 34px rgba(2, 5, 14, 0.55);
+}
+.live-st-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  background: #04060d;
+}
+.live-st-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 11px 4px 1px;
+}
+.live-st-meta {
+  margin: 0;
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--ink-dim);
+}
+.live-st-yt {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 15px 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(127, 216, 255, 0.38);
+  background: rgba(127, 216, 255, 0.09);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--cyan);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s, background 0.2s, border-color 0.2s, box-shadow 0.25s;
+}
+.live-st-yt:hover {
+  color: #fff;
+  background: rgba(127, 216, 255, 0.18);
+  border-color: rgba(127, 216, 255, 0.7);
+  box-shadow: 0 0 16px rgba(127, 216, 255, 0.22);
+}
+.live-st-yt:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.live-st-yt-arrow { font-size: 12px; line-height: 1; }
+@media (max-width: 900px) {
+  #live-station.section { padding-top: 18px; padding-bottom: 22px; }
+  .live-st-desc { font-size: 13px; line-height: 1.7; }
+  .live-st-foot { padding-top: 9px; }
+  .live-st-yt { padding: 7px 12px; font-size: 12px; }
+}

@@ -51,7 +51,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=121">
+<link rel="stylesheet" href="assets/style.css?v=122">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
@@ -208,6 +208,34 @@
         <span class="ck-view-name mono" id="ck-view-name">COCKPIT</span>
         <span class="ck-viewbar-led" aria-hidden="true"></span>
       </div>
+
+  <section class="section" id="live-station" aria-labelledby="live-station-h">
+    <div class="wrap">
+      <header class="sec-head live-st-head">
+        <p class="eyebrow live-st-eyebrow"><span class="nav-live-dot" aria-hidden="true"></span>LIVE — 40m FT8 · 24H</p>
+        <h2 id="live-station-h" data-i18n="live.h2">DS2YTO 40m FT8 전파 관측소 &amp; 조용한 음악</h2>
+        <p class="sec-desc live-st-desc" data-i18n="live.desc">춘천(PM37)에서 24시간 송출 중입니다. 실시간 태평양 전파 지도와 수신 현황, 태양·전리층 지수(SFI · Kp), 잔잔한 카페 음악을 한 화면에 담았습니다.</p>
+      </header>
+
+      <div class="glass live-st-card">
+        <div class="live-st-frame">
+          <iframe src="https://www.youtube.com/embed/live_stream?channel=UCEEMdTrMrVgYAjh49pbytFw"
+                  title="DS2YTO 40m FT8 전파 관측소 — 실시간 24시간 방송"
+                  aria-label="DS2YTO 40m FT8 전파 관측소 — 실시간 24시간 방송" data-i18n-aria="live.frameAria"
+                  loading="lazy" allowfullscreen
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <div class="live-st-foot">
+          <p class="live-st-meta mono">DS2YTO · PM37 · 24H LIVE</p>
+          <a class="live-st-yt" href="https://www.youtube.com/watch?v=Ee6n8AtJp5o" target="_blank" rel="noopener noreferrer">
+            <span data-i18n="live.watch">YouTube에서 크게 보기</span>
+            <span class="live-st-yt-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <section class="section" id="logbook">
     <div class="wrap">
@@ -3413,10 +3441,10 @@
   }
 })();
 </script>
-<script src="assets/i18n-en.js?v=163"></script>
-<script src="assets/i18n-ja.js?v=163"></script>
-<script src="assets/i18n-zh.js?v=163"></script>
-<script src="assets/i18n-ru.js?v=163"></script>
+<script src="assets/i18n-en.js?v=164"></script>
+<script src="assets/i18n-ja.js?v=164"></script>
+<script src="assets/i18n-zh.js?v=164"></script>
+<script src="assets/i18n-ru.js?v=164"></script>
 <script src="assets/i18n.js?v=17"></script>
 <script src="assets/qrz-confirmed.js?v=qrz1224pm"></script>
 <script src="assets/logbook.js?v=log1222"></script>
@@ -3427,7 +3455,7 @@
 <script src="assets/heardmap.js?v=wm3"></script>
 <script src="assets/dxstats.js?v=dx2"></script>
 <script src="assets/solar.js?v=2"></script>
-<script src="assets/cockpit.js?v=10"></script>
+<script src="assets/cockpit.js?v=11"></script>
 <script src="assets/bgm.js?v=11"></script>
 </body>
 </html>
