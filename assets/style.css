@@ -4924,6 +4924,24 @@ html[lang="zh"] body { word-break: normal; }
   box-shadow: 0 0 8px rgba(255, 77, 77, 0.9);
   animation: navLivePulse 1.8s ease-in-out infinite;
 }
+/* 그레이라인 밖(휴식) — 파란 배지, 흰 글씨·흰 점, 깜빡임 없음 */
+.nav-live.is-off {
+  border-color: rgba(147, 197, 253, 0.62);
+  background: linear-gradient(135deg, #1a5fb4 0%, #2563eb 100%);
+  color: #ffffff;
+}
+.nav-live.is-off:hover {
+  color: #ffffff;
+  background: #2563eb;
+  border-color: rgba(191, 219, 254, 0.9);
+  box-shadow: 0 0 16px rgba(37, 99, 235, 0.42);
+}
+.nav-live.is-off:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+.nav-live.is-off .nav-live-dot {
+  background: #ffffff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+  animation: none;
+}
 @keyframes navLivePulse {
   0%, 100% { opacity: 1; box-shadow: 0 0 4px rgba(255, 77, 77, 0.7); }
   50% { opacity: 0.45; box-shadow: 0 0 11px rgba(255, 77, 77, 1); }

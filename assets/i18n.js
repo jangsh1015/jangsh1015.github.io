@@ -42,6 +42,7 @@
     'vstats.recent': '최근 7일',
     'vstats.hits': '{date} · {n}회',
     'vstats.dlToday': '오늘 +{n}',
+    'live.off': '휴식 중 · 다음 {t}',
     'wm.live': '🟢 {band} 수신 중 · {n}개국 청취',
     'wm.rest': '💤 무전기 휴식 중',
     'wm.restLast': '마지막 수신 {t}',
