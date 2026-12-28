@@ -8010,11 +8010,13 @@ html[data-view="cwlog"] #cwlog { display: block; }
   .cw-swl { order: 5; margin-left: auto; }
 }
 
-/* ── LIVE · 40m FT8 전파 관측소 (24시간 유튜브 생방) ─────────────────
+/* ── LIVE · 40m FT8 그레이라인 방송 (유튜브 생방 + 휴식 안내 카드) ──
    첫 화면(조종석) 옆 맨 위에 놓는 16:9 다크 글래스 카드. 교신 일지(01) 맨
    앞에 함께 보이고, #live-station 해시로 단독으로도 열린다. 고정 채널
    주소(embed/live_stream?channel=)라 재부팅으로 방송 ID가 바뀌어도 늘
-   지금 켜져 있는 생방이 연결된다. */
+   지금 켜져 있는 생방이 연결된다.
+   방송 중(data-state="live")이면 iframe만, 그레이라인 휴식 중(data-state="off")이면
+   iframe을 숨기고 그 자리를 그레이라인 안내 카드(.live-off)가 채운다. */
 html[data-view="logbook"] #live-station,
 html[data-view="live"] #live-station { display: block; }
 
@@ -8029,6 +8031,14 @@ html[data-view="live"] #live-station { display: block; }
   letter-spacing: 0.18em;
   text-transform: none;
 }
+/* 휴식 중 — 아이브로우 점도 파란 점, 깜빡임 없음 */
+#live-station[data-state="off"] .live-st-eyebrow { color: #b9d4ff; }
+#live-station[data-state="off"] .live-st-eyebrow .nav-live-dot {
+  background: #93c5fd;
+  box-shadow: 0 0 0 2px rgba(147, 197, 253, 0.25);
+  animation: none;
+}
+#live-station[data-state="off"] .live-st-yt { display: none; }
 .live-st-head h2 { font-size: clamp(22px, 2.7vw, 34px); letter-spacing: -0.03em; }
 .live-st-desc { margin-top: 10px; max-width: 64em; font-size: 14.5px; line-height: 1.75; }
 
@@ -8097,9 +8107,225 @@ html[data-view="live"] #live-station { display: block; }
 }
 .live-st-yt:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 .live-st-yt-arrow { font-size: 12px; line-height: 1; }
+
+/* ── 그레이라인 휴식 안내 카드 (.live-off) — 영상 칸을 통째로 채운다 ──
+   다크 네이비 밤하늘 + 아래쪽 푸른 여명 + 지평선 그레이라인. 별은 점 장식. */
+.live-st-frame[data-state="live"] .live-off { display: none; }
+.live-st-frame[data-state="off"] iframe { display: none; }
+.live-off {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(12px, 2.2vw, 32px);
+  text-align: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(85% 58% at 50% 108%, rgba(72, 140, 255, 0.5) 0%, rgba(34, 78, 178, 0.26) 42%, rgba(12, 24, 58, 0) 74%),
+    radial-gradient(120% 110% at 50% -10%, #0e2150 0%, #081433 46%, #040914 100%);
+}
+.live-off::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1.3px 1.3px at 9% 24%, rgba(214, 232, 255, 0.6) 50%, transparent 51%),
+    radial-gradient(1px 1px at 21% 14%, rgba(214, 232, 255, 0.42) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 33% 30%, rgba(214, 232, 255, 0.34) 50%, transparent 51%),
+    radial-gradient(1.2px 1.2px at 58% 12%, rgba(214, 232, 255, 0.5) 50%, transparent 51%),
+    radial-gradient(1px 1px at 71% 26%, rgba(214, 232, 255, 0.4) 50%, transparent 51%),
+    radial-gradient(1.4px 1.4px at 86% 16%, rgba(214, 232, 255, 0.48) 50%, transparent 51%),
+    radial-gradient(1px 1px at 94% 36%, rgba(214, 232, 255, 0.32) 50%, transparent 51%),
+    radial-gradient(1px 1px at 5% 44%, rgba(214, 232, 255, 0.3) 50%, transparent 51%),
+    radial-gradient(1.1px 1.1px at 44% 6%, rgba(214, 232, 255, 0.36) 50%, transparent 51%),
+    radial-gradient(1px 1px at 78% 48%, rgba(214, 232, 255, 0.24) 50%, transparent 51%);
+  opacity: 0.85;
+}
+/* 지평선의 그레이라인 — 왼쪽 푸른 밤, 오른쪽 따뜻한 여명 */
+.live-off::after {
+  content: "";
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  bottom: 12%;
+  height: 1px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(127, 216, 255, 0) 0%, rgba(127, 216, 255, 0.6) 26%, rgba(186, 226, 255, 0.72) 50%, rgba(255, 190, 126, 0.6) 74%, rgba(255, 190, 126, 0) 100%);
+  box-shadow: 0 0 22px 2px rgba(127, 216, 255, 0.26), 0 0 70px 14px rgba(37, 99, 235, 0.2);
+  opacity: 0.8;
+}
+.live-off-in {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+}
+.live-off-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  height: 30px;
+  padding: 0 14px 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(147, 197, 253, 0.62);
+  background: linear-gradient(135deg, #1a5fb4 0%, #2563eb 100%);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.live-off-dot {
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.35);
+}
+.live-off-next {
+  margin: clamp(8px, 1.6vw, 18px) 0 0;
+  max-width: 100%;
+  font-size: clamp(20px, 2.9vw, 38px);
+  font-weight: 800;
+  line-height: 1.28;
+  letter-spacing: -0.03em;
+  color: #f4f8ff;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.live-off-time {
+  font-family: var(--mono);
+  font-size: 1.08em;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #9bd9ff;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 22px rgba(127, 216, 255, 0.35);
+}
+.live-off-kind {
+  font-size: 0.56em;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #a6bce4;
+  white-space: nowrap;
+}
+.live-off-rule {
+  margin: clamp(6px, 0.9vw, 11px) 0 0;
+  font-size: clamp(11.5px, 1.12vw, 14.5px);
+  line-height: 1.6;
+  color: #b9c8e8;
+  word-break: keep-all;
+}
+.live-off-wins {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 8px;
+  margin: clamp(8px, 1.2vw, 15px) 0 0;
+  font-size: clamp(10.5px, 1vw, 13px);
+  line-height: 1;
+  color: #c9d7f4;
+}
+.live-off-day {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(127, 216, 255, 0.34);
+  background: rgba(127, 216, 255, 0.12);
+  color: #a9dcff;
+  font-size: 0.86em;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.live-off-win {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1px solid rgba(148, 180, 255, 0.22);
+  background: rgba(10, 26, 62, 0.62);
+  white-space: nowrap;
+}
+.live-off-k { font-weight: 700; color: #8cc4ff; }
+.live-off-win b {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 0.94em;
+  letter-spacing: -0.01em;
+  color: #eef4ff;
+  font-variant-numeric: tabular-nums;
+}
+.live-off-kst {
+  font-family: var(--mono);
+  font-size: 0.84em;
+  letter-spacing: 0.1em;
+  color: #8ea6cf;
+}
+.live-off-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: clamp(10px, 1.6vw, 19px);
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(191, 219, 254, 0.6);
+  background: linear-gradient(135deg, #1d4ed8 0%, #3b82f6 100%);
+  color: #fff;
+  font-size: clamp(12px, 1.1vw, 14px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  box-shadow: 0 10px 26px rgba(29, 78, 216, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.18s, box-shadow 0.2s, background 0.2s, border-color 0.2s;
+}
+.live-off-btn:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #2563eb 0%, #60a5fa 100%);
+  border-color: rgba(219, 234, 254, 0.9);
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.live-off-btn:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+.live-off-btn-arrow { font-size: 12px; line-height: 1; }
+
 @media (max-width: 900px) {
   #live-station.section { padding-top: 18px; padding-bottom: 22px; }
   .live-st-desc { font-size: 13px; line-height: 1.7; }
   .live-st-foot { padding-top: 9px; }
   .live-st-yt { padding: 7px 12px; font-size: 12px; }
+}
+/* 작은 화면 — 휴식 카드는 16:9에 갇히지 않고 내용 높이에 맞춘다 */
+@media (max-width: 640px) {
+  .live-st-frame[data-state="off"] { aspect-ratio: auto; min-height: 252px; }
+  .live-off { padding: 18px 14px; }
+  .live-off-badge { height: 26px; padding: 0 11px 0 10px; gap: 6px; font-size: 11px; }
+  .live-off-dot { width: 6px; height: 6px; }
+  .live-off-next { margin-top: 10px; font-size: 20px; }
+  .live-off-rule { margin-top: 6px; font-size: 11px; line-height: 1.55; }
+  .live-off-wins { margin-top: 9px; gap: 5px 6px; font-size: 10.5px; }
+  .live-off-day, .live-off-win { height: 22px; padding: 0 8px; }
+  .live-off-btn { margin-top: 11px; padding: 9px 16px; font-size: 12px; }
+  .live-off::after { bottom: 4%; opacity: 0.55; }
+}
+@media (max-width: 360px) {
+  .live-off-next { font-size: 18px; }
+  .live-off-rule { font-size: 10.5px; }
+  .live-off-wins { font-size: 10px; }
 }

@@ -1,8 +1,11 @@
-/* ── 헤더 LIVE 배지 — 춘천 그레이라인 자동 전환 ────────────────────────
+/* ── 헤더 LIVE 배지 + 라이브 칸 전환 — 춘천 그레이라인 자동 ─────────────
    · 춘천(37.86°N, 127.74°E) 기준, 일출 −1시간 ~ 일출 +1시간과
      일몰 −1시간 ~ 일몰 +1시간, 두 구간 안이면 빨간 ● LIVE 그대로.
-   · 두 구간 밖(휴식)이면 파란 배지(.is-off)로 바꾸고 다음 시작 시각
-     (HH:MM, KST)을 보여 준다. 링크는 기존 YouTube 라이브 그대로.
+   · 두 구간 밖(휴식)이면
+       1) 헤더 배지를 파란 배지(.is-off)로 바꾸고 다음 시작 시각(HH:MM, KST)을 보여 준다.
+       2) #live-station 큰 영상 칸은 YouTube iframe(오프라인 오류 화면)을 숨기고
+          그레이라인 휴식 안내 카드(#live-off)로 채운다 — 다음 방송 시각·일출/일몰
+          두 구간·지난 방송 보기 버튼. 방송 시간이 되면 카드를 숨기고 iframe을 켠다.
    · 일출·일몰은 NOAA/USNO 식(태양 고도 −0.833°)을 브라우저 안에서
      직접 계산한다 — 외부 API 없음. 30초마다 다시 계산한다.
    ───────────────────────────────────────────────────────────────────── */
@@ -101,25 +104,91 @@
   function tr(key) {
     if (window.Lang5 && typeof window.Lang5.t === 'function') {
       var v = window.Lang5.t(key);
-      if (v && v !== key) return v;
+      if (v != null && v !== key) return v;
     }
     return FALLBACK[key] || key;
   }
 
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  /* 그레이라인 구간 시각 — 한국어는 '오전/오후 06:45 ~ 08:45', 그 밖은 '06:45–08:45' */
+  function fmtWindow(startMs, endMs) {
+    var a = hhmmKst(startMs), b = hhmmKst(endMs);
+    var h = new Date(startMs + KST_MS).getUTCHours();
+    var ap = h < 12 ? tr('live.off.am') : tr('live.off.pm');
+    if (ap === 'live.off.am' || ap === 'live.off.pm') ap = '';
+    return tr('live.off.win')
+      .replace('{ap}', ap)
+      .replace('{a}', a)
+      .replace('{b}', b)
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+
+  /* 큰 영상 칸(#live-st-frame) — LIVE면 유튜브 iframe, 휴식이면 안내 카드 */
+  function renderStage(state, nowMs) {
+    var frame = document.getElementById('live-st-frame');
+    if (!frame) return;
+    var live = !!state.live;
+    frame.setAttribute('data-state', live ? 'live' : 'off');
+
+    var sec = document.getElementById('live-station');
+    if (sec) sec.setAttribute('data-state', live ? 'live' : 'off');
+
+    var iframe = frame.querySelector('iframe');
+    if (iframe) {
+      var src = iframe.getAttribute('data-src');
+      if (live) {
+        if (src && iframe.getAttribute('src') !== src) iframe.setAttribute('src', src);
+      } else if (iframe.hasAttribute('src')) {
+        iframe.removeAttribute('src');
+      }
+    }
+
+    var overlay = document.getElementById('live-off');
+    if (overlay) overlay.setAttribute('aria-hidden', live ? 'true' : 'false');
+    if (live) return;
+
+    /* 안내 카드 내용 — 다음 방송 시각·종류와 그날의 일출·일몰 두 구간 */
+    var nextDay = sunTimesForKstDay(state.nextStart, 0);
+    var sP = kstParts(state.nextStart), nP = kstParts(nowMs);
+    var sameDay = (sP.y === nP.y && sP.m === nP.m && sP.d === nP.d);
+    var dayEl = document.getElementById('live-off-day');
+    if (dayEl) dayEl.textContent = sameDay ? tr('live.off.today') : tr('live.off.tomorrow');
+
+    var kindKey = state.window === 'sunset' ? 'live.off.kindSunset' : 'live.off.kindSunrise';
+    var nextEl = document.getElementById('live-off-next');
+    if (nextEl) {
+      nextEl.innerHTML = esc(tr('live.off.next'))
+        .replace('{t}', '<b class="live-off-time">' + hhmmKst(state.nextStart) + '</b>')
+        .replace('{kind}', '<span class="live-off-kind">' + esc(tr(kindKey)) + '</span>');
+    }
+
+    var srEl = document.getElementById('live-off-win-sr');
+    if (srEl) srEl.textContent = fmtWindow(nextDay.sunrise - MARGIN_MS, nextDay.sunrise + MARGIN_MS);
+    var ssEl = document.getElementById('live-off-win-ss');
+    if (ssEl) ssEl.textContent = fmtWindow(nextDay.sunset - MARGIN_MS, nextDay.sunset + MARGIN_MS);
+  }
+
   function renderAt(nowMs) {
+    if (typeof nowMs !== 'number') nowMs = Date.now();
     var state = stateAt(nowMs);
     var link = document.getElementById('nav-live');
     var label = document.getElementById('nav-live-label');
-    if (!link || !label) return state;
-    if (state.live) {
-      link.classList.remove('is-off');
-      link.setAttribute('data-state', 'live');
-      label.textContent = tr('live.obs');
-    } else {
-      link.classList.add('is-off');
-      link.setAttribute('data-state', 'off');
-      label.textContent = tr('live.off').replace('{t}', hhmmKst(state.nextStart));
+    if (link && label) {
+      if (state.live) {
+        link.classList.remove('is-off');
+        link.setAttribute('data-state', 'live');
+        label.textContent = tr('live.obs');
+      } else {
+        link.classList.add('is-off');
+        link.setAttribute('data-state', 'off');
+        label.textContent = tr('live.off').replace('{t}', hhmmKst(state.nextStart));
+      }
     }
+    renderStage(state, nowMs);
     return state;
   }
 

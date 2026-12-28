@@ -20,7 +20,7 @@
   };
   var TITLES = {
     home: 'COCKPIT',
-    live: 'LIVE · 40m FT8',
+    live: 'GRAYLINE · 40m FT8',
     logbook: '01 · LOGBOOK',
     qslbox: '02 · RECEIVED QSL',
     areas: '03 · ZONES',
