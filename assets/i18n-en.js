@@ -1018,21 +1018,5 @@
   "cw.swlN": "pending",
   "cw.swlDry": "dry run",
   "cw.swlAria": "SWL card status",
-  "cw.koNone": "No notes",
-
-  /* 생방 아래 노래 링크 모음 */
-  'music.toggle': 'Satellite still far away~~~ Bored of waiting? Tap here and music comes out..',
-  'music.lead': 'Tap any song and it opens on YouTube in a new window. Nothing plays by itself, and only public videos are linked.',
-  'music.g1': 'Today’s songs · <span class="mono">ten tracks</span>',
-  'music.g2': 'Kim Jong Hwan · The Reason I Exist <span class="mono">1 — 8</span>',
-  'music.g3': 'Songs found along the way',
-  'music.km': 'Open my Kakao Music room',
-  'music.panelAria': 'List of favourite song links',
-  'music.x1h': 'Shin Seong-woo <span class="mono">이연 · 異緣</span> <span class="song-artist">music video</span>',
-  'music.x2h': 'KCM <span class="mono">이연 · 異緣</span> <span class="song-artist">official audio</span>',
-  'music.x3h': 'Choi Sung-soo <span class="mono">공항의 이별 · Goodbye at the Airport</span> <span class="song-artist">video</span>',
-  'music.x4h': 'Choi Sung-soo <span class="mono">공항의 이별 · Goodbye at the Airport</span> <span class="song-artist">official audio</span>',
-  'music.x5h': 'Chopin Étude Op. 10 No. 3 <span class="mono">이별의 곡 · Tristesse</span> <span class="song-artist">Yunchan Lim, piano (official)</span>',
-  'music.x6h': 'Chopin Étude Op. 10 No. 3 <span class="mono">이별의 곡 · Tristesse</span> <span class="song-artist">Rousseau, piano</span>',
-  'music.x7h': 'Chopin Étude Op. 10 No. 3 <span class="mono">이별의 곡 · Tristesse</span> <span class="song-artist">Yunchan Lim · JTBC live broadcast</span>'
+  "cw.koNone": "No notes"
 };
