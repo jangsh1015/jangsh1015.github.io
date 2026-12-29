@@ -1017,5 +1017,21 @@
   "cw.swlN": "ожидает",
   "cw.swlDry": "тест",
   "cw.swlAria": "Состояние карты SWL",
-  "cw.koNone": "Без пояснения"
+  "cw.koNone": "Без пояснения",
+
+  /* 생방 아래 노래 링크 모음 */
+  'music.toggle': 'Спутник всё не идёт~~~ Скучно ждать? Нажмите сюда — зазвучит музыка..',
+  'music.lead': 'Нажмите на песню — она откроется на YouTube в новом окне. Автоматического воспроизведения нет, только ссылки на открытые видео.',
+  'music.g1': 'Песни дня · <span class="mono">десять</span>',
+  'music.g2': 'Ким Джон Хван · Причина существования <span class="mono">1 — 8</span>',
+  'music.g3': 'Песни, найденные тогда',
+  'music.km': 'Открыть мою музыкальную комнату Kakao Music',
+  'music.panelAria': 'Список ссылок на любимые песни',
+  'music.x1h': 'Син Сон У <span class="mono">이연 · 異緣</span> <span class="song-artist">клип</span>',
+  'music.x2h': 'KCM <span class="mono">이연 · 異緣</span> <span class="song-artist">аудио</span>',
+  'music.x3h': 'Чхве Сон Су <span class="mono">공항의 이별 · Прощание в аэропорту</span> <span class="song-artist">видео</span>',
+  'music.x4h': 'Чхве Сон Су <span class="mono">공항의 이별 · Прощание в аэропорту</span> <span class="song-artist">официальное аудио</span>',
+  'music.x5h': 'Шопен, этюд Op. 10 No. 3 <span class="mono">이별의 곡 · Tristesse</span> <span class="song-artist">Юнчан Лим, фортепиано (официально)</span>',
+  'music.x6h': 'Шопен, этюд Op. 10 No. 3 <span class="mono">이별의 곡 · Tristesse</span> <span class="song-artist">Rousseau, фортепиано</span>',
+  'music.x7h': 'Шопен, этюд Op. 10 No. 3 <span class="mono">이별의 곡 · Tristesse</span> <span class="song-artist">Юнчан Лим · эфир JTBC</span>'
 };

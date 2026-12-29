@@ -8329,3 +8329,192 @@ html[data-view="live"] #live-station { display: block; }
   .live-off-rule { font-size: 10.5px; }
   .live-off-wins { font-size: 10px; }
 }
+
+/* ── 생방 아래 노래 링크 모음 (.music-dock) ───────────────────
+   "위성이 빨리와~~~" 버튼 하나로 펼치는 좋아하는 노래 목록.
+   자동재생·음원 업로드 없이 유튜브 공개 영상으로 새 창 연결만 한다. */
+.music-dock { margin-top: 14px; }
+
+.music-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 0;
+  padding: 13px 18px;
+  border: 1px solid rgba(255, 217, 160, 0.32);
+  border-radius: 16px;
+  background:
+    linear-gradient(135deg, rgba(255, 217, 160, 0.10), rgba(185, 168, 255, 0.07) 54%, rgba(6, 10, 20, 0.5)),
+    rgba(8, 12, 24, 0.55);
+  color: var(--ink);
+  font: inherit;
+  font-size: clamp(14px, 1.6vw, 16px);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.45;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.25s, background 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.music-toggle:hover {
+  border-color: rgba(255, 217, 160, 0.62);
+  box-shadow: 0 0 22px rgba(255, 217, 160, 0.12);
+}
+.music-toggle:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.music-toggle-note {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(255, 217, 160, 0.13);
+  color: var(--gold);
+  font-size: 17px;
+  line-height: 1;
+}
+.music-toggle-text { flex: 1 1 auto; min-width: 0; }
+.music-toggle-arrow {
+  flex: none;
+  color: var(--gold);
+  font-size: 13px;
+  line-height: 1;
+  transition: transform 0.2s;
+}
+.music-toggle.is-open .music-toggle-arrow { transform: rotate(180deg); }
+
+.music-panel {
+  margin-top: 12px;
+  padding: clamp(15px, 2vw, 22px);
+  border: 1px solid rgba(255, 217, 160, 0.16);
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(255, 217, 160, 0.045), rgba(255, 255, 255, 0.012) 38%, rgba(0, 0, 0, 0.18)),
+    rgba(6, 10, 20, 0.62);
+  box-shadow: 0 18px 44px rgba(2, 5, 14, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+  backdrop-filter: blur(12px) saturate(125%);
+}
+.music-panel[hidden] { display: none; }
+
+.music-lead {
+  margin: 0 0 15px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--ink-dim);
+}
+
+.music-group + .music-group { margin-top: 18px; }
+.music-gh {
+  margin: 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--gold);
+}
+.music-gh .mono { font-size: 0.82em; letter-spacing: 0.08em; color: var(--ink-soft); }
+
+.music-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(228px, 1fr));
+  gap: 8px;
+  margin: 11px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.music-grid li { display: block; margin: 0; }
+
+.music-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 100%;
+  min-height: 52px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.035);
+  color: var(--ink);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.music-card:hover {
+  background: rgba(127, 216, 255, 0.09);
+  border-color: rgba(127, 216, 255, 0.42);
+  transform: translateY(-1px);
+}
+.music-card:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+.music-card-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 217, 160, 0.11);
+  color: var(--gold);
+  font-size: 9.5px;
+  line-height: 1;
+  padding-left: 2px;
+}
+.music-card:hover .music-card-play { background: rgba(127, 216, 255, 0.18); color: var(--cyan); }
+.music-card-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.music-card-title .mono {
+  font-size: 0.84em;
+  font-weight: 600;
+  color: var(--cyan);
+  letter-spacing: 0.01em;
+}
+.music-card-title .song-artist {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--ink-dim);
+}
+.music-card-out { flex: none; font-size: 12px; line-height: 1; color: var(--ink-dim); }
+.music-card:hover .music-card-out { color: var(--cyan); }
+
+.music-foot { margin: 16px 0 0; padding-top: 13px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+.music-km {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border: 1px solid rgba(255, 217, 160, 0.34);
+  border-radius: 999px;
+  background: rgba(255, 217, 160, 0.07);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--gold);
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.music-km:hover { background: rgba(255, 217, 160, 0.16); border-color: rgba(255, 217, 160, 0.7); color: #fff; }
+.music-km:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  .music-dock { margin-top: 10px; }
+  .music-toggle { gap: 10px; padding: 11px 13px; border-radius: 14px; }
+  .music-toggle-note { flex-basis: 30px; width: 30px; height: 30px; font-size: 15px; }
+  .music-panel { padding: 14px 12px; border-radius: 16px; }
+  .music-grid { grid-template-columns: 1fr; gap: 7px; }
+  .music-card { padding: 9px 11px; min-height: 48px; }
+  .music-card-title { font-size: 13px; }
+  .music-card-title .song-artist { font-size: 10.5px; }
+}

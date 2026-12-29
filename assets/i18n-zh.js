@@ -1017,5 +1017,21 @@
   "cw.swlN": "待发",
   "cw.swlDry": "试运行",
   "cw.swlAria": "SWL 卡片状态",
-  "cw.koNone": "无解读"
+  "cw.koNone": "无解读",
+
+  /* 생방 아래 노래 링크 모음 */
+  'music.toggle': '卫星怎么还不来~~~ 等得无聊就点这里，音乐就出来啦..',
+  'music.lead': '点击歌曲会在新窗口打开 YouTube。不会自动播放，只链接公开视频。',
+  'music.g1': '今日之歌 · <span class="mono">十首</span>',
+  'music.g2': '金钟焕 · 存在的理由 <span class="mono">1 — 8</span>',
+  'music.g3': '那时找过的歌',
+  'music.km': '打开我的 Kakao Music 音乐房',
+  'music.panelAria': '喜爱的歌曲链接列表',
+  'music.x1h': '申成宇 <span class="mono">이연 · 異緣</span> <span class="song-artist">音乐视频</span>',
+  'music.x2h': 'KCM <span class="mono">이연 · 異緣</span> <span class="song-artist">音源</span>',
+  'music.x3h': '崔成秀 <span class="mono">공항의 이별 · 机场的离别</span> <span class="song-artist">视频</span>',
+  'music.x4h': '崔成秀 <span class="mono">공항의 이별 · 机场的离别</span> <span class="song-artist">官方音源</span>',
+  'music.x5h': '肖邦练习曲 Op. 10 No. 3 <span class="mono">이별의 곡 · 离别曲</span> <span class="song-artist">林允灿 钢琴（官方）</span>',
+  'music.x6h': '肖邦练习曲 Op. 10 No. 3 <span class="mono">이별의 곡 · 离别曲</span> <span class="song-artist">Rousseau 钢琴</span>',
+  'music.x7h': '肖邦练习曲 Op. 10 No. 3 <span class="mono">이별의 곡 · 离别曲</span> <span class="song-artist">林允灿 · JTBC 直播</span>'
 };

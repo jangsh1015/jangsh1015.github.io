@@ -1018,5 +1018,21 @@
   "cw.swlN": "未送信",
   "cw.swlDry": "テスト",
   "cw.swlAria": "SWL カードの状態",
-  "cw.koNone": "解説なし"
+  "cw.koNone": "解説なし",
+
+  /* 생방 아래 노래 링크 모음 */
+  'music.toggle': '衛星がなかなか来ない~~~ 待つのに飽きたら押してね、音楽が出ます..',
+  'music.lead': '曲を押すと YouTube が新しいウィンドウで開きます。自動再生はなく、公開動画へのリンクだけを置いています。',
+  'music.g1': '今日の歌 · <span class="mono">10曲</span>',
+  'music.g2': 'キム・ジョンファン · 存在の理由 <span class="mono">1 — 8</span>',
+  'music.g3': 'あのとき探した曲',
+  'music.km': 'Kakaoミュージックのマイミュージックルームを開く',
+  'music.panelAria': 'お気に入りの曲リンク一覧',
+  'music.x1h': 'シン・ソンウ <span class="mono">이연 · 異緣</span> <span class="song-artist">ミュージックビデオ</span>',
+  'music.x2h': 'KCM <span class="mono">이연 · 異緣</span> <span class="song-artist">音源</span>',
+  'music.x3h': 'チェ・ソンス <span class="mono">공항의 이별 · 空港の別れ</span> <span class="song-artist">映像</span>',
+  'music.x4h': 'チェ・ソンス <span class="mono">공항의 이별 · 空港の別れ</span> <span class="song-artist">公式音源</span>',
+  'music.x5h': 'ショパン エチュード Op. 10 No. 3 <span class="mono">이별의 곡 · 別れの曲</span> <span class="song-artist">ユンチャン・リム ピアノ（公式）</span>',
+  'music.x6h': 'ショパン エチュード Op. 10 No. 3 <span class="mono">이별의 곡 · 別れの曲</span> <span class="song-artist">Rousseau ピアノ</span>',
+  'music.x7h': 'ショパン エチュード Op. 10 No. 3 <span class="mono">이별의 곡 · 別れの曲</span> <span class="song-artist">ユンチャン・リム · JTBC 放送</span>'
 };
