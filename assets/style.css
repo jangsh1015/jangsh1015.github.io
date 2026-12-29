@@ -4954,6 +4954,15 @@ html[lang="zh"] body { word-break: normal; }
   .nav-live { padding: 0 8px 0 7px; font-size: 10px; letter-spacing: -0.02em; }
   .nav-live-dot { width: 5px; height: 5px; }
 }
+/* 좁은 폰에서는 배지를 '● LIVE · 24H'만 남겨 헤더가 한 줄로 슬림하게 —
+   긴 '40m FT8 · 위성 TOP 5'는 라이브 칸 제목에서 보여 준다.
+   live-badge.js가 textContent를 다시 써도 ::before라 유지되고,
+   화면 낭독기에는 원래 문장이 그대로 읽힌다. */
+@media (max-width: 480px) {
+  .nav-live-label { font-size: 0; letter-spacing: 0; }
+  .nav-live-label::before { content: 'LIVE · 24H'; font-size: 10.5px; letter-spacing: 0.01em; }
+  html[lang="ru"] .nav-live-label::before { content: 'LIVE · 24Ч'; }
+}
 
 /* ── 셸 ──────────────────────────────────────────────────── */
 .ck-shell { display: block; }
@@ -5414,20 +5423,25 @@ html.ck-modal-open { overflow: hidden; }
   color: var(--ink-soft);
 }
 
-/* ── 작은 화면 (아이폰 · 세로) — 첫 화면이 스크롤 없이 ─────── */
+/* ── 작은 화면 (아이폰 · 세로) — 첫 화면이 화면에 꽉 차게 ───────
+   내용이 화면보다 길면 위를 잘라 내지 않는다(원형 배지가 헤더에 가리던 문제).
+   헤더(고정) 높이 + 여유 + 안전 영역만큼 위를 띄우고, 남는 만큼은 자연스럽게 스크롤. */
 @media (max-width: 900px) {
-  html[data-view="home"] { overflow: hidden; }
+  /* 첫 화면이 화면보다 길면 페이지가 자연스럽게 스크롤된다(예전 overflow:hidden은 위를 잘라 냈다).
+     html에 overflow를 주면 sticky 헤더가 붙지 않으므로 비워 둔다. */
   html[data-view="home"] .ck-main,
   html[data-view="home"] .footer,
   html[data-view="home"] .to-top { display: none; }
   html:not([data-view="home"]) .ck-side { display: none; }
   .ck-side {
-    height: calc(100dvh - var(--navh));
-    overflow: hidden;
+    height: auto;
+    min-height: calc(100dvh - var(--navh));
+    overflow: visible;
   }
   .ck-side-inner {
-    height: 100%;
-    padding: 10px 14px calc(8px + env(safe-area-inset-bottom));
+    height: auto;
+    min-height: calc(100dvh - var(--navh));
+    padding: calc(18px + env(safe-area-inset-top, 0px)) 14px calc(14px + env(safe-area-inset-bottom, 0px));
     gap: 9px;
   }
   .ck-id-photo { width: 54px; height: 54px; }
@@ -5482,7 +5496,7 @@ html.ck-modal-open { overflow: hidden; }
       linear-gradient(180deg, rgba(12, 17, 30, 0.92) 0%, rgba(6, 9, 17, 0.72) 60%, rgba(5, 7, 13, 0.5) 100%);
     box-shadow: inset -1px 0 0 rgba(0, 0, 0, 0.35);
   }
-  .ck-side-inner { padding: 22px 20px 20px; gap: 14px; min-height: 100%; }
+  .ck-side-inner { padding: 26px 20px 20px; gap: 14px; min-height: 100%; }
   .ck-id-photo { width: 66px; height: 66px; }
   .ck-id-mark { width: 76px; height: 76px; }
   .ck-id-name { font-size: 21px; }
@@ -6570,7 +6584,8 @@ html.qsl-open { overflow: hidden; }
   /* 키 하나가 한 줄 전체 — 조종석 전체를 세로 가운데에 둔다 */
   .ck-grid { grid-template-rows: 118px; }
   html[data-view="home"] .ck-panel { flex: 0 0 auto; }
-  html[data-view="home"] .ck-side-inner { justify-content: center; }
+  /* 화면에 다 들어가면 가운데, 모자라면 위에서부터(safe) — 위쪽이 잘리지 않는다 */
+  html[data-view="home"] .ck-side-inner { justify-content: flex-start; justify-content: safe center; }
   html[data-view="home"] .ck-qrz { display: none; }
 }
 @media (max-width: 520px) {
