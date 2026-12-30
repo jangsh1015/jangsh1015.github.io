@@ -51,7 +51,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=129">
+<link rel="stylesheet" href="assets/style.css?v=130">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
@@ -209,7 +209,7 @@
         <span class="ck-viewbar-led" aria-hidden="true"></span>
       </div>
 
-  <section class="section" id="live-station" aria-labelledby="live-station-h">
+  <section class="section" id="live-station" data-state="off" aria-labelledby="live-station-h">
     <div class="wrap">
       <header class="sec-head live-st-head">
         <p class="eyebrow live-st-eyebrow"><span class="nav-live-dot" aria-hidden="true"></span><span data-i18n="live.eyebrow">매일 07:00–08:00 · 17:00–18:00 KST — 40m FT8 · 위성 TOP 5</span></p>
@@ -228,12 +228,12 @@
           <div class="live-off" id="live-off">
             <div class="live-off-in">
               <p class="live-off-badge"><span class="live-off-dot" aria-hidden="true"></span><span data-i18n="live.off.badge">휴식 중</span></p>
-              <p class="live-off-next" id="live-off-next">다음 방송 <b class="live-off-time">06:45</b> <span class="live-off-kind">(일출 그레이라인)</span></p>
-              <p class="live-off-rule" data-i18n="live.off.rule">매일 춘천(PM37) 일출·일몰 앞뒤 1시간 자동 방송</p>
+              <p class="live-off-next" id="live-off-next">다음 방송 <b class="live-off-time">07:00</b> <span class="live-off-kind">(아침)</span></p>
+              <p class="live-off-rule" data-i18n="live.off.rule">매일 07:00~08:00 · 17:00~18:00 (KST) 방송</p>
               <p class="live-off-wins">
                 <span class="live-off-day" id="live-off-day">내일</span>
-                <span class="live-off-win"><span class="live-off-k" data-i18n="live.off.sunrise">일출</span><b id="live-off-win-sr">오전 06:45 ~ 08:45</b></span>
-                <span class="live-off-win"><span class="live-off-k" data-i18n="live.off.sunset">일몰</span><b id="live-off-win-ss">오후 16:18 ~ 18:18</b></span>
+                <span class="live-off-win" id="live-off-win-am"><span class="live-off-k" data-i18n="live.off.morning">아침</span><b>07:00 ~ 08:00</b></span>
+                <span class="live-off-win" id="live-off-win-pm"><span class="live-off-k" data-i18n="live.off.evening">저녁</span><b>17:00 ~ 18:00</b></span>
                 <span class="live-off-kst">KST</span>
               </p>
               <a class="live-off-btn" href="https://www.youtube.com/watch?v=fBn-415elqM" target="_blank" rel="noopener noreferrer">
@@ -4198,12 +4198,12 @@
   }
 })();
 </script>
-<script src="assets/i18n-en.js?v=177"></script>
-<script src="assets/i18n-ja.js?v=177"></script>
-<script src="assets/i18n-zh.js?v=177"></script>
-<script src="assets/i18n-ru.js?v=177"></script>
-<script src="assets/i18n.js?v=20"></script>
-<script src="assets/live-badge.js?v=4"></script>
+<script src="assets/i18n-en.js?v=178"></script>
+<script src="assets/i18n-ja.js?v=178"></script>
+<script src="assets/i18n-zh.js?v=178"></script>
+<script src="assets/i18n-ru.js?v=178"></script>
+<script src="assets/i18n.js?v=21"></script>
+<script src="assets/live-badge.js?v=5"></script>
 <script src="assets/qrz-confirmed.js?v=qrz1230"></script>
 <script src="assets/logbook.js?v=log1222"></script>
 <script src="assets/qsl-cards.js?v=15"></script>

@@ -1,56 +1,32 @@
-/* ── 헤더 LIVE 배지 + 라이브 칸 전환 — 매일 07:00~08:00 · 17:00~18:00 (KST) 방송 (2026-12-30) ──
-   · 2026-12-30부터 매일 07:00~08:00, 17:00~18:00(KST) 두 시간대에만 정각 방송한다.
-   · 헤더 배지는 항상 빨간 ● LIVE 상태이고,
-     #live-station 영상 칸은 항상 YouTube iframe(현재 라이브 영상)을 켠다.
-   · (과거 그레이라인 일출·일몰 계산 도우미는 호환용으로 남겨 둔다 — 화면에는 쓰지 않는다)
+/* ── 헤더 LIVE 배지 + 라이브 칸 전환 — 매일 07:00~08:00 · 17:00~18:00 (KST) 방송 ──
+   · 매일 한국 시간 07:00~08:00, 17:00~18:00 두 시간대에만 정각 방송한다.
+   · 방송 시간대 안이면 헤더 배지는 빨간 ● LIVE, #live-station 영상 칸은
+     YouTube iframe(현재 라이브 영상)을 켠다.
+   · 시간대 밖(휴식)이면
+       1) 헤더 배지를 파란 배지(.is-off)로 바꾸고 다음 방송 시각(HH:MM, KST)을 보여 준다.
+       2) #live-station 큰 영상 칸은 YouTube iframe(지난 방송)을 내리고
+          휴식 안내 카드(#live-off)로 채운다 — 다음 방송 시각·두 방송 시간대·
+          지난 방송 보기 버튼. 방송 시간이 되면 카드를 숨기고 iframe을 켠다.
+   · 시각은 모두 한국 시간(KST = UTC+9) 기준이며, 30초마다 다시 계산한다.
    ───────────────────────────────────────────────────────────────────── */
 (function () {
-  var LAT = 37.8588, LNG = 127.7353;
   var KST_MS = 9 * 3600 * 1000;
-  var MARGIN_MS = 60 * 60 * 1000;
-  var TICK_MS = 60000;
-  var RAD = Math.PI / 180;
-  var J1970 = 2440588, J2000 = 2451545;
+  var HOUR_MS = 3600 * 1000;
+  var TICK_MS = 30000;
+  /* 매일 방송 시간대 (KST) — 시작 시각 포함, 끝 시각 미포함 */
+  var WINDOWS = [
+    { kind: 'morning', startH: 7, endH: 8 },
+    { kind: 'evening', startH: 17, endH: 18 }
+  ];
   var FALLBACK = {
     'live.obs': 'LIVE · 07–08 · 17–18 KST · 40m FT8 · 위성 TOP 5',
-    'live.off': 'LIVE · 07–08 · 17–18 KST'
+    'live.off': '휴식 중 · 다음 {t}',
+    'live.off.next': '다음 방송 {t} ({kind})',
+    'live.off.kindMorning': '아침',
+    'live.off.kindEvening': '저녁',
+    'live.off.today': '오늘',
+    'live.off.tomorrow': '내일'
   };
-
-  function toJulian(ms) { return ms / 86400000 - 0.5 + J1970; }
-  function fromJulian(j) { return (j + 0.5 - J1970) * 86400000; }
-
-  /* 한 날의 정오(춘천 기준 낮 12시 무렵)를 넣으면 그날의 일출·일몰(ms) — 호환용 */
-  function sunTimes(noonKstMs) {
-    var lw = RAD * -LNG;
-    var phi = RAD * LAT;
-    var d = toJulian(noonKstMs) - J2000;
-    var n = Math.round(d - 0.0009 - lw / (2 * Math.PI));
-    var ds = 0.0009 + lw / (2 * Math.PI) + n;
-    var M = RAD * (357.5291 + 0.98560028 * ds);
-    var C = RAD * (1.9148 * Math.sin(M) + 0.02 * Math.sin(2 * M) + 0.0003 * Math.sin(3 * M));
-    var L = M + C + RAD * 102.9372 + Math.PI;
-    var dec = Math.asin(Math.sin(RAD * 23.4397) * Math.sin(L));
-    var Jnoon = J2000 + ds + 0.0053 * Math.sin(M) - 0.0069 * Math.sin(2 * L);
-    var cosW = (Math.sin(-0.833 * RAD) - Math.sin(phi) * Math.sin(dec)) /
-               (Math.cos(phi) * Math.cos(dec));
-    if (cosW > 1) cosW = 1; else if (cosW < -1) cosW = -1;
-    var w = Math.acos(cosW);
-    var a = 0.0009 + (w + lw) / (2 * Math.PI) + n;
-    var Jset = J2000 + a + 0.0053 * Math.sin(M) - 0.0069 * Math.sin(2 * L);
-    var Jrise = Jnoon - (Jset - Jnoon);
-    return { sunrise: fromJulian(Jrise), sunset: fromJulian(Jset), noon: fromJulian(Jnoon) };
-  }
-
-  function kstParts(ms) {
-    var k = new Date(ms + KST_MS);
-    return { y: k.getUTCFullYear(), m: k.getUTCMonth(), d: k.getUTCDate() };
-  }
-
-  function sunTimesForKstDay(ms, offset) {
-    var p = kstParts(ms);
-    var noonKstMs = Date.UTC(p.y, p.m, p.d + (offset || 0), 3, 0, 0);
-    return sunTimes(noonKstMs);
-  }
 
   function hhmmKst(ms) {
     var k = new Date(ms + KST_MS);
@@ -58,10 +34,46 @@
     return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
   }
 
-  /* 하루 두 번 정각 방송 — 배지·영상 칸은 live 상태 유지 (2026-12-30 문구만 갱신) */
+  function kstParts(ms) {
+    var k = new Date(ms + KST_MS);
+    return { y: k.getUTCFullYear(), m: k.getUTCMonth(), d: k.getUTCDate() };
+  }
+
+  /* KST 기준 그날 0시의 epoch ms */
+  function kstDayStart(ms) {
+    var p = kstParts(ms);
+    return Date.UTC(p.y, p.m, p.d) - KST_MS;
+  }
+
+  /* 지금이 두 방송 시간대 안이면 live, 밖이면 다음 방송 시각 */
   function stateAt(nowMs) {
     if (typeof nowMs !== 'number') nowMs = Date.now();
-    return { live: true, now: nowMs, window: '24h', always: true, nextStart: nowMs };
+    var day0 = kstDayStart(nowMs);
+    var i, w, start, end;
+    for (i = 0; i < WINDOWS.length; i++) {
+      w = WINDOWS[i];
+      start = day0 + w.startH * HOUR_MS;
+      end = day0 + w.endH * HOUR_MS;
+      if (nowMs >= start && nowMs < end) {
+        return {
+          live: true, now: nowMs,
+          window: w.kind,
+          windowStart: start, windowEnd: end,
+          nextStart: start
+        };
+      }
+    }
+    for (i = 0; i < WINDOWS.length; i++) {
+      w = WINDOWS[i];
+      start = day0 + w.startH * HOUR_MS;
+      if (start > nowMs) {
+        return { live: false, now: nowMs, window: w.kind, nextStart: start };
+      }
+    }
+    return {
+      live: false, now: nowMs, window: WINDOWS[0].kind,
+      nextStart: day0 + 24 * HOUR_MS + WINDOWS[0].startH * HOUR_MS
+    };
   }
 
   function tr(key) {
@@ -72,20 +84,52 @@
     return FALLBACK[key] || key;
   }
 
-  /* 큰 영상 칸(#live-st-frame) — 항상 유튜브 iframe, 휴식 안내 카드는 숨김 */
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  /* 큰 영상 칸(#live-st-frame) — LIVE면 유튜브 iframe, 휴식이면 안내 카드 */
   function renderStage(state, nowMs) {
     var frame = document.getElementById('live-st-frame');
     if (!frame) return;
-    frame.setAttribute('data-state', 'live');
+    var live = !!state.live;
+    frame.setAttribute('data-state', live ? 'live' : 'off');
+
     var sec = document.getElementById('live-station');
-    if (sec) sec.setAttribute('data-state', 'live');
+    if (sec) sec.setAttribute('data-state', live ? 'live' : 'off');
+
     var iframe = frame.querySelector('iframe');
     if (iframe) {
       var src = iframe.getAttribute('data-src');
-      if (src && iframe.getAttribute('src') !== src) iframe.setAttribute('src', src);
+      if (live) {
+        if (src && iframe.getAttribute('src') !== src) iframe.setAttribute('src', src);
+      } else if (iframe.hasAttribute('src')) {
+        iframe.removeAttribute('src');
+      }
     }
+
     var overlay = document.getElementById('live-off');
-    if (overlay) overlay.setAttribute('aria-hidden', 'true');
+    if (overlay) overlay.setAttribute('aria-hidden', live ? 'true' : 'false');
+    if (live) return;
+
+    /* 안내 카드 내용 — 다음 방송 시각·종류, 오늘/내일, 다음 시간대 강조 */
+    var sP = kstParts(state.nextStart), nP = kstParts(nowMs);
+    var sameDay = (sP.y === nP.y && sP.m === nP.m && sP.d === nP.d);
+    var dayEl = document.getElementById('live-off-day');
+    if (dayEl) dayEl.textContent = sameDay ? tr('live.off.today') : tr('live.off.tomorrow');
+
+    var kindKey = state.window === 'evening' ? 'live.off.kindEvening' : 'live.off.kindMorning';
+    var nextEl = document.getElementById('live-off-next');
+    if (nextEl) {
+      nextEl.innerHTML = esc(tr('live.off.next'))
+        .replace('{t}', '<b class="live-off-time">' + hhmmKst(state.nextStart) + '</b>')
+        .replace('{kind}', '<span class="live-off-kind">' + esc(tr(kindKey)) + '</span>');
+    }
+
+    var winAm = document.getElementById('live-off-win-am');
+    var winPm = document.getElementById('live-off-win-pm');
+    if (winAm) winAm.classList.toggle('is-next', state.window !== 'evening');
+    if (winPm) winPm.classList.toggle('is-next', state.window === 'evening');
   }
 
   function renderAt(nowMs) {
@@ -94,9 +138,15 @@
     var link = document.getElementById('nav-live');
     var label = document.getElementById('nav-live-label');
     if (link && label) {
-      link.classList.remove('is-off');
-      link.setAttribute('data-state', 'live');
-      label.textContent = tr('live.obs');
+      if (state.live) {
+        link.classList.remove('is-off');
+        link.setAttribute('data-state', 'live');
+        label.textContent = tr('live.obs');
+      } else {
+        link.classList.add('is-off');
+        link.setAttribute('data-state', 'off');
+        label.textContent = tr('live.off').replace('{t}', hhmmKst(state.nextStart));
+      }
     }
     renderStage(state, nowMs);
     return state;
@@ -114,8 +164,8 @@
   }
 
   window.GraylineBadge = {
-    latitude: LAT, longitude: LNG, marginMinutes: 60, tickMs: TICK_MS,
-    sunTimesForKstDay: sunTimesForKstDay,
+    tickMs: TICK_MS,
+    windows: WINDOWS.map(function (w) { return { kind: w.kind, start: w.startH, end: w.endH }; }),
     stateAt: stateAt,
     hhmmKst: hhmmKst,
     renderAt: renderAt

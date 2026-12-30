@@ -4924,7 +4924,7 @@ html[lang="zh"] body { word-break: normal; }
   box-shadow: 0 0 8px rgba(255, 77, 77, 0.9);
   animation: navLivePulse 1.8s ease-in-out infinite;
 }
-/* 그레이라인 밖(휴식) — 파란 배지, 흰 글씨·흰 점, 깜빡임 없음 */
+/* 방송 시간대 밖(휴식) — 파란 배지, 흰 글씨·흰 점, 깜빡임 없음 */
 .nav-live.is-off {
   border-color: rgba(147, 197, 253, 0.62);
   background: linear-gradient(135deg, #1a5fb4 0%, #2563eb 100%);
@@ -4962,6 +4962,10 @@ html[lang="zh"] body { word-break: normal; }
   .nav-live-label { font-size: 0; letter-spacing: 0; }
   .nav-live-label::before { content: 'LIVE · 07–08 · 17–18'; font-size: 10.5px; letter-spacing: 0.01em; }
   html[lang="ru"] .nav-live-label::before { content: 'LIVE · 07–08 · 17–18'; }
+  /* 휴식 중에는 JS가 넣은 '휴식 중 · 다음 07:00'을 그대로 보여 준다 */
+  .nav-live.is-off .nav-live-label { font-size: 10.5px; letter-spacing: 0.01em; }
+  .nav-live.is-off .nav-live-label::before { content: none; }
+  html[lang="ru"] .nav-live.is-off .nav-live-label::before { content: none; }
 }
 
 /* ── 셸 ──────────────────────────────────────────────────── */
@@ -8025,13 +8029,12 @@ html[data-view="cwlog"] #cwlog { display: block; }
   .cw-swl { order: 5; margin-left: auto; }
 }
 
-/* ── LIVE · 40m FT8 그레이라인 방송 (유튜브 생방 + 휴식 안내 카드) ──
+/* ── LIVE · 40m FT8 방송 (유튜브 생방 + 휴식 안내 카드) ──
    첫 화면(조종석) 옆 맨 위에 놓는 16:9 다크 글래스 카드. 교신 일지(01) 맨
-   앞에 함께 보이고, #live-station 해시로 단독으로도 열린다. 고정 채널
-   주소(embed/live_stream?channel=)라 재부팅으로 방송 ID가 바뀌어도 늘
-   지금 켜져 있는 생방이 연결된다.
-   방송 중(data-state="live")이면 iframe만, 그레이라인 휴식 중(data-state="off")이면
-   iframe을 숨기고 그 자리를 그레이라인 안내 카드(.live-off)가 채운다. */
+   앞에 함께 보이고, #live-station 해시로 단독으로도 열린다. 방송 영상 ID는
+   집 PC의 송출 스크립트가 새 라이브로 바뀔 때 index.html 4곳을 교체한다.
+   방송 중(data-state="live")이면 iframe만, 방송 시간대 밖 휴식 중(data-state="off")이면
+   iframe을 숨기고 그 자리를 휴식 안내 카드(.live-off)가 채운다. */
 html[data-view="logbook"] #live-station,
 html[data-view="live"] #live-station { display: block; }
 
@@ -8123,8 +8126,8 @@ html[data-view="live"] #live-station { display: block; }
 .live-st-yt:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 .live-st-yt-arrow { font-size: 12px; line-height: 1; }
 
-/* ── 그레이라인 휴식 안내 카드 (.live-off) — 영상 칸을 통째로 채운다 ──
-   다크 네이비 밤하늘 + 아래쪽 푸른 여명 + 지평선 그레이라인. 별은 점 장식. */
+/* ── 휴식 안내 카드 (.live-off) — 영상 칸을 통째로 채운다 ──
+   다크 네이비 밤하늘 + 아래쪽 푸른 여명 + 지평선 아래 빛. 별은 점 장식. */
 .live-st-frame[data-state="live"] .live-off { display: none; }
 .live-st-frame[data-state="off"] iframe { display: none; }
 .live-off {
@@ -8161,7 +8164,7 @@ html[data-view="live"] #live-station { display: block; }
     radial-gradient(1px 1px at 78% 48%, rgba(214, 232, 255, 0.24) 50%, transparent 51%);
   opacity: 0.85;
 }
-/* 지평선의 그레이라인 — 왼쪽 푸른 밤, 오른쪽 따뜻한 여명 */
+/* 지평선 아래 빛 — 왼쪽 푸른 밤, 오른쪽 따뜻한 여명 */
 .live-off::after {
   content: "";
   position: absolute;
@@ -8279,6 +8282,13 @@ html[data-view="live"] #live-station { display: block; }
   background: rgba(10, 26, 62, 0.62);
   white-space: nowrap;
 }
+/* 다음 방송 시간대 — 한 칸만 밝게 강조 */
+.live-off-win.is-next {
+  border-color: rgba(147, 197, 253, 0.72);
+  background: rgba(37, 99, 235, 0.42);
+  box-shadow: 0 0 16px rgba(37, 99, 235, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+.live-off-win.is-next .live-off-k { color: #dbeafe; }
 .live-off-k { font-weight: 700; color: #8cc4ff; }
 .live-off-win b {
   font-family: var(--mono);
