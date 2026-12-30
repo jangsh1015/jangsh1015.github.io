@@ -1,5 +1,5 @@
-/* ── 헤더 LIVE 배지 + 라이브 칸 전환 — 24시간 상시 방송 (2026-12-29) ───────
-   · 2026-12-29부터 그레이라인 ±1시간 자동 방송을 그만두고 24시간 상시 송출한다.
+/* ── 헤더 LIVE 배지 + 라이브 칸 전환 — 매일 07:00~08:00 · 17:00~18:00 (KST) 방송 (2026-12-30) ──
+   · 2026-12-30부터 매일 07:00~08:00, 17:00~18:00(KST) 두 시간대에만 정각 방송한다.
    · 헤더 배지는 항상 빨간 ● LIVE 상태이고,
      #live-station 영상 칸은 항상 YouTube iframe(현재 라이브 영상)을 켠다.
    · (과거 그레이라인 일출·일몰 계산 도우미는 호환용으로 남겨 둔다 — 화면에는 쓰지 않는다)
@@ -12,8 +12,8 @@
   var RAD = Math.PI / 180;
   var J1970 = 2440588, J2000 = 2451545;
   var FALLBACK = {
-    'live.obs': 'LIVE · 24H · 40m FT8 · 위성 TOP 5',
-    'live.off': 'LIVE · 24H'
+    'live.obs': 'LIVE · 07–08 · 17–18 KST · 40m FT8 · 위성 TOP 5',
+    'live.off': 'LIVE · 07–08 · 17–18 KST'
   };
 
   function toJulian(ms) { return ms / 86400000 - 0.5 + J1970; }
@@ -58,7 +58,7 @@
     return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
   }
 
-  /* 24시간 상시 방송 — 언제나 live */
+  /* 하루 두 번 정각 방송 — 배지·영상 칸은 live 상태 유지 (2026-12-30 문구만 갱신) */
   function stateAt(nowMs) {
     if (typeof nowMs !== 'number') nowMs = Date.now();
     return { live: true, now: nowMs, window: '24h', always: true, nextStart: nowMs };

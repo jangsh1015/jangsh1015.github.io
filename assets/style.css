@@ -4889,7 +4889,7 @@ html[lang="zh"] body { word-break: normal; }
   box-shadow: 0 0 6px rgba(110, 240, 168, 0.85);
 }
 
-/* 헤더 LIVE 배지 — 24시간 40m 전파 관측소(YouTube) 링크 */
+/* 헤더 LIVE 배지 — 40m FT8 방송(YouTube) 링크 */
 .nav-live {
   display: inline-flex;
   align-items: center;
@@ -4954,14 +4954,14 @@ html[lang="zh"] body { word-break: normal; }
   .nav-live { padding: 0 8px 0 7px; font-size: 10px; letter-spacing: -0.02em; }
   .nav-live-dot { width: 5px; height: 5px; }
 }
-/* 좁은 폰에서는 배지를 '● LIVE · 24H'만 남겨 헤더가 한 줄로 슬림하게 —
+/* 좁은 폰에서는 배지를 '● LIVE · 07–08 · 17–18'만 남겨 헤더가 한 줄로 슬림하게 —
    긴 '40m FT8 · 위성 TOP 5'는 라이브 칸 제목에서 보여 준다.
    live-badge.js가 textContent를 다시 써도 ::before라 유지되고,
    화면 낭독기에는 원래 문장이 그대로 읽힌다. */
-@media (max-width: 480px) {
+@media (max-width: 520px) {
   .nav-live-label { font-size: 0; letter-spacing: 0; }
-  .nav-live-label::before { content: 'LIVE · 24H'; font-size: 10.5px; letter-spacing: 0.01em; }
-  html[lang="ru"] .nav-live-label::before { content: 'LIVE · 24Ч'; }
+  .nav-live-label::before { content: 'LIVE · 07–08 · 17–18'; font-size: 10.5px; letter-spacing: 0.01em; }
+  html[lang="ru"] .nav-live-label::before { content: 'LIVE · 07–08 · 17–18'; }
 }
 
 /* ── 셸 ──────────────────────────────────────────────────── */
