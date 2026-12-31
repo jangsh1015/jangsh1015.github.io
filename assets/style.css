@@ -4954,18 +4954,9 @@ html[lang="zh"] body { word-break: normal; }
   .nav-live { padding: 0 8px 0 7px; font-size: 10px; letter-spacing: -0.02em; }
   .nav-live-dot { width: 5px; height: 5px; }
 }
-/* 좁은 폰에서는 배지를 '● LIVE · 07–08 · 17–18'만 남겨 헤더가 한 줄로 슬림하게 —
-   긴 '40m FT8 · 위성 TOP 5'는 라이브 칸 제목에서 보여 준다.
-   live-badge.js가 textContent를 다시 써도 ::before라 유지되고,
-   화면 낭독기에는 원래 문장이 그대로 읽힌다. */
+/* 좁은 폰에서도 배지 글자(YouTube · DS2YTO)를 그대로 보여 준다 — 2027-01-01 고정 시간 문구 제거 */
 @media (max-width: 520px) {
-  .nav-live-label { font-size: 0; letter-spacing: 0; }
-  .nav-live-label::before { content: 'LIVE · 07–08 · 17–18'; font-size: 10.5px; letter-spacing: 0.01em; }
-  html[lang="ru"] .nav-live-label::before { content: 'LIVE · 07–08 · 17–18'; }
-  /* 휴식 중에는 JS가 넣은 '휴식 중 · 다음 07:00'을 그대로 보여 준다 */
-  .nav-live.is-off .nav-live-label { font-size: 10.5px; letter-spacing: 0.01em; }
-  .nav-live.is-off .nav-live-label::before { content: none; }
-  html[lang="ru"] .nav-live.is-off .nav-live-label::before { content: none; }
+  .nav-live-label { font-size: 10.5px; letter-spacing: 0; }
 }
 
 /* ── 셸 ──────────────────────────────────────────────────── */
@@ -8057,6 +8048,16 @@ html[data-view="live"] #live-station { display: block; }
   animation: none;
 }
 #live-station[data-state="off"] .live-st-yt { display: none; }
+/* 2027-01-01: 정해진 생방송을 접고 '가끔 올리는 녹화 영상' 칸으로 — 아이브로우 점은 차분한 파랑, 깜빡임 없음 */
+#live-station .live-st-eyebrow { color: #b9d4ff; }
+#live-station .live-st-eyebrow .nav-live-dot {
+  background: #93c5fd;
+  box-shadow: 0 0 0 2px rgba(147, 197, 253, 0.25);
+  animation: none;
+}
+#live-station .live-st-links { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+#live-station .live-st-yt2 { border-color: rgba(255, 209, 102, 0.34); background: rgba(255, 209, 102, 0.08); color: #ffd166; }
+#live-station .live-st-yt2:hover { color: #fff; background: rgba(255, 209, 102, 0.16); border-color: rgba(255, 209, 102, 0.7); box-shadow: 0 0 16px rgba(255, 209, 102, 0.22); }
 .live-st-head h2 { font-size: clamp(22px, 2.7vw, 34px); letter-spacing: -0.03em; }
 .live-st-desc { margin-top: 10px; max-width: 64em; font-size: 14.5px; line-height: 1.75; }
 
