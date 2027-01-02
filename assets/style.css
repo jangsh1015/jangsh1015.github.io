@@ -8397,39 +8397,46 @@ html[data-view="satpasses"] #satpasses { display: block; }
 .sp-src b { color: #b9a8ff; font-weight: 600; }
 .sp-src .sp-src-dot { color: #6ef0a8; }
 
-/* ── 사전 알림 카드 ─────────────────────────────────────────── */
+/* ── 사전 알림 바 (궤적 지도 바로 아래 · 한 줄 조작) ──────────── */
 .sp-alert {
-  padding: clamp(16px, 2.6vw, 24px);
+  margin-top: 12px;
+  padding: 12px 14px;
   border-color: rgba(167, 139, 250, 0.26);
   background:
     radial-gradient(120% 120% at 100% 0%, rgba(167, 139, 250, 0.12), rgba(167, 139, 250, 0) 58%),
     linear-gradient(180deg, rgba(16, 20, 40, 0.86), rgba(8, 11, 22, 0.9));
 }
 .sp-alert.is-on { border-color: rgba(167, 139, 250, 0.55); box-shadow: 0 0 0 1px rgba(167, 139, 250, 0.12), 0 12px 34px rgba(0, 0, 0, 0.35); }
-.sp-alert-top {
+.sp-alert-ctl {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px 18px;
+  align-items: center;
+  gap: 8px 10px;
 }
-.sp-alert-h { margin: 0; font-size: clamp(17px, 2.2vw, 20px); line-height: 1.35; letter-spacing: -0.01em; }
-.sp-alert-sub { margin: 6px 0 0; max-width: 62ch; font-size: 13px; line-height: 1.7; color: var(--ink-soft); }
+.sp-alert-id {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px 10px;
+  min-width: 0;
+}
+.sp-alert-h { margin: 0; font-size: 15px; line-height: 1.3; letter-spacing: -0.01em; white-space: nowrap; }
+.sp-alert-h .mono { margin-left: 3px; font-size: 10px; letter-spacing: 0.14em; color: var(--ink-dim); }
 
 .sp-toggle {
   flex: none;
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  min-height: 42px;
-  padding: 8px 14px 8px 12px;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 12px 6px 10px;
   border-radius: 12px;
   border: 1px solid rgba(167, 139, 250, 0.42);
   background: linear-gradient(180deg, rgba(38, 34, 70, 0.9), rgba(14, 14, 30, 0.95));
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 3px 0 #05060c, 0 6px 14px rgba(0, 0, 0, 0.4);
   color: var(--ink);
   font: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -8466,13 +8473,13 @@ html[data-view="satpasses"] #satpasses { display: block; }
 .sp-toggle[aria-pressed="true"] .sp-toggle-v { color: #d9cfff; border-color: rgba(185, 168, 255, 0.5); background: rgba(167, 139, 250, 0.14); }
 
 .sp-next {
-  margin: 14px 0 0;
-  padding: 10px 13px;
-  border-radius: 12px;
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 10px;
   border: 1px solid rgba(127, 216, 255, 0.2);
   background: rgba(8, 14, 28, 0.72);
   font-family: var(--mono);
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.5;
   letter-spacing: 0.01em;
   color: var(--ink-soft);
@@ -8481,22 +8488,7 @@ html[data-view="satpasses"] #satpasses { display: block; }
 .sp-next.is-off { border-color: rgba(255, 255, 255, 0.1); color: var(--ink-dim); }
 .sp-next .sp-next-cd { color: #6ef0a8; font-weight: 700; }
 
-.sp-alert-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 14px;
-}
-.sp-field { min-width: 0; }
-.sp-field-k {
-  display: block;
-  margin-bottom: 7px;
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-dim);
-}
-.sp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.sp-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .sp-chip {
   display: inline-flex;
   align-items: center;
@@ -8552,18 +8544,12 @@ html[data-view="satpasses"] #satpasses { display: block; }
   line-height: 1.3;
   color: var(--ink-dim);
 }
-.sp-alert-foot {
-  margin: 14px 0 0;
-  padding-top: 11px;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
-  font-size: 11.5px;
-  line-height: 1.65;
-  color: var(--ink-dim);
-}
-
 /* 알림이 켜진 뒤의 초록 상태 표시 */
 .sp-notif-state.is-ok { color: #6ef0a8; }
 .sp-notif-state.is-bad { color: #ffb36b; }
+@media (min-width: 901px) {
+  .sp-alert-notif { margin-left: auto; }
+}
 
 /* ── 거르개 (위성 칩 · 앙각 토글) ───────────────────────────── */
 .sp-filters {
@@ -9175,7 +9161,6 @@ html[data-view="satpasses"] #satpasses { display: block; }
 
 @media (max-width: 900px) {
   #satpasses.section { padding-top: 54px; }
-  .sp-alert-grid { grid-template-columns: 1fr; }
   .sp-read { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .sp-read > div { padding: 7px 9px 8px; }
   .sp-read dd { font-size: 11.5px; }
@@ -9200,7 +9185,12 @@ html[data-view="satpasses"] #satpasses { display: block; }
   .sp-read { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sp-read .sp-read-freq { grid-column: 1 / -1; }
   .sp-filters { align-items: flex-start; flex-direction: column; }
-  .sp-toggle { padding: 8px 11px 8px 10px; font-size: 12.5px; }
+  .sp-alert { padding: 11px 12px 12px; }
+  .sp-alert-ctl { gap: 7px 8px; }
+  .sp-alert-h { font-size: 14px; }
+  .sp-toggle { min-height: 36px; padding: 6px 10px 6px 9px; font-size: 12px; gap: 7px; }
+  .sp-btn { padding: 5px 10px; font-size: 12px; }
+  .sp-next { padding: 7px 10px; font-size: 11.5px; }
   .sp-satchip { min-height: 34px; padding: 5px 11px 5px 9px; font-size: 11.5px; }
   .sp-legend { font-size: 9.5px; gap: 3px 8px; }
 }

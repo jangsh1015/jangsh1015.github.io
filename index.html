@@ -51,7 +51,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=132">
+<link rel="stylesheet" href="assets/style.css?v=133">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
@@ -3180,49 +3180,6 @@
           <p class="sp-src" id="sp-src">TLE 불러오는 중…</p>
         </header>
 
-        <section class="glass sp-alert" id="sp-alert" aria-labelledby="sp-alert-h">
-          <div class="sp-alert-top">
-            <div>
-              <h3 class="sp-alert-h" id="sp-alert-h" data-i18n="sp.alertH">사전 알림 <span class="mono">ALERT</span></h3>
-              <p class="sp-alert-sub" data-i18n="sp.alertSub">통과가 시작되기 몇 분 전에 이 페이지에서 소리·배너·브라우저 알림으로 미리 알려 줍니다. 브라우저를 닫으면 울리지 않습니다.</p>
-            </div>
-            <button class="sp-toggle" id="sp-alert-on" type="button" aria-pressed="false" aria-label="사전 알림 켜기 또는 끄기" data-i18n-aria="sp.alertAria">
-              <span class="sp-toggle-dot" aria-hidden="true"></span>
-              <span class="sp-toggle-k" data-i18n="sp.alertOn">알림 켜기</span>
-              <span class="sp-toggle-v" id="sp-alert-state">꺼짐</span>
-            </button>
-          </div>
-
-          <p class="sp-next" id="sp-next" role="status" aria-live="polite">—</p>
-
-          <div class="sp-alert-grid">
-            <div class="sp-field">
-              <span class="sp-field-k" data-i18n="sp.leadK">사전 알림 시점 (여러 개 선택)</span>
-              <div class="sp-chips" id="sp-leads" role="group" aria-label="사전 알림 시점" data-i18n-aria="sp.leadAria">
-                <button class="sp-chip" type="button" data-lead="10" aria-pressed="false"><b>10</b><span data-i18n="sp.min">분 전</span></button>
-                <button class="sp-chip" type="button" data-lead="5" aria-pressed="true"><b>5</b><span data-i18n="sp.min">분 전</span></button>
-                <button class="sp-chip" type="button" data-lead="1" aria-pressed="false"><b>1</b><span data-i18n="sp.min">분 전</span></button>
-              </div>
-            </div>
-            <div class="sp-field">
-              <span class="sp-field-k" data-i18n="sp.soundK">소리 (짧은 차임)</span>
-              <div class="sp-line">
-                <button class="sp-chip" id="sp-sound" type="button" aria-pressed="true"><span class="sp-chip-dot" aria-hidden="true"></span><span class="sp-chip-label">소리 켜짐</span></button>
-                <button class="sp-btn" id="sp-test" type="button" data-i18n="sp.test">미리듣기 · 테스트</button>
-              </div>
-            </div>
-            <div class="sp-field">
-              <span class="sp-field-k" data-i18n="sp.notifK">브라우저 알림</span>
-              <div class="sp-line">
-                <button class="sp-btn" id="sp-notif" type="button" data-i18n="sp.notifBtn">알림 권한 요청</button>
-                <span class="sp-notif-state" id="sp-notif-state">—</span>
-              </div>
-            </div>
-          </div>
-
-          <p class="sp-alert-foot" data-i18n="sp.alertFoot">알림 대상은 아래에서 고른 위성과 '최고 앙각 20°+만' 토글을 따릅니다. 같은 패스·같은 시점은 한 번만 울립니다.</p>
-        </section>
-
         <div class="sp-filters">
           <div class="sp-satchips" id="sp-sats" role="group" aria-label="위성 선택" data-i18n-aria="sp.satAria">
             <button class="sp-satchip is-on" type="button" data-sat="" aria-pressed="true"><span data-i18n="sp.satAll">전체</span></button>
@@ -3297,6 +3254,33 @@
             <label class="sp-check"><input type="checkbox" id="sp-multi"><span class="sp-switch" aria-hidden="true"></span><span data-i18n="sp.multi">다음 주요 5개 패스 동시 보기</span></label>
             <p class="sp-map-tip" data-i18n="sp.mapTip">궤적에 마우스를 올리면 그 시점을 읽습니다. 손가락으로는 아래 막대를 밀어 주세요.</p>
           </div>
+        </section>
+
+        <section class="glass sp-alert" id="sp-alert" aria-labelledby="sp-alert-h">
+          <div class="sp-alert-ctl">
+            <div class="sp-alert-id">
+              <h3 class="sp-alert-h" id="sp-alert-h" data-i18n="sp.alertH">사전 알림 <span class="mono">ALERT</span></h3>
+              <button class="sp-toggle" id="sp-alert-on" type="button" aria-pressed="false" aria-label="사전 알림 켜기 또는 끄기" data-i18n-aria="sp.alertAria">
+                <span class="sp-toggle-dot" aria-hidden="true"></span>
+                <span class="sp-toggle-k" data-i18n="sp.alertOn">알림 켜기</span>
+                <span class="sp-toggle-v" id="sp-alert-state">꺼짐</span>
+              </button>
+            </div>
+            <div class="sp-chips" id="sp-leads" role="group" aria-label="사전 알림 시점" data-i18n-aria="sp.leadAria">
+              <button class="sp-chip" type="button" data-lead="10" aria-pressed="false"><b>10</b><span data-i18n="sp.min">분 전</span></button>
+              <button class="sp-chip" type="button" data-lead="5" aria-pressed="true"><b>5</b><span data-i18n="sp.min">분 전</span></button>
+              <button class="sp-chip" type="button" data-lead="1" aria-pressed="false"><b>1</b><span data-i18n="sp.min">분 전</span></button>
+            </div>
+            <div class="sp-line">
+              <button class="sp-chip" id="sp-sound" type="button" aria-pressed="true"><span class="sp-chip-dot" aria-hidden="true"></span><span class="sp-chip-label">소리 켜짐</span></button>
+              <button class="sp-btn" id="sp-test" type="button" data-i18n="sp.test">미리듣기 · 테스트</button>
+            </div>
+            <div class="sp-line sp-alert-notif">
+              <button class="sp-btn" id="sp-notif" type="button" data-i18n="sp.notifBtn">알림 권한 요청</button>
+              <span class="sp-notif-state" id="sp-notif-state">—</span>
+            </div>
+          </div>
+          <p class="sp-next" id="sp-next" role="status" aria-live="polite">—</p>
         </section>
 
         <p class="sp-model" data-i18n="sp.model">산정 기준(추정치) — 최고 앙각·최소 경사거리·통과 시간과 위성 특성(RS-44 리니어 고출력, FM 중계기 혼잡도, ISS 스케줄, SO-50 개통 톤, SO-131 텔레메트리·수요일 디지털)을 합성한 개활지(야외·고지대·이동 중) 기준 추정치입니다. 5° 근처는 지평선이라 낮고 30° 이상은 높게 봅니다. 실제 수신은 지형·건물·안테나 편파에 따라 달라지며, 수직 안테나는 80° 이상 천정 부근에서 이득이 꺾이고(null) FM 위성은 도플러(70cm에서 ±10 kHz 안팎)를 따라가야 들립니다.</p>
