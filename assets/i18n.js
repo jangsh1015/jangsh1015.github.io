@@ -216,7 +216,11 @@
     'sp.notifDenied': '거부됨 (배너·소리는 동작)',
     'sp.notifDefault': '아직 묻지 않음',
     'sp.notifUnsupported': '이 브라우저는 미지원',
-    'sp.modelTip': '추정: 최고 앙각 {el}° · 최소 경사거리 {range} km · 통과 {dur}초 · {sat} 특성 반영 (개활지 기준)'
+    'sp.modelTip': '추정: 최고 앙각 {el}° · 최소 경사거리 {range} km · 통과 {dur}초 · {sat} 특성 반영 (개활지 기준)',
+    'sp.autoLive': '실시간 자동',
+    'sp.autoBack': '실시간 자동 복귀',
+    'sp.autoTipOn': '지금 통과 중이거나 다음 패스를 자동으로 따라갑니다. 누르면 지금 패스로 바로 돌아갑니다.',
+    'sp.autoTipOff': '직접 고른 패스를 보고 있습니다. 누르면 지금 통과 중이거나 다음 패스로 바로 돌아갑니다.'
   };
 
   /* 한국어 원문 보관 */

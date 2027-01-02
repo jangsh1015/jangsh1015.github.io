@@ -1127,4 +1127,8 @@
   ,"sp.notifDefault": "未確認"
   ,"sp.notifUnsupported": "未対応"
   ,"sp.modelTip": "推定: 最高仰角 {el}° · 最小斜距離 {range} km · 通過 {dur}秒 · {sat} 特性を反映（開けた空）"
+  ,"sp.autoLive": "リアルタイム自動"
+  ,"sp.autoBack": "リアルタイム自動に戻る"
+  ,"sp.autoTipOn": "通過中のパス、または次のパスを自動で追いかけます。押すと今のパスにすぐ戻ります。"
+  ,"sp.autoTipOff": "手動で選んだパスを表示中です。押すと通過中または次のパスにすぐ戻ります。"
 };

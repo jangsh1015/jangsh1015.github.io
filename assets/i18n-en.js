@@ -1127,4 +1127,8 @@
   ,"sp.notifDefault": "Not asked yet"
   ,"sp.notifUnsupported": "Not supported"
   ,"sp.modelTip": "Estimate: max elevation {el}° · min range {range} km · pass {dur} s · {sat} character applied (open sky)"
+  ,"sp.autoLive": "Live auto"
+  ,"sp.autoBack": "Back to live auto"
+  ,"sp.autoTipOn": "Automatically follows the pass in progress or the next one. Press to jump back to the live pass."
+  ,"sp.autoTipOff": "Viewing a pass you picked by hand. Press to jump back to the pass in progress or the next one."
 };

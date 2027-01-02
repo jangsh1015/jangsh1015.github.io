@@ -1126,4 +1126,8 @@
   ,"sp.notifDefault": "尚未询问"
   ,"sp.notifUnsupported": "此浏览器不支持"
   ,"sp.modelTip": "估算：最高仰角 {el}° · 最小斜距 {range} km · 过境 {dur} 秒 · 已计入 {sat} 特性（开阔地）"
+  ,"sp.autoLive": "实时自动"
+  ,"sp.autoBack": "回到实时自动"
+  ,"sp.autoTipOn": "自动跟随正在过境或下一个过境。点击即可立即回到当前过境。"
+  ,"sp.autoTipOff": "正在查看手动选择的过境。点击即可立即回到正在过境或下一个过境。"
 };
