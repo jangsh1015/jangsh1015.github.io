@@ -16,7 +16,15 @@
 
 ## 고칠 때
 
-- `index.html`의 `style.css?v=1` · `app.js?v=1`과 `sw.js`의 `CACHE` 이름(`subtitle-shell-v1`), `SHELL` 목록의 버전을 **함께** 올린다.
-  (서비스워커가 캐시 우선으로 응답하므로 캐시 이름을 올리지 않으면 이전 파일이 남는다.)
+- `index.html`의 `style.css?v=2` · `app.js?v=3`과 `sw.js`의 `CACHE` 이름(`subtitle-shell-v3`), `SHELL` 목록의 버전을 **함께** 올린다.
+  (서비스워커는 파일을 네트워크 우선으로 받고 오프라인일 때만 캐시를 쓰지만, 오프라인 첫 실행을 위해 `SHELL`의 버전도 같이 맞춘다.)
 - 내보내기는 `<canvas>.captureStream(30)` + `MediaRecorder`. 형식은 `MIME_ORDER` 순서로 지원되는 첫 번째를 쓴다.
 - 글자 크기·위치·여백은 캔버스 폭 기준 비율이라 영상 해상도와 무관하게 같은 모양이 나온다 (기준 폭 360, `BASE_W`).
+
+## iOS Safari 영상 불러오기 메모
+
+- `<video>`는 `preload="metadata"`로 둔다. iOS Safari는 blob URL에 `preload="auto"`를 주면 첫 프레임 데이터를 읽지 않는다.
+  `loadedmetadata` 뒤 `currentTime = 0.001`로 seek해야 첫 화면이 뜬다.
+- 파일의 `type`이 비어 있으면 `new Blob([file], { type: 영상 MIME })`으로 감싸 blob URL을 만든다 (형식 정보가 없으면 사파리가 오류 4로 거절).
+- 녹화(MediaRecorder)로 만든 영상은 `duration`이 `Infinity`/`NaN`으로 나온다 — 끝 너머로 한 번 seek해 길이를 받아낸다.
+- 실패하면 `#loadErr` 안내 상자에 이유·파일 정보(이름·확장자·MIME·크기·오류 코드·단계)를 보여 준다.

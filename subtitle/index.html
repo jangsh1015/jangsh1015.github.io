@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
-<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -33,16 +33,25 @@
   <!-- ① 영상 선택 -->
   <section class="step" id="step1">
     <div class="step-h"><span class="step-num">①</span><h2>영상 선택</h2></div>
-    <input type="file" id="fileInput" class="vh-file" accept="video/*" tabindex="-1" aria-hidden="true">
+    <input type="file" id="fileInput" class="vh-file" accept="video/*,.mov,.mp4,.m4v,.webm,.3gp" tabindex="-1" aria-label="영상 파일 고르기">
     <label for="fileInput" id="pickBtn" class="btn big primary pick">
       <span id="pickIc" class="pick-ic" aria-hidden="true">📹</span>
       <span id="pickT" class="pick-t">사진 앱에서 영상 고르기</span>
     </label>
+    <p class="pick-hint">사진 앱에 있는 영상은 <b>사진 보관함</b>, 파일 앱에 있는 영상은 <b>파일 선택</b>으로 고르세요.</p>
+
+    <div id="loadErr" class="load-err" role="alert" hidden>
+      <div class="le-h"><span aria-hidden="true">⚠️</span><b>영상을 불러오지 못했어요</b></div>
+      <p class="le-why" id="leWhy"></p>
+      <p class="le-hint" id="leHint" hidden></p>
+      <p class="le-detail" id="leDetail" hidden></p>
+    </div>
 
     <div id="stage" hidden>
+      <p id="loadingNote" class="load-note" hidden>영상을 불러오는 중… 잠시만 기다려 주세요.</p>
       <div class="frame-box" id="frameBox">
         <div class="frame" id="frame">
-          <video id="player" playsinline webkit-playsinline preload="auto"></video>
+          <video id="player" playsinline webkit-playsinline preload="metadata"></video>
           <canvas id="overlay"></canvas>
         </div>
       </div>
@@ -63,10 +72,11 @@
     <div class="lockable">
 
       <div class="add-box">
+        <button type="button" id="stampBtn" class="btn stamp">🕒 지금 날짜·시각</button>
         <input id="subText" class="txt" type="text" placeholder="자막 글자를 입력하세요" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
         <button type="button" id="addBtn" class="btn cyan">＋ 지금 시점에 추가</button>
       </div>
-      <p class="hint">‘지금 시점에 추가’를 누르면 지금 재생 위치(<b id="curTime">0:00</b>)부터 <b>3초</b> 동안 글자가 나타납니다.<br>시작·끝 버튼을 누르면 그 순간의 재생 위치로 바뀝니다.</p>
+      <p class="hint">‘지금 시점에 추가’를 누르면 지금 재생 위치(<b id="curTime">0:00</b>)부터 <b>3초</b> 동안 글자가 나타납니다.<br>시작·끝 버튼을 누르면 그 순간의 재생 위치로 바뀝니다.<br>‘🕒 지금 날짜·시각’을 누르면 글자 맨 앞에 <b>YYYY-MM-DD HH:MM</b>이 들어가고 커서가 맨 뒤로 갑니다 — 이어서 주소·가게명을 말로 붙이세요.</p>
 
       <ul id="subList" class="sub-list"></ul>
       <p class="empty-list" id="emptyList">아직 자막이 없습니다. 위에 글자를 쓰고 버튼을 누르세요.</p>
@@ -152,6 +162,6 @@
 <canvas id="exportCanvas" aria-hidden="true"></canvas>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=2"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>

@@ -7,6 +7,8 @@
   var DEFAULT_DUR = 3;       // new subtitle lasts 3 seconds
   var MAX_LONG_EDGE = 1920;  // export resolution cap (long edge)
   var FPS = 30;
+  var META_TIMEOUT = 12000;  // 영상 정보(가로·세로·길이)를 기다리는 최대 시간(ms)
+  var PICK_LABEL = '사진 앱에서 영상 고르기';
   var MIME_ORDER = [
     'video/mp4;codecs=avc1,mp4a.40.2',
     'video/mp4',
@@ -48,8 +50,25 @@
     return m + ':' + (s < 10 ? '0' : '') + s;
   }
   function fmtSize(bytes) {
+    bytes = Number(bytes) || 0;
     if (bytes >= 1048576) return (bytes / 1048576).toFixed(1) + ' MB';
-    return Math.max(1, Math.round(bytes / 1024)) + ' KB';
+    if (bytes >= 1024) return Math.round(bytes / 1024) + ' KB';
+    return Math.max(0, Math.round(bytes)) + ' B';
+  }
+  function extOf(name) {
+    var m = /\.([a-z0-9]+)$/i.exec(String(name || ''));
+    return m ? m[1].toLowerCase() : '';
+  }
+  // 파일 형식 정보(file.type)가 비어 있을 때 파일 이름으로 영상 MIME을 짐작한다
+  function mimeFromName(name) {
+    var e = extOf(name);
+    if (e === 'mov' || e === 'qt') return 'video/quicktime';
+    if (e === 'm4v') return 'video/x-m4v';
+    if (e === 'webm') return 'video/webm';
+    if (e === '3gp' || e === '3g2') return 'video/3gpp';
+    if (e === 'mkv') return 'video/x-matroska';
+    if (e === 'avi') return 'video/x-msvideo';
+    return 'video/mp4';
   }
   function setText(el, s) { if (el && el.textContent !== s) el.textContent = s; }
 
@@ -64,11 +83,13 @@
 
   /* ---------------- state ---------------- */
   var player = $('player');
+  var metaTimer = 0;
   var state = {
     url: null, file: null, dur: 0, vw: 0, vh: 0,
     items: [], nextId: 1,
     style: Object.assign({}, DEFAULT_STYLE),
     exporting: false, finishing: false,
+    loadToken: 0, loading: false, metaOk: false, durFix: false,
     exp: null, out: null, audio: null,
     previewRaf: 0, exportRaf: 0, lastNowSig: ''
   };
@@ -274,47 +295,194 @@
     if (state.out) { try { URL.revokeObjectURL(state.out.url); } catch (e) {} state.out = null; }
   }
 
+  var CLOUD_HINT = 'iCloud에만 있는 영상이면 사진 앱에서 그 영상을 한 번 열어 원본을 내려받은 뒤 다시 골라 주세요.';
+  var META_ERR_WHY = {
+    empty: '고른 파일이 0바이트라서 열 수 없어요. 파일이 아직 내려받아지지 않았을 수 있어요.',
+    timeout: META_TIMEOUT / 1000 + '초가 지나도 영상 정보를 읽지 못했어요. iCloud에서 원본을 내려받는 중이거나 파일이 너무 클 수 있어요.',
+    nodims: '영상의 가로·세로 크기를 읽지 못했어요. 파일이 손상됐거나 영상이 아닌 파일일 수 있어요.',
+    nodur: '영상의 길이를 읽지 못했어요. 사파리가 이 파일 형식을 끝까지 알아보지 못한 경우예요.'
+  };
+  var ERR_CODE = {
+    1: { name: '중단됨', why: '불러오기가 중단됐어요. 같은 영상을 한 번 더 골라 주세요.', hint: '' },
+    2: { name: '읽기 실패', why: '파일을 읽는 중에 끊겼어요.', hint: '' },
+    3: { name: '해독 실패', why: '영상 데이터를 풀어내지 못했어요. 파일이 손상됐거나 해상도·용량이 이 기기에 너무 클 수 있어요.', hint: '' },
+    4: { name: '지원하지 않는 형식', why: '이 영상의 형식·코덱을 사파리가 열 수 없어요. 사파리가 지원하지 않는 코덱(예: ProRes)이거나 파일이 손상된 경우예요.', hint: '사진 앱에서 영상을 ‘복제’해 다시 저장한 파일이나 다른 영상으로 한 번 시험해 보세요.' }
+  };
+  var ERR_STEP = { empty: '파일 확인', timeout: '응답 없음 ' + (META_TIMEOUT / 1000) + '초', nodims: '크기 정보', nodur: '길이 정보', error: '영상 오류' };
+
+  function clearMetaTimer() {
+    if (metaTimer) { clearTimeout(metaTimer); metaTimer = 0; }
+  }
+
+  function showLoadError(why, hint, detail) {
+    $('leWhy').textContent = why;
+    $('leHint').textContent = hint || '';
+    $('leHint').hidden = !hint;
+    $('leDetail').textContent = detail || '';
+    $('leDetail').hidden = !detail;
+    $('loadErr').hidden = false;
+  }
+  function hideLoadError() { $('loadErr').hidden = true; }
+
+  function resetPick() {
+    $('pickBtn').classList.remove('ghost');
+    $('pickIc').textContent = '📹';
+    $('pickT').textContent = PICK_LABEL;
+  }
+
+  // 영상을 불러오지 못했을 때: 왜 안 됐는지(파일명·형식·크기·오류 코드·단계)를 화면에 남긴다
+  function failLoad(kind, err, token) {
+    if (token != null && token !== state.loadToken) return;
+    if (state.metaOk) return;
+    clearMetaTimer();
+    var f = state.file;
+    var code = (err && typeof err.code === 'number') ? err.code : 0;
+    var why, hint = '';
+    if (kind === 'error') {
+      var m = ERR_CODE[code] || { why: '영상을 읽는 중에 알 수 없는 문제가 생겼어요.', hint: '' };
+      why = m.why; hint = m.hint || '';
+    } else {
+      why = META_ERR_WHY[kind] || META_ERR_WHY.nodur;
+    }
+    if (kind !== 'empty') hint = hint ? (hint + ' ' + CLOUD_HINT) : CLOUD_HINT;
+
+    var detail = '';
+    if (f) {
+      var ext = extOf(f.name);
+      detail = '파일 ' + (f.name || '(이름 없음)') + ' · ' + (ext ? '.' + ext : '확장자 없음') + ' · ' + (f.type || '형식 정보 없음') + ' · ' + fmtSize(f.size || 0);
+    }
+    if (code) detail += ' · 오류 ' + code + (ERR_CODE[code] ? ' ' + ERR_CODE[code].name : '');
+    detail += ' · 단계: ' + (ERR_STEP[kind] || kind);
+
+    state.loading = false;
+    state.metaOk = false;
+    state.durFix = false;
+    state.dur = 0; state.vw = 0; state.vh = 0;
+    state.items = []; state.nextId = 1; state.lastNowSig = '';
+    $('loadingNote').hidden = true;
+    $('stage').hidden = true;
+    if (state.url) { try { URL.revokeObjectURL(state.url); } catch (e1) {} state.url = null; }
+    state.file = null;
+    try { player.pause(); } catch (e2) {}
+    try { player.removeAttribute('src'); player.load(); } catch (e3) {}
+    setUnlocked(false);
+    renderList();
+    resetPick();
+    showLoadError(why, hint, detail);
+    toast('영상을 불러오지 못했어요');
+  }
+
   function loadFile(file) {
     if (!file) return;
     if (state.exporting) return;
     if (state.items.length && !window.confirm('새 영상을 불러오면 지금 만든 자막이 모두 지워집니다. 계속할까요?')) {
-      $('fileInput').value = '';
       return;
     }
     resetOutput();
-    if (state.url) { try { URL.revokeObjectURL(state.url); } catch (e) {} }
+    hideLoadError();
+    clearMetaTimer();
+    if (state.url) { try { URL.revokeObjectURL(state.url); } catch (e) {} state.url = null; }
+    var token = ++state.loadToken;
+    state.metaOk = false;
+    state.loading = true;
+    state.durFix = false;
     state.file = file;
-    state.url = URL.createObjectURL(file);
     state.items = [];
     state.nextId = 1;
     state.dur = 0; state.vw = 0; state.vh = 0;
     state.lastNowSig = '';
-    player.pause();
-    player.src = state.url;
-    try { player.load(); } catch (e) {}
+
+    // <video>가 화면에 보이는 상태에서 소스를 준다 (숨김 상태에서 load()하면 iOS가 메타데이터를 미루는 경우가 있음)
     $('stage').hidden = false;
+    $('loadingNote').hidden = false;
     $('pickBtn').classList.add('ghost');
     $('pickIc').textContent = '↺';
     $('pickT').textContent = '다른 영상 선택';
     setUnlocked(false);
     renderList();
+
+    if (!file.size) { failLoad('empty', null, token); return; }
+
+    // 형식 정보가 비어 있으면 사파리(AVFoundation)가 코덱을 알아보지 못해 '지원하지 않는 형식'으로 거절하므로 영상 MIME을 붙여 준다
+    var ftype = String(file.type || '').toLowerCase();
+    var blob = file;
+    if (ftype.indexOf('video/') !== 0) blob = new Blob([file], { type: mimeFromName(file.name) });
+    state.url = URL.createObjectURL(blob);
+
+    try { player.pause(); } catch (e) {}
+    player.playsInline = true;
+    // iOS Safari는 blob URL에 preload="auto"를 주면 첫 프레임 데이터를 읽지 않는다 — metadata로 두고 loadedmetadata 뒤 0.001초로 seek 해야 첫 화면이 뜬다
+    player.preload = 'metadata';
+    player.src = state.url;
+    try { player.load(); } catch (e) {}
+
+    metaTimer = setTimeout(function () {
+      if (token !== state.loadToken || state.metaOk) return;
+      failLoad(player.error ? 'error' : 'timeout', player.error || null, token);
+    }, META_TIMEOUT);
   }
 
   function onMeta() {
     var p = player;
-    state.dur = isFinite(p.duration) ? p.duration : 0;
+    if (state.metaOk || !state.url) return;
+    var tok = state.loadToken;
     state.vw = p.videoWidth || 0;
     state.vh = p.videoHeight || 0;
-    $('fileInput').value = '';
-    if (!state.vw || !state.vh || !state.dur) {
-      toast('이 영상 파일을 읽지 못했어요. 다른 영상을 골라 주세요.');
-      return;
+    var d = p.duration;
+    if (isFinite(d) && d > 0) { applyMeta(d, tok); return; }
+
+    // 사파리·크롬 모두 녹화(MediaRecorder)로 만든 영상은 길이가 Infinity/NaN으로 나온다 — 끝 너머로 한 번 seek하면 전체 길이가 채워진다
+    state.durFix = true;
+    var settled = false;
+    var cleanup = function () {
+      p.removeEventListener('durationchange', onDur);
+      p.removeEventListener('timeupdate', onDur);
+      p.removeEventListener('seeked', onDur);
+    };
+    var onDur = function () {
+      if (settled || tok !== state.loadToken) return;
+      var d2 = p.duration;
+      if (!isFinite(d2) || d2 <= 0) return;
+      settled = true;
+      cleanup();
+      if (tok === state.loadToken) state.durFix = false;
+      applyMeta(d2, tok);
+    };
+    p.addEventListener('durationchange', onDur);
+    p.addEventListener('timeupdate', onDur);
+    p.addEventListener('seeked', onDur);
+    try { p.currentTime = 1e7; } catch (e) {
+      settled = true; cleanup();
+      if (tok === state.loadToken) state.durFix = false;
+      failLoad('nodur', null, tok); return;
     }
+    setTimeout(function () {
+      if (settled || state.metaOk || tok !== state.loadToken) return;
+      settled = true;
+      cleanup();
+      state.durFix = false;
+      failLoad('nodur', null, tok);
+    }, 2500);
+  }
+
+  function applyMeta(d, tok) {
+    var p = player;
+    if (tok != null && tok !== state.loadToken) return;
+    if (state.metaOk || !state.url) return;
+    state.vw = state.vw || p.videoWidth || 0;
+    state.vh = state.vh || p.videoHeight || 0;
+    if (!state.vw || !state.vh) { failLoad('nodims', null, state.loadToken); return; }
+    if (!isFinite(d) || !(d > 0)) { failLoad('nodur', null, state.loadToken); return; }
+    state.dur = d;
+    state.metaOk = true;
+    state.loading = false;
+    clearMetaTimer();
+    $('loadingNote').hidden = true;
     var sk = $('seek');
-    sk.min = 0; sk.max = state.dur; sk.step = 0.01; sk.value = 0;
+    sk.min = 0; sk.max = d; sk.step = 0.01; sk.value = 0;
     setFill(sk);
     $('timeNow').textContent = '0:00';
-    $('timeDur').textContent = fmtTime(state.dur);
+    $('timeDur').textContent = fmtTime(d);
     try { p.currentTime = 0.001; } catch (e) {}
     layoutFrame();
     setUnlocked(true);
@@ -400,6 +568,18 @@
     var s = li.querySelector('.tchip.start .tv'), e = li.querySelector('.tchip.end .tv');
     if (s) s.textContent = fmtSec(it.start);
     if (e) e.textContent = fmtSec(it.end);
+  }
+
+  // [🕒 지금 날짜·시각] — 입력칸 맨 앞에 'YYYY-MM-DD HH:MM '을 넣고 커서를 맨 뒤로 보낸다 (이미 붙어 있으면 또 넣지 않음)
+  function stampNow() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? '0' : '') + n; }
+    var stamp = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()) + ' ';
+    var inp = $('subText');
+    var v = inp.value;
+    if (!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}/.test(v)) inp.value = stamp + v;
+    try { inp.focus(); } catch (e) {}
+    try { var n = inp.value.length; inp.setSelectionRange(n, n); } catch (e2) {}
   }
 
   function addSubtitle() {
@@ -765,8 +945,17 @@
       var f = this.files && this.files[0];
       if (f) loadFile(f);
     });
+    // 같은 영상을 다시 골라도 change 이벤트가 오도록, 고르기 직전에 입력값을 비운다
+    $('pickBtn').addEventListener('click', function () {
+      setTimeout(function () { try { $('fileInput').value = ''; } catch (e) {} }, 0);
+    });
 
     player.addEventListener('loadedmetadata', onMeta);
+    player.addEventListener('error', function () {
+      if (!state.url) return;
+      if (state.metaOk) { toast('재생 중에 문제가 생겼어요.'); return; }
+      failLoad('error', player.error || null, state.loadToken);
+    });
     player.addEventListener('play', function () {
       if (state.audio && state.audio.ac && state.audio.ac.state === 'suspended') {
         try { state.audio.ac.resume(); } catch (e) {}
@@ -799,6 +988,7 @@
       markNow(t);
     });
 
+    $('stampBtn').addEventListener('click', stampNow);
     $('addBtn').addEventListener('click', addSubtitle);
     $('subText').addEventListener('keydown', function (e) {
       if (e.key === 'Enter') { e.preventDefault(); addSubtitle(); }
@@ -869,6 +1059,30 @@
     window.addEventListener('orientationchange', function () { setTimeout(layoutFrame, 250); });
   }
 
+  function initServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    var hadController = !!navigator.serviceWorker.controller;
+    var reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      // 새 버전 서비스워커가 자리를 잡으면, 이전에 서비스워커가 있던 탭만 한 번 새로고침해 새 app.js를 쓰게 한다 (작업 중이면 건너뜀)
+      if (!hadController || reloaded) return;
+      if (state.url || state.exporting || state.items.length) return;
+      reloaded = true;
+      try { location.reload(); } catch (e) {}
+    });
+    function reg() {
+      var pr;
+      try { pr = navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }); }
+      catch (e) { try { pr = navigator.serviceWorker.register('./sw.js'); } catch (e2) { return; } }
+      if (!pr || !pr.then) return;
+      pr.catch(function () { try { return navigator.serviceWorker.register('./sw.js'); } catch (e) { return null; } })
+        .then(function (r) { if (r && r.update) { try { r.update(); } catch (e) {} } })
+        .catch(function () {});
+    }
+    if (document.readyState === 'complete') reg();
+    else window.addEventListener('load', reg);
+  }
+
   function init() {
     loadStyle();
     applyStyleToUI();
@@ -876,11 +1090,7 @@
     ensureWebfont();
     updateExportEnabled();
     state.previewRaf = requestAnimationFrame(tick);
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
-        try { navigator.serviceWorker.register('./sw.js').catch(function () {}); } catch (e) {}
-      });
-    }
+    initServiceWorker();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
