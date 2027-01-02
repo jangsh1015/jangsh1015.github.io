@@ -8925,19 +8925,19 @@ html[data-view="satpasses"] #satpasses { display: block; }
 .sp-map-badge b { color: rgb(var(--sc-rgb, 88, 199, 255)); }
 .sp-legend {
   position: absolute;
-  right: 10px; bottom: 10px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 4px 10px;
-  max-width: 62%;
-  padding: 6px 10px;
+  left: 10px; bottom: 10px;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  justify-items: start;
+  gap: 3px 12px;
+  padding: 6px 9px;
   border-radius: 10px;
   background: rgba(5, 9, 20, 0.78);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
   font-size: 10px;
   line-height: 1.5;
+  text-align: left;
   color: var(--ink-soft);
   pointer-events: none;
 }
@@ -9039,6 +9039,7 @@ html[data-view="satpasses"] #satpasses { display: block; }
 .sp-map-tip { margin: 0; font-size: 11px; line-height: 1.6; color: var(--ink-dim); }
 
 .sp-model {
+  max-width: 600px;
   margin: 16px 2px 0;
   padding: 12px 14px;
   border-left: 2px solid rgba(167, 139, 250, 0.55);
@@ -9168,6 +9169,8 @@ html[data-view="satpasses"] #satpasses { display: block; }
   .sp-map-wrap { overflow: hidden; }
   .sp-legend {
     position: static;
+    display: flex;
+    flex-wrap: wrap;
     max-width: none;
     justify-content: flex-start;
     padding: 2px 12px 10px;
