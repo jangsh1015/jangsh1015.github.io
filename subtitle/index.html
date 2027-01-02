@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>간편 자막기</title>
+<meta name="description" content="찍은 영상에 글자 몇 개만 얹어 저장하는 간편 자막기. 영상은 기기 밖으로 나가지 않고 아이폰 안에서 바로 처리됩니다.">
+<meta name="theme-color" content="#070b12">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="간편 자막기">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="dot" aria-hidden="true"></span>
+    <h1>간편 자막기</h1>
+  </div>
+  <p class="privacy">영상은 아이폰 밖으로 나가지 않고 이 기기 안에서만 처리됩니다</p>
+</header>
+
+<main>
+
+  <!-- ① 영상 선택 -->
+  <section class="step" id="step1">
+    <div class="step-h"><span class="step-num">①</span><h2>영상 선택</h2></div>
+    <input type="file" id="fileInput" class="vh-file" accept="video/*" tabindex="-1" aria-hidden="true">
+    <label for="fileInput" id="pickBtn" class="btn big primary pick">
+      <span id="pickIc" class="pick-ic" aria-hidden="true">📹</span>
+      <span id="pickT" class="pick-t">사진 앱에서 영상 고르기</span>
+    </label>
+
+    <div id="stage" hidden>
+      <div class="frame-box" id="frameBox">
+        <div class="frame" id="frame">
+          <video id="player" playsinline webkit-playsinline preload="auto"></video>
+          <canvas id="overlay"></canvas>
+        </div>
+      </div>
+      <div class="transport">
+        <button type="button" id="playBtn" class="play" aria-label="재생">▶</button>
+        <div class="seek-wrap">
+          <input type="range" id="seek" min="0" max="1" step="0.01" value="0" aria-label="재생 위치">
+          <div class="tlabels"><span id="timeNow">0:00</span><span id="timeDur">0:00</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 자막 추가 / 구간 지정 -->
+  <section class="step locked" id="step2">
+    <div class="step-h"><span class="step-num">②</span><h2>자막 추가 · 구간 지정</h2></div>
+    <p class="locknote">영상을 선택하면 열립니다.</p>
+    <div class="lockable">
+
+      <div class="add-box">
+        <input id="subText" class="txt" type="text" placeholder="자막 글자를 입력하세요" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done">
+        <button type="button" id="addBtn" class="btn cyan">＋ 지금 시점에 추가</button>
+      </div>
+      <p class="hint">‘지금 시점에 추가’를 누르면 지금 재생 위치(<b id="curTime">0:00</b>)부터 <b>3초</b> 동안 글자가 나타납니다.<br>시작·끝 버튼을 누르면 그 순간의 재생 위치로 바뀝니다.</p>
+
+      <ul id="subList" class="sub-list"></ul>
+      <p class="empty-list" id="emptyList">아직 자막이 없습니다. 위에 글자를 쓰고 버튼을 누르세요.</p>
+
+      <div class="divider"><span>자막 모양 · 위치 · 글씨</span></div>
+
+      <div class="field">
+        <label class="flabel">스타일</label>
+        <div class="style-grid" id="styleGrid">
+          <button type="button" class="style-opt sel" data-style="outline"><span class="s-sample s-outline">가나다 Aa</span><span class="s-name">흰색+테두리</span></button>
+          <button type="button" class="style-opt" data-style="yellow"><span class="s-sample s-yellow">가나다 Aa</span><span class="s-name">노랑 예능</span></button>
+          <button type="button" class="style-opt" data-style="box"><span class="s-sample s-box">가나다 Aa</span><span class="s-name">검정 반투명 박스</span></button>
+          <button type="button" class="style-opt" data-style="cyan"><span class="s-sample s-cyan">가나다 Aa</span><span class="s-name">시안 네온</span></button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="flabel">위치</label>
+        <div class="seg" id="posSeg">
+          <button type="button" data-pos="top">상단</button>
+          <button type="button" data-pos="mid">중앙</button>
+          <button type="button" data-pos="bot" class="sel">하단</button>
+        </div>
+        <div class="slide-row">
+          <span class="sl">세로 미세 조정</span>
+          <input type="range" id="fine" class="centered" min="-15" max="15" step="1" value="0" aria-label="세로 미세 조정">
+          <output id="fineOut" for="fine">0</output>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="flabel" for="size">글자 크기</label>
+        <div class="slide-row">
+          <span class="sl">작게</span>
+          <input type="range" id="size" min="16" max="56" step="1" value="28" aria-label="글자 크기">
+          <output id="sizeOut" for="size">28</output>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="flabel" for="fontSel">글씨체</label>
+        <div class="select-wrap">
+          <select id="fontSel">
+            <option value="gothic">기본 고딕 (Apple SD Gothic Neo)</option>
+            <option value="bold">굵은 고딕</option>
+            <option value="myungjo">명조 (AppleMyungjo)</option>
+            <option value="mono">고정폭</option>
+            <option value="webfont">웹폰트 — 검은고딕 (앱 내장)</option>
+          </select>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ③ 영상 저장 -->
+  <section class="step locked" id="step3">
+    <div class="step-h"><span class="step-num">③</span><h2>영상 저장</h2></div>
+    <p class="locknote">영상을 선택하면 열립니다.</p>
+    <div class="lockable">
+      <button type="button" id="exportBtn" class="btn big primary" disabled>🎬 자막 입혀 영상 저장</button>
+      <p class="hint small">실시간으로 다시 그리며 저장하므로 영상 길이만큼 걸립니다. 저장 중에는 화면을 끄지 마세요. 아이폰 사파리 버전에 따라 영상 길이만큼 기다려야 하고, mp4가 안 되면 webm으로 저장될 수 있습니다.</p>
+
+      <div id="progressWrap" class="progress" hidden>
+        <div class="bar"><div id="barFill" class="fill"></div></div>
+        <div class="prow"><span id="progText">저장 중…</span><b id="progPct">0%</b></div>
+      </div>
+
+      <div id="result" class="result" hidden>
+        <div class="done-h"><span>✅ 저장 완료</span><span id="fileInfo" class="finfo"></span></div>
+        <video id="resultVideo" class="result-video" controls playsinline preload="metadata"></video>
+        <button type="button" id="shareBtn" class="btn big primary" hidden>📤 공유 · 사진 앱에 저장</button>
+        <a id="downloadBtn" class="btn big secondary" download>⬇︎ 기기에 저장</a>
+        <p class="hint small" id="shareHint"></p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">간편 자막기</footer>
+
+<canvas id="exportCanvas" aria-hidden="true"></canvas>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js?v=1"></script>
+</body>
+</html>
