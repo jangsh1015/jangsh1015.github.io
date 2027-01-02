@@ -34,7 +34,8 @@
   /* ---------------- helpers ---------------- */
   function $(id) { return document.getElementById(id); }
   function clamp(v, a, b) { return Math.min(b, Math.max(a, v)); }
-  function round1(t) { return Math.round(t * 10) / 10; }
+  // 0.1s 단위로 내림 — 누른 그 순간의 프레임에서 바로 보이도록(올림하면 현재 시각보다 뒤에서 시작함)
+  function snap(t) { return Math.floor(Math.max(0, Number(t) || 0) * 10 + 1e-6) / 10; }
   function fmtTime(t) {
     t = Math.max(0, Number(t) || 0);
     var m = Math.floor(t / 60), s = Math.floor(t % 60);
@@ -406,11 +407,11 @@
     var inp = $('subText');
     var text = inp.value.trim();
     if (!text) { toast('자막 글자를 먼저 입력하세요.'); inp.focus(); return; }
-    var t = round1(player.currentTime || 0);
+    var t = snap(player.currentTime || 0);
     var start = clamp(t, 0, Math.max(0, state.dur - 0.2));
     var end = Math.min(state.dur, start + DEFAULT_DUR);
     if (end - start < 0.2) { start = Math.max(0, state.dur - 0.2); end = state.dur; }
-    start = round1(start); end = round1(end);
+    start = snap(start); end = snap(end);
     state.items.push({ id: state.nextId++, text: text, start: start, end: end });
     inp.value = '';
     renderList();
@@ -423,14 +424,14 @@
   function setTime(id, which) {
     var it = findItem(id);
     if (!it) return;
-    var t = round1(player.currentTime || 0);
+    var t = snap(player.currentTime || 0);
     if (which === 'start') {
       it.start = clamp(t, 0, Math.max(0, state.dur - 0.1));
-      if (it.end <= it.start) it.end = round1(Math.min(state.dur, it.start + DEFAULT_DUR));
-      if (it.end <= it.start) it.start = Math.max(0, round1(it.end - 0.5));
+      if (it.end <= it.start) it.end = snap(Math.min(state.dur, it.start + DEFAULT_DUR));
+      if (it.end <= it.start) it.start = Math.max(0, snap(it.end - 0.5));
     } else {
       it.end = clamp(t, 0.05, state.dur);
-      if (it.end <= it.start) it.start = Math.max(0, round1(it.end - 0.5));
+      if (it.end <= it.start) it.start = Math.max(0, snap(it.end - 0.5));
     }
     updateCardTimes(it);
     renderOverlay(player.currentTime || 0);
