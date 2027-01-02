@@ -16,6 +16,11 @@
     'video/webm'
   ];
   var STYLE_KEY = 'subtitler.style.v1';
+  var AUDIO_BPS = 128000;              // MediaRecorder 오디오 비트레이트
+  var AUDIO_DECODE_MAX_DUR = 120;      // 이보다 긴 영상은 통째로 풀지 않고 <video> 소리를 Web Audio로 직접 끌어온다 (메모리 절약)
+  var AUDIO_DECODE_MAX_BYTES = 700 * 1024 * 1024;
+  var AUDIO_DIRECT_MAX_BYTES = 120 * 1024 * 1024;  // 이보다 큰 파일은 통째로 읽지 않고 소리 트랙만 뽑아서 푼다
+  var AUDIO_SILENT_PEAK = 0.0005;      // 파형이 이보다 작으면 무음으로 본다
 
   var PRESETS = {
     outline: { fill: '#ffffff', stroke: '#000000', strokeW: 0.11, shadow: 'rgba(0,0,0,0.65)', shadowBlur: 0.09, shadowY: 0.04 },
@@ -91,6 +96,8 @@
     exporting: false, finishing: false,
     loadToken: 0, loading: false, metaOk: false, durFix: false,
     exp: null, out: null, audio: null,
+    audioBuf: null, audioBufState: '', audioBufDur: 0, audioPeak: 0, audioFirst: -1,
+    audioDiag: null,
     previewRaf: 0, exportRaf: 0, lastNowSig: ''
   };
 
@@ -239,9 +246,7 @@
 
   function togglePlay() {
     if (!state.url || state.exporting) return;
-    if (state.audio && state.audio.ac && state.audio.ac.state === 'suspended') {
-      try { state.audio.ac.resume(); } catch (e) {}
-    }
+    if (state.audio) warmAudio();
     if (player.paused || player.ended) {
       if (player.ended) { try { player.currentTime = 0; } catch (e) {} }
       var pr = player.play();
@@ -335,6 +340,7 @@
     if (token != null && token !== state.loadToken) return;
     if (state.metaOk) return;
     clearMetaTimer();
+    resetAudioBuf();
     var f = state.file;
     var code = (err && typeof err.code === 'number') ? err.code : 0;
     var why, hint = '';
@@ -381,6 +387,7 @@
     resetOutput();
     hideLoadError();
     clearMetaTimer();
+    resetAudioBuf();
     if (state.url) { try { URL.revokeObjectURL(state.url); } catch (e) {} state.url = null; }
     var token = ++state.loadToken;
     state.metaOk = false;
@@ -488,6 +495,8 @@
     setUnlocked(true);
     updateExportEnabled();
     renderOverlay(0);
+    // 소리 트랙을 미리 풀어 둔다 — 내보내기에서 <video>를 거치지 않고 이 소리를 바로 녹음하기 위해
+    prepareAudioBuffer(state.file, state.loadToken);
   }
 
   function setUnlocked(ready) {
@@ -686,24 +695,594 @@
     return out;
   }
 
-  // Route the preview player's audio into a Web Audio graph once; returns destination audio track.
-  function ensureAudio() {
-    if (state.audio) return state.audio.track;
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) { state.audio = { ac: null, track: null }; return null; }
+  /* ================= audio ================= */
+  // iOS Safari 메모:
+  //  · Web Audio의 기본 오디오 세션(ambient)은 무음(링거) 스위치에 막힌다 → 저장하는 동안 'playback'으로 올린다.
+  //  · AudioContext.resume()은 사용자 제스처(save 버튼의 pointerdown/touchstart/click) 콜스택 안에서 동기로 불러야 한다.
+  //    await 뒤에서 부르면 iOS는 suspended로 남겨 두고, 그 상태의 MediaRecorder에는 무음이 들어간다.
+  //  · <video> → MediaElementAudioSourceNode는 iOS에서 무음이 되는 사례가 있어(플레이백 탭·세션 상태),
+  //    영상을 불러올 때 소리 트랙을 미리 decodeAudioData로 풀어 두고 AudioBufferSourceNode로 바로 녹음한다.
+  //    풀지 못한 영상(길거나 디코딩 실패)만 <video> 오디오를 Web Audio로 연결하는 예전 방식을 쓴다.
+  function audioCtor() { return window.AudioContext || window.webkitAudioContext; }
+
+  function setAudioSessionPlayback(on) {
+    try {
+      var s = navigator.audioSession;
+      if (!s) return;
+      var want = on ? 'playback' : 'auto';
+      if (s.type !== want) s.type = want;
+    } catch (e) {}
+  }
+
+  function onAudioState() {
+    var a = state.audio;
+    if (!a || !a.ac) return;
+    if (a.ac.state !== 'running' && a.ac.state !== 'closed') {
+      try { var pr = a.ac.resume(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+    }
+    if (state.audioDiag) { state.audioDiag.ctxState = a.ac.state; updateAudioUI(); }
+  }
+
+  function getAudioCtx() {
+    if (state.audio && state.audio.ac) return state.audio.ac;
+    var AC = audioCtor();
+    if (!AC) return null;
     try {
       var ac = new AC();
-      var src = ac.createMediaElementSource(player);
+      var bus = ac.createGain();        // 녹음으로 가는 길 (볼륨 1.0)
+      bus.gain.value = 1;
+      var speaker = ac.createGain();    // 폰 스피커로 나가는 길
+      speaker.gain.value = 1;
+      var analyser = ac.createAnalyser();
+      analyser.fftSize = 2048;
+      analyser.smoothingTimeConstant = 0;
       var dest = ac.createMediaStreamDestination();
-      src.connect(dest);
-      src.connect(ac.destination);
-      var track = dest.stream.getAudioTracks()[0] || null;
-      state.audio = { ac: ac, src: src, dest: dest, track: track };
-      return track;
+      bus.connect(analyser);
+      analyser.connect(dest);
+      bus.connect(speaker);
+      speaker.connect(ac.destination);
+      state.audio = {
+        ac: ac, bus: bus, speaker: speaker, analyser: analyser, dest: dest,
+        track: dest.stream.getAudioTracks()[0] || null, meSrc: null, meGain: null
+      };
+      if (ac.addEventListener) ac.addEventListener('statechange', onAudioState);
+      return ac;
     } catch (e) {
-      state.audio = { ac: null, track: null, failed: true };
+      state.audio = { ac: null, err: String(e) };
       return null;
     }
+  }
+
+  // 사용자 제스처 안에서만 부른다 (저장 버튼 pointerdown/touchstart/click, 미리보기 재생 버튼)
+  function warmAudio() {
+    setAudioSessionPlayback(true);
+    var ac = getAudioCtx();
+    if (!ac) return null;
+    if (ac.state !== 'running') {
+      try { var pr = ac.resume(); if (pr && pr.catch) pr.catch(function () {}); } catch (e) {}
+    }
+    return ac;
+  }
+
+  function resetAudioBuf() {
+    state.audioBuf = null;
+    state.audioBufState = '';
+    state.audioBufDur = 0;
+    state.audioPeak = 0;
+    state.audioFirst = -1;
+  }
+
+  function decodeAudioBytes(ab) {
+    var OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    var dctx = null;
+    try { if (OAC) dctx = new OAC(2, 1, 48000); } catch (e) { dctx = null; }
+    if (!dctx) {
+      var AC = audioCtor();
+      if (!AC) return Promise.reject(new Error('no AudioContext'));
+      try { dctx = new AC(); } catch (e2) { return Promise.reject(e2); }
+    }
+    return new Promise(function (resolve, reject) {
+      var settled = false;
+      function ok(b) { if (!settled) { settled = true; resolve(b); } }
+      function no(err) { if (!settled) { settled = true; reject(err || new Error('decode failed')); } }
+      try {
+        // 사파리 옛 버전은 콜백만, 새 버전은 Promise도 돌려준다 — 둘 다 받아 둔다
+        var pr = dctx.decodeAudioData(ab, ok, no);
+        if (pr && pr.then) pr.then(ok, no);
+      } catch (e) { no(e); }
+    });
+  }
+
+  // 파형의 최대 진폭과 '처음 소리가 나는 시각(초)'
+  function scanBuffer(buf) {
+    var pk = 0, first = -1;
+    var chs = buf.numberOfChannels || 1;
+    var sr = buf.sampleRate || 48000;
+    for (var c = 0; c < chs; c++) {
+      var d = buf.getChannelData(c);
+      for (var i = 0; i < d.length; i++) {
+        var v = d[i];
+        if (v < 0) v = -v;
+        if (v > pk) pk = v;
+        if (first < 0 && v > AUDIO_SILENT_PEAK) first = i / sr;
+        if (pk > 0.02 && first >= 0) return { peak: pk, first: first };
+      }
+    }
+    return { peak: pk, first: first };
+  }
+
+  /* ---- iPhone 카메라 .mov(QuickTime)는 iOS Safari의 decodeAudioData가 소리 트랙을 거부한다(EncodingError).
+     오디오 샘플 바이트는 그대로 두고, 껍데기만 표준 MP4(version 0 mp4a) 오디오 전용 파일로 다시 싸서 풀게 한다. ---- */
+  function rd16(b, o) { return (b[o] << 8) | b[o + 1]; }
+  function rd32(b, o) { return ((b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3]) >>> 0; }
+  function rd64(b, o) { return rd32(b, o) * 4294967296 + rd32(b, o + 4); }
+  function wr16(b, o, x) { b[o] = (x >>> 8) & 255; b[o + 1] = x & 255; }
+  function wr32(b, o, x) { b[o] = (x >>> 24) & 255; b[o + 1] = (x >>> 16) & 255; b[o + 2] = (x >>> 8) & 255; b[o + 3] = x & 255; }
+  function boxText(b, o) { return String.fromCharCode(b[o], b[o + 1], b[o + 2], b[o + 3]); }
+
+  function mkBox(type, parts) {
+    var len = 8, i;
+    for (i = 0; i < parts.length; i++) len += parts[i].length;
+    var out = new Uint8Array(len);
+    wr32(out, 0, len);
+    for (i = 0; i < 4; i++) out[4 + i] = type.charCodeAt(i);
+    var p = 8;
+    for (i = 0; i < parts.length; i++) { out.set(parts[i], p); p += parts[i].length; }
+    return out;
+  }
+  function u32bytes(x) { var b = new Uint8Array(4); wr32(b, 0, x); return b; }
+
+  // b[start..end) 안에서 type 박스를 찾는다 (start는 부모 박스 헤더 다음 구역)
+  function findBox(b, start, end, type) {
+    var o = start;
+    while (o + 8 <= end) {
+      var sz = rd32(b, o), hdr = 8;
+      if (sz === 1) { if (o + 16 > end) break; sz = rd64(b, o + 8); hdr = 16; }
+      else if (sz === 0) sz = end - o;
+      if (sz < hdr || o + sz > end) break;
+      if (boxText(b, o + 4) === type) return { start: o, end: o + sz, data: o + hdr, size: sz };
+      o += sz;
+    }
+    return null;
+  }
+
+  // AAC AudioSpecificConfig(esds 안 05 태그)에서 채널 수·샘플레이트를 읽는다 (샘플 엔트리에 0xFFFE 같은 값이 들어올 때 대비)
+  function ascInfo(esds) {
+    var rates = [96000, 88200, 64000, 48000, 44100, 32000, 24000, 22050, 16000, 12000, 11025, 8000, 7350];
+    for (var i = 12; i + 4 <= esds.length; i++) {
+      if (esds[i] !== 0x05) continue;
+      var len = esds[i + 1];
+      if (len < 2 || len > 8) continue;
+      var v = (esds[i + 2] << 8) | esds[i + 3];
+      var aot = (v >>> 11) & 31;
+      if (aot === 0 || aot === 31) continue;
+      var sfi = (v >>> 7) & 15, chc = (v >>> 3) & 15;
+      if (sfi > 12) continue;
+      return { ch: (chc >= 1 && chc <= 6) ? chc : 0, sr: rates[sfi] || 0 };
+    }
+    return null;
+  }
+
+  // moov 내용(m)에서 소리(soun) 트랙만 뽑아 오디오 전용 MP4 바이트로 다시 싸서 돌려준다. 하나라도 예상과 다르면 null.
+  function buildAudioOnlyMp4(m, blob) {
+    try {
+      var mvhd = findBox(m, 0, m.length, 'mvhd');
+      var trak = null, o = 0;
+      while (o + 8 <= m.length) {
+        var sz = rd32(m, o);
+        if (sz < 8 || o + sz > m.length) break;
+        if (boxText(m, o + 4) === 'trak') {
+          var tMdia = findBox(m, o + 8, o + sz, 'mdia');
+          var tHdlr = tMdia && findBox(m, tMdia.data, tMdia.end, 'hdlr');
+          if (tHdlr && boxText(m, tHdlr.data + 8) === 'soun') { trak = { start: o, end: o + sz }; break; }
+        }
+        o += sz;
+      }
+      if (!mvhd || !trak) return Promise.resolve(null);
+      var tkhd = findBox(m, trak.start + 8, trak.end, 'tkhd');
+      var mdia = findBox(m, trak.start + 8, trak.end, 'mdia');
+      if (!tkhd || !mdia) return Promise.resolve(null);
+      var mdhd = findBox(m, mdia.data, mdia.end, 'mdhd');
+      var hdlr = findBox(m, mdia.data, mdia.end, 'hdlr');
+      var minf = findBox(m, mdia.data, mdia.end, 'minf');
+      if (!mdhd || !hdlr || !minf) return Promise.resolve(null);
+      var smhd = findBox(m, minf.data, minf.end, 'smhd');
+      var dinf = findBox(m, minf.data, minf.end, 'dinf');
+      var stbl = findBox(m, minf.data, minf.end, 'stbl');
+      if (!smhd || !dinf || !stbl) return Promise.resolve(null);
+      var stsd = findBox(m, stbl.data, stbl.end, 'stsd');
+      var stts = findBox(m, stbl.data, stbl.end, 'stts');
+      var stsc = findBox(m, stbl.data, stbl.end, 'stsc');
+      var stsz = findBox(m, stbl.data, stbl.end, 'stsz');
+      var stco = findBox(m, stbl.data, stbl.end, 'stco');
+      var co64 = stco ? null : findBox(m, stbl.data, stbl.end, 'co64');
+      var co = stco || co64;
+      if (!stsd || !stts || !stsc || !stsz || !co) return Promise.resolve(null);
+
+      // stsd 안의 mp4a 샘플 엔트리 해부 (v0/v1/v2)
+      var eo = stsd.data + 8, eEnd = stsd.end;
+      var ch = 0, sr = 44100, esds = null;
+      while (eo + 8 <= eEnd) {
+        var esz = rd32(m, eo), efmt = boxText(m, eo + 4);
+        if (esz < 8 || eo + esz > eEnd) break;
+        if (efmt === 'mp4a') {
+          var base = eo + 8;
+          var ver = rd16(m, base + 8);
+          ch = rd16(m, base + 16);
+          sr = rd32(m, base + 24) >>> 16;
+          var cstart = base + 28;
+          if (ver === 1) cstart = base + 28 + 16;
+          else if (ver === 2) {
+            cstart = base + 64;
+            try { sr = Math.round(new DataView(m.buffer, m.byteOffset + base + 32, 8).getFloat64(0)); } catch (e0) {}
+            ch = rd32(m, base + 40);
+          }
+          esds = findBox(m, cstart, eo + esz, 'esds');
+          if (!esds) {
+            var wave = findBox(m, cstart, eo + esz, 'wave');
+            if (wave) esds = findBox(m, wave.data, wave.end, 'esds');
+          }
+          break;
+        }
+        eo += esz;
+      }
+      if (!esds) return Promise.resolve(null);
+      var asc = ascInfo(m.subarray(esds.start, esds.end));
+      if (!ch || ch > 8) ch = (asc && asc.ch) || 2;
+      if (!sr || sr < 8000 || sr > 96000) sr = (asc && asc.sr) || 44100;
+
+      // stsc / stsz / stco(또는 co64)
+      var nStsc = rd32(m, stsc.data + 4), i, q;
+      var stscA = [];
+      for (i = 0; i < nStsc; i++) { q = stsc.data + 8 + i * 12; stscA.push({ first: rd32(m, q), spc: rd32(m, q + 4) }); }
+      var uni = rd32(m, stsz.data + 4), nSamp = rd32(m, stsz.data + 8);
+      var szA = null;
+      if (uni === 0) { szA = new Uint32Array(nSamp); for (i = 0; i < nSamp; i++) szA[i] = rd32(m, stsz.data + 12 + i * 4); }
+      var nChunk = rd32(m, co.data + 4);
+      if (!nStsc || !nSamp || !nChunk || nChunk > 400000) return Promise.resolve(null);
+      var offA = new Array(nChunk);
+      for (i = 0; i < nChunk; i++) offA[i] = stco ? rd32(m, co.data + 8 + i * 4) : rd64(m, co.data + 8 + i * 8);
+      var chunkBytes = new Array(nChunk), total = 0, si = 0;
+      for (var c = 0; c < nChunk; c++) {
+        var chunkNo = c + 1, spc = 0;
+        for (i = 0; i < stscA.length; i++) if (stscA[i].first <= chunkNo) spc = stscA[i].spc;
+        if (!spc) return Promise.resolve(null);
+        var cnt = Math.min(spc, nSamp - si);
+        if (cnt <= 0) return Promise.resolve(null);
+        var cb = 0;
+        if (szA) { for (var k = 0; k < cnt; k++) cb += szA[si + k]; } else cb = cnt * uni;
+        chunkBytes[c] = cb; total += cb; si += cnt;
+      }
+      if (!total) return Promise.resolve(null);
+
+      // 표준 mp4a 샘플 엔트리 (version 0, compressionID 0, esds는 바로 아래 자식)
+      var body = new Uint8Array(28);
+      wr16(body, 6, 1);
+      wr16(body, 16, ch || 2);
+      wr16(body, 18, 16);
+      wr32(body, 24, Math.min(sr || 44100, 65535) * 65536);
+      var mp4aEntry = mkBox('mp4a', [body, m.subarray(esds.start, esds.end)]);
+      var stsdNew = mkBox('stsd', [new Uint8Array(4), u32bytes(1), mp4aEntry]);
+      var stcoNew = mkBox('stco', [new Uint8Array(4), u32bytes(nChunk), new Uint8Array(nChunk * 4)]);
+      var moovNew = mkBox('moov', [
+        m.subarray(mvhd.start, mvhd.end),
+        mkBox('trak', [
+          m.subarray(tkhd.start, tkhd.end),
+          mkBox('mdia', [
+            m.subarray(mdhd.start, mdhd.end),
+            m.subarray(hdlr.start, hdlr.end),
+            mkBox('minf', [
+              m.subarray(smhd.start, smhd.end),
+              m.subarray(dinf.start, dinf.end),
+              mkBox('stbl', [stsdNew, m.subarray(stts.start, stts.end), m.subarray(stsc.start, stsc.end), m.subarray(stsz.start, stsz.end), stcoNew])
+            ])
+          ])
+        ])
+      ]);
+      var ftypBody = new Uint8Array(16);
+      ftypBody[0] = 105; ftypBody[1] = 115; ftypBody[2] = 111; ftypBody[3] = 109; // isom
+      wr32(ftypBody, 4, 512);
+      ftypBody[8] = 105; ftypBody[9] = 115; ftypBody[10] = 111; ftypBody[11] = 109; // isom
+      ftypBody[12] = 105; ftypBody[13] = 115; ftypBody[14] = 111; ftypBody[15] = 50; // iso2
+      var ftyp = mkBox('ftyp', [ftypBody]);
+
+      var out = new Uint8Array(ftyp.length + moovNew.length + 8 + total);
+      out.set(ftyp, 0);
+      out.set(moovNew, ftyp.length);
+      var mdatStart = ftyp.length + moovNew.length;
+      wr32(out, mdatStart, 8 + total);
+      out[mdatStart + 4] = 109; out[mdatStart + 5] = 100; out[mdatStart + 6] = 97; out[mdatStart + 7] = 116; // mdat
+      var dataStart = mdatStart + 8;
+      // stcoNew는 moovNew의 맨 끝에 있다 → 첫 엔트리 위치 = ftyp 끝 + (moov 끝 - 4*nChunk)
+      var entryPos = ftyp.length + moovNew.length - 4 * nChunk;
+      var writePos = dataStart;
+
+      var cc = 0;
+      function nextBatch() {
+        if (cc >= nChunk) return Promise.resolve(out);
+        var startOff = offA[cc], endOff = offA[cc] + chunkBytes[cc], c2 = cc + 1;
+        // 붙어 있는(사이 간격이 작은) 청크는 한 번에 읽어 읽기 횟수를 줄인다
+        while (c2 < nChunk && offA[c2] >= endOff && offA[c2] + chunkBytes[c2] <= startOff + 4 * 1024 * 1024) {
+          endOff = offA[c2] + chunkBytes[c2]; c2++;
+        }
+        if (startOff < 0 || endOff > blob.size) return Promise.resolve(null);
+        return blob.slice(startOff, endOff).arrayBuffer().then(function (ab) {
+          var win = new Uint8Array(ab);
+          for (var j = cc; j < c2; j++) {
+            var rel = offA[j] - startOff;
+            if (rel < 0 || rel + chunkBytes[j] > win.length) return null;
+            out.set(win.subarray(rel, rel + chunkBytes[j]), writePos);
+            wr32(out, entryPos, writePos);
+            entryPos += 4; writePos += chunkBytes[j];
+          }
+          cc = c2;
+          return nextBatch();
+        });
+      }
+      return nextBatch();
+    } catch (e) { return Promise.resolve(null); }
+  }
+
+  // blob(영상 파일)에서 moov만 읽어 소리 트랙을 오디오 전용 MP4로 다시 싼다. 실패하면 null.
+  function extractAudioMp4(blob) {
+    try {
+      if (!blob || typeof blob.slice !== 'function' || !blob.size || blob.size < 16) return Promise.resolve(null);
+      var size = blob.size, pos = 0, moov = null, hasMoof = false, guard = 0;
+      function step() {
+        if (pos + 8 > size || guard++ > 20000) return Promise.resolve();
+        return blob.slice(pos, pos + 16).arrayBuffer().then(function (h16) {
+          var h = new Uint8Array(h16);
+          if (h.length < 8) return;
+          var sz = rd32(h, 0), ty = boxText(h, 4), hdr = 8;
+          if (sz === 1) { if (h.length < 16) return; sz = rd64(h, 8); hdr = 16; }
+          else if (sz === 0) sz = size - pos;
+          if (sz < hdr || pos + sz > size) return;
+          if (ty === 'moov') moov = { start: pos + hdr, len: sz - hdr };
+          if (ty === 'moof') hasMoof = true;
+          pos += sz;
+          return step();
+        });
+      }
+      return step().then(function () {
+        if (!moov || hasMoof || !moov.len || moov.len > 8 * 1024 * 1024) return null;
+        return blob.slice(moov.start, moov.start + moov.len).arrayBuffer().then(function (mb) {
+          return buildAudioOnlyMp4(new Uint8Array(mb), blob);
+        });
+      }).catch(function () { return null; });
+    } catch (e) { return Promise.resolve(null); }
+  }
+
+  function prepareAudioBuffer(file, token) {
+    resetAudioBuf();
+    if (!file || typeof file.arrayBuffer !== 'function') { state.audioBufState = 'skip'; return; }
+    if (state.dur > AUDIO_DECODE_MAX_DUR || file.size > AUDIO_DECODE_MAX_BYTES) { state.audioBufState = 'skip'; return; }
+    state.audioBufState = 'decoding';
+    var direct = (file.size <= AUDIO_DIRECT_MAX_BYTES);
+    var p = Promise.resolve(null);
+    if (direct) {
+      // 1차: 파일을 그대로 풀어 본다 (mp4는 iOS Safari에서도 대개 바로 된다)
+      p = file.arrayBuffer().then(function (ab) {
+        if (token !== state.loadToken) return null;
+        return decodeAudioBytes(ab);
+      }).catch(function () { return null; });
+    }
+    p.then(function (buf) {
+      if (buf || token !== state.loadToken) return buf;
+      // 2차: iPhone 카메라 .mov는 iOS Safari가 바로 못 푼다 — 소리 트랙만 다시 싸서 풀어 본다
+      return extractAudioMp4(file).then(function (bytes) {
+        if (!bytes || token !== state.loadToken) return null;
+        return decodeAudioBytes(bytes.buffer);
+      }).catch(function () { return null; });
+    }).then(function (buf) {
+      if (token !== state.loadToken) return;
+      if (!buf) { state.audioBufState = 'failed'; return; }
+      var sc = scanBuffer(buf);
+      state.audioBuf = buf;
+      state.audioBufDur = buf.duration || 0;
+      state.audioPeak = sc.peak;
+      state.audioFirst = sc.first;
+      state.audioBufState = 'ready';
+    }).catch(function () {
+      if (token !== state.loadToken) return;
+      state.audioBufState = 'failed';
+    });
+  }
+
+  function stopExportAudio() {
+    var e = state.exp;
+    if (!e) return;
+    if (e.audioSrc && e.audioMode === 'decoded') {
+      try { e.audioSrc.stop(); } catch (err) {}
+      try { e.audioSrc.disconnect(); } catch (err2) {}
+    }
+    e.audioSrc = null;
+    e.audioStarted = true;
+  }
+
+  function restoreAudioAfterExport() {
+    setAudioSessionPlayback(false);
+    var a = state.audio;
+    if (!a || !a.ac) return;
+    // <video>를 Web Audio로 끌어온 경우(폴백)에는 미리보기 소리도 그래프를 지나야 하므로 스피커 길을 열어 둔다
+    if (a.meSrc) {
+      if (a.meGain) a.meGain.gain.value = 1;
+      a.speaker.gain.value = 1;
+    } else {
+      a.speaker.gain.value = 0;
+    }
+  }
+
+  // 내보내기 직전에 한 번 — 오디오 그래프의 어느 길로 녹음할지 정하고 오디오 트랙을 스트림에 붙인다
+  function setupExportAudio(stream) {
+    var a = state.audio;
+    var diag = {
+      mode: 'none', trackAttached: false, trackState: '', trackEnabled: false,
+      ctxState: a && a.ac ? a.ac.state : '', sampleRate: a && a.ac ? (a.ac.sampleRate || 0) : 0,
+      muted: !!player.muted, volume: Number(player.volume) || 0,
+      bufferDur: state.audioBufDur || 0, bufferPeak: state.audioPeak || 0, bufferFirst: state.audioFirst,
+      heard: false, peakSeen: 0, played: 0
+    };
+    state.audioDiag = diag;
+    if (!a || !a.ac) { updateAudioUI(); return false; }
+    var ac = a.ac;
+    var src = null, mode = 'none';
+
+    if (state.audioBuf && state.audioBufState === 'ready') {
+      try {
+        src = ac.createBufferSource();
+        src.buffer = state.audioBuf;
+        src.connect(a.bus);
+        mode = 'decoded';
+      } catch (e) { src = null; mode = 'none'; }
+    }
+    if (!src) {
+      try {
+        if (!a.meSrc) {
+          a.meSrc = ac.createMediaElementSource(player);   // 한 번만 만들어 계속 재사용
+          a.meGain = ac.createGain();
+          a.meGain.gain.value = 1;
+          a.meSrc.connect(a.meGain);
+          a.meGain.connect(a.bus);
+        }
+        src = a.meSrc;
+        mode = 'media';
+      } catch (e2) { src = null; mode = 'none'; }
+    }
+
+    if (mode === 'decoded') {
+      // <video> 소리는 스피커로 직접 나가므로 녹음 버스에는 디코딩한 소리만 흐르게 한다 (이중 재생 방지)
+      if (a.meGain) a.meGain.gain.value = 0;
+      a.speaker.gain.value = 0;
+    } else if (mode === 'media') {
+      // <video> 소리가 Web Audio로 옮겨졌으므로 스피커로는 그래프를 지나야 들린다 (볼륨 1.0)
+      if (a.meGain) a.meGain.gain.value = 1;
+      a.speaker.gain.value = 1;
+    }
+
+    var track = a.track;
+    if (track) {
+      try { stream.addTrack(track); } catch (e3) {}
+      var got = stream.getAudioTracks ? stream.getAudioTracks() : null;
+      diag.trackAttached = !!(got && got.length > 0);
+      diag.trackState = track.readyState || '';
+      diag.trackEnabled = track.enabled !== false;
+    }
+    diag.mode = mode;
+    diag.ctxState = ac.state;
+    diag.muted = !!player.muted;
+    diag.volume = Number(player.volume) || 0;
+    if (state.exp) {
+      state.exp.audioSrc = (mode === 'decoded') ? src : null;
+      state.exp.audioMode = mode;
+      state.exp.audioStarted = (mode !== 'decoded');
+      state.exp.lastProbe = 0;
+      state.exp.probe = null;
+    }
+    updateAudioUI();
+    return diag.trackAttached;
+  }
+
+  // 디코딩한 소리는 <video>가 실제로 재생을 시작한 순간(playing)에 같이 출발시킨다
+  function startExportAudioPlayback() {
+    var e = state.exp;
+    if (!e || !state.exporting || e.audioStarted) return;
+    if (e.audioMode !== 'decoded' || !e.audioSrc) { e.audioStarted = true; return; }
+    var buf = state.audioBuf;
+    var t = Math.max(0, Math.min(player.currentTime || 0, buf ? Math.max(0, buf.duration - 0.05) : 0));
+    e.audioStarted = true;
+    try { e.audioSrc.start(0, t); } catch (err) {}
+  }
+
+  // 녹음 버스에 실제로 소리가 흐르는지 분석기로 확인한다 (무음으로 기록되는 사고를 화면에 바로 알리기 위해)
+  function probeAudio(t) {
+    var a = state.audio, e = state.exp, d = state.audioDiag;
+    if (!a || !a.analyser || !e || !d) return;
+    var now = performance.now();
+    if (e.lastProbe && now - e.lastProbe < 180) return;
+    e.lastProbe = now;
+    if (t > d.played) d.played = t;
+    if (d.mode === 'none' || typeof a.analyser.getFloatTimeDomainData !== 'function') return;
+    try {
+      var arr = e.probe || (e.probe = new Float32Array(a.analyser.fftSize));
+      a.analyser.getFloatTimeDomainData(arr);
+      var pk = 0;
+      for (var i = 0; i < arr.length; i++) { var v = arr[i] < 0 ? -arr[i] : arr[i]; if (v > pk) pk = v; }
+      if (pk > d.peakSeen) d.peakSeen = pk;
+      if (pk > AUDIO_SILENT_PEAK) d.heard = true;
+    } catch (err) {}
+    updateAudioUI();
+  }
+
+  function audioStatus(d) {
+    if (!d) return null;
+    if (!d.trackAttached) return { cls: 'bad', text: '🔇 소리 없음 · 오디오 트랙 없음' };
+    var running = d.ctxState === 'running';
+    if (d.mode === 'decoded' && !(d.bufferPeak > AUDIO_SILENT_PEAK)) return { cls: 'warn', text: '🔇 소리 없음 · 원본이 무음' };
+    if (d.finished) {
+      if (d.heard) return { cls: 'ok', text: '🔊 소리 포함됨' };
+      if (d.mode === 'decoded' && running) return { cls: 'ok', text: '🔊 소리 포함됨' };
+      if (!running) return { cls: 'bad', text: '🔇 소리 없음 · 오디오 멈춤(' + (d.ctxState || '?') + ')' };
+      return { cls: 'bad', text: '🔇 소리 없음 · 무음으로 기록됨' };
+    }
+    if (d.played > 1.2 && !running) return { cls: 'bad', text: '🔇 소리 없음 · 오디오 멈춤(' + (d.ctxState || '?') + ')' };
+    if (d.mode === 'decoded') {
+      if (d.bufferFirst >= 0 && running && d.played > d.bufferFirst + 1.0 && !d.heard) return { cls: 'bad', text: '🔇 소리 없음 · 녹음에 소리가 안 실림' };
+      return { cls: 'ok', text: '🔊 소리 포함됨' };
+    }
+    if (d.mode === 'media') {
+      if (d.played > 2.5 && running && !d.heard) return { cls: 'bad', text: '🔇 소리 없음 · 녹음에 소리가 안 실림' };
+      return { cls: 'ok', text: '🔊 소리 포함됨' };
+    }
+    return { cls: 'bad', text: '🔇 소리 없음' };
+  }
+
+  function updateAudioUI() {
+    var d = state.audioDiag;
+    var st = audioStatus(d);
+    var badge = $('audioBadge'), detail = $('audioDetail'), ra = $('resultAudio');
+    if (badge) {
+      if (!st || !state.exporting) {
+        badge.hidden = true;
+        badge.textContent = '';
+        badge.className = 'audio-badge';
+      } else {
+        badge.hidden = false;
+        badge.textContent = st.text;
+        badge.className = 'audio-badge ' + st.cls;
+      }
+    }
+    if (detail) {
+      if (!d || !state.exporting) detail.textContent = '';
+      else {
+        var bits = [];
+        bits.push(d.mode === 'decoded' ? '방식: 소리 트랙 디코딩' : (d.mode === 'media' ? '방식: 비디오 오디오 연결' : '방식: 없음'));
+        bits.push('오디오 상태 ' + (d.ctxState || '?'));
+        if (d.trackAttached) bits.push('트랙 ' + (d.trackState || '?') + (d.trackEnabled ? ' · 켜짐' : ' · 꺼짐'));
+        detail.textContent = bits.join(' · ');
+      }
+    }
+    if (ra) {
+      if (!st || state.exporting) { ra.hidden = true; ra.textContent = ''; }
+      else {
+        ra.hidden = false;
+        ra.textContent = st.text;
+        ra.className = 'result-audio ' + st.cls;
+      }
+    }
+  }
+
+  function makeRecorder(stream, mimes, bitrate) {
+    var rec = null, used = null;
+    for (var a = 0; a < mimes.length && !rec; a++) {
+      try { rec = new MediaRecorder(stream, { mimeType: mimes[a], videoBitsPerSecond: bitrate, audioBitsPerSecond: AUDIO_BPS }); used = mimes[a]; }
+      catch (e) { rec = null; }
+    }
+    for (var b = 0; b < mimes.length && !rec; b++) {
+      try { rec = new MediaRecorder(stream, { mimeType: mimes[b], audioBitsPerSecond: AUDIO_BPS }); used = mimes[b]; }
+      catch (e2) { rec = null; }
+    }
+    if (!rec) { try { rec = new MediaRecorder(stream); used = rec.mimeType || ''; } catch (e3) { rec = null; } }
+    return rec ? { rec: rec, mime: used || rec.mimeType || '' } : null;
   }
 
   function drawExportFrame(t) {
@@ -736,6 +1315,8 @@
   }
 
   function exportVideo() {
+    // ① 사용자 제스처 콜스택 안에서, 무슨 일보다 먼저 오디오를 깨워 둔다 (iOS Safari)
+    warmAudio();
     if (state.exporting || !state.url || !state.dur) return;
     if (typeof MediaRecorder === 'undefined' || !hasCapture()) {
       toast('이 사파리 버전에서는 영상 저장 기능을 쓸 수 없어요.');
@@ -761,6 +1342,10 @@
 
     var p = player;
     p.pause();
+    // <video>가 무음이면 Web Audio로 넘어오는 소리도 0이 된다 — muted는 확실히 끈다 (iOS의 volume은 읽기 전용)
+    p.muted = false;
+    try { p.volume = 1; } catch (e0) {}
+    p.playsInline = true;
 
     // output canvas
     var k = Math.min(1, MAX_LONG_EDGE / Math.max(state.vw, state.vh));
@@ -769,29 +1354,16 @@
     var canvas = $('exportCanvas');
     canvas.width = W; canvas.height = H;
     var ctx = canvas.getContext('2d', { alpha: false });
-    state.exp = { ctx: ctx, W: W, H: H, rec: null, chunks: [], mime: null, error: null };
-
-    // audio (created synchronously inside the tap, so iOS lets it start)
-    var track = null;
-    try { track = ensureAudio(); } catch (e) { track = null; }
-    if (state.audio && state.audio.ac && state.audio.ac.state === 'suspended') {
-      try { state.audio.ac.resume(); } catch (e) {}
-    }
+    state.exp = { ctx: ctx, W: W, H: H, rec: null, chunks: [], mime: null, error: null, audioSrc: null, audioMode: 'none', audioStarted: true, lastProbe: 0, probe: null };
 
     var stream = canvas.captureStream(FPS);
-    if (track) { try { stream.addTrack(track); } catch (e) {} }
-
-    var rec = null, usedMime = null;
     var bitrate = Math.round(Math.min(12000000, Math.max(2500000, W * H * FPS * 0.13)));
-    for (var a = 0; a < mimes.length && !rec; a++) {
-      try { rec = new MediaRecorder(stream, { mimeType: mimes[a], videoBitsPerSecond: bitrate, audioBitsPerSecond: 128000 }); usedMime = mimes[a]; }
-      catch (e) { rec = null; }
-    }
-    for (var b = 0; b < mimes.length && !rec; b++) {
-      try { rec = new MediaRecorder(stream, { mimeType: mimes[b] }); usedMime = mimes[b]; }
-      catch (e) { rec = null; }
-    }
-    if (!rec) { failExport('녹화기를 시작하지 못했어요.'); return; }
+    // 만든 스트림에 소리 트랙을 붙이고, 화면에 '소리 포함됨/없음'과 오디오 상태를 띄운다
+    try { setupExportAudio(stream); } catch (e) { state.audioDiag = null; updateAudioUI(); }
+
+    var made = makeRecorder(stream, mimes, bitrate);
+    if (!made) { failExport('녹화기를 시작하지 못했어요.'); return; }
+    var rec = made.rec, usedMime = made.mime;
     state.exp.rec = rec;
     state.exp.mime = usedMime;
 
@@ -822,6 +1394,9 @@
       if (exp.error) { failExport('녹화 중 문제가 생겼어요.'); return; }
       var p = player;
       var t = Math.min(p.currentTime || 0, dur);
+      // 디코딩한 소리는 <video>가 실제로 출발한 뒤에 맞춰 출발시킨다
+      if (!exp.audioStarted) startExportAudioPlayback();
+      if (exp.audioStarted) probeAudio(t);
       drawExportFrame(t);
       setProgress(Math.min(99, Math.round(t / dur * 100)), '저장 중… 화면을 끄지 마세요');
       if (p.ended || t >= dur - 0.03) { finishExport(); return; }
@@ -853,26 +1428,31 @@
     var e = state.exp;
     var chunks = e ? e.chunks : [];
     var mime = e ? e.mime : '';
+    stopExportAudio();
     state.exp = null;
     state.exporting = false;
     state.finishing = false;
+    if (state.audioDiag) state.audioDiag.finished = true;
     document.body.classList.remove('exporting');
     try { player.pause(); } catch (e2) {}
     try { player.currentTime = 0; } catch (e3) {}
     $('progressWrap').hidden = true;
     updateExportEnabled();
-    if (!chunks.length) { toast('저장된 영상이 비어 있어요. 다시 시도해 주세요.'); return; }
+    restoreAudioAfterExport();
+    if (!chunks.length) { state.audioDiag = null; updateAudioUI(); toast('저장된 영상이 비어 있어요. 다시 시도해 주세요.'); return; }
     var base = String(mime || 'video/mp4').split(';')[0].trim();
     var ext = base.indexOf('mp4') >= 0 ? 'mp4' : 'webm';
     var blob = new Blob(chunks, { type: base });
     if (state.out) { try { URL.revokeObjectURL(state.out.url); } catch (e4) {} }
     state.out = { blob: blob, name: makeName(ext), mime: base, url: URL.createObjectURL(blob), ext: ext, file: null };
     showResult();
+    updateAudioUI();
   }
 
   function failExport(msg) {
     cancelAnimationFrame(state.exportRaf);
     var e = state.exp;
+    stopExportAudio();
     state.exp = null;
     state.exporting = false;
     state.finishing = false;
@@ -880,6 +1460,9 @@
     try { player.pause(); } catch (err2) {}
     document.body.classList.remove('exporting');
     $('progressWrap').hidden = true;
+    restoreAudioAfterExport();
+    state.audioDiag = null;
+    updateAudioUI();
     updateExportEnabled();
     toast(msg || '저장에 실패했어요. 다시 시도해 주세요.');
   }
@@ -891,6 +1474,8 @@
     rv.removeAttribute('src');
     try { rv.load(); } catch (e2) {}
     $('shareHint').textContent = '';
+    var ra = $('resultAudio');
+    if (ra) { ra.hidden = true; ra.textContent = ''; }
   }
 
   function showResult() {
@@ -957,11 +1542,13 @@
       failLoad('error', player.error || null, state.loadToken);
     });
     player.addEventListener('play', function () {
-      if (state.audio && state.audio.ac && state.audio.ac.state === 'suspended') {
-        try { state.audio.ac.resume(); } catch (e) {}
-      }
+      if (state.audio) warmAudio();
       $('playBtn').textContent = '❚❚';
       $('playBtn').setAttribute('aria-label', '일시정지');
+    });
+    // <video>가 실제로 재생을 시작한 순간, 디코딩해 둔 소리도 같이 출발시킨다
+    player.addEventListener('playing', function () {
+      if (state.exporting && !state.finishing) startExportAudioPlayback();
     });
     player.addEventListener('pause', function () {
       $('playBtn').textContent = '▶';
@@ -1053,6 +1640,14 @@
     });
 
     $('exportBtn').addEventListener('click', exportVideo);
+    // iOS Safari: 손가락이 닿는 순간(pointerdown/touchstart)에 오디오를 미리 깨워 두면 click 시점엔 이미 running이다
+    ['pointerdown', 'touchstart', 'mousedown'].forEach(function (ev) {
+      try { $('exportBtn').addEventListener(ev, function () { if (state.url && state.dur) warmAudio(); }, { passive: true }); } catch (e) {}
+    });
+    // 화면이 다시 앞으로 나오면(통화·시리 등으로 끊겼던 오디오) 다시 깨운다
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden && state.audio) warmAudio();
+    });
     $('shareBtn').addEventListener('click', shareOut);
 
     window.addEventListener('resize', layoutFrame);

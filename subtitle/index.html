@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" href="icon.png">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" sizes="192x192" type="image/png">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -143,10 +143,15 @@
       <div id="progressWrap" class="progress" hidden>
         <div class="bar"><div id="barFill" class="fill"></div></div>
         <div class="prow"><span id="progText">저장 중…</span><b id="progPct">0%</b></div>
+        <div class="arow">
+          <span id="audioBadge" class="audio-badge" hidden></span>
+          <span id="audioDetail" class="audio-detail"></span>
+        </div>
       </div>
 
       <div id="result" class="result" hidden>
         <div class="done-h"><span>✅ 저장 완료</span><span id="fileInfo" class="finfo"></span></div>
+        <div id="resultAudio" class="result-audio" hidden></div>
         <video id="resultVideo" class="result-video" controls playsinline preload="metadata"></video>
         <button type="button" id="shareBtn" class="btn big primary" hidden>📤 공유 · 사진 앱에 저장</button>
         <a id="downloadBtn" class="btn big secondary" download>⬇︎ 기기에 저장</a>
@@ -162,6 +167,6 @@
 <canvas id="exportCanvas" aria-hidden="true"></canvas>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

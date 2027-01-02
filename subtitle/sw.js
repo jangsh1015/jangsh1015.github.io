@@ -1,10 +1,10 @@
 /* 간편 자막기 — 오프라인에서도 열리도록 앱 껍데기만 캐시합니다. 영상·자막 데이터는 저장하지 않습니다. */
-var CACHE = 'subtitle-shell-v3';
+var CACHE = 'subtitle-shell-v4';
 var SHELL = [
   './',
   './index.html',
-  './style.css?v=2',
-  './app.js?v=3',
+  './style.css?v=3',
+  './app.js?v=4',
   './manifest.webmanifest',
   './icon.png',
   './icon-192.png',

@@ -503,9 +503,27 @@ input[type=range]::-moz-range-thumb {
 }
 .prow b { font-size: 28px; color: var(--cyan-2); font-variant-numeric: tabular-nums; font-weight: 900; }
 
+/* 저장 중 소리 포함 여부 표시 */
+.arow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 10px; }
+.audio-badge {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 99px;
+  border: 1.5px solid var(--line);
+  font-size: 13.5px; font-weight: 800; line-height: 1.35;
+  color: var(--dim); background: rgba(255, 255, 255, 0.03);
+}
+.audio-badge.ok { color: #8ff7c9; border-color: rgba(143, 247, 201, 0.5); background: rgba(143, 247, 201, 0.09); }
+.audio-badge.warn { color: #ffd166; border-color: rgba(255, 209, 102, 0.5); background: rgba(255, 209, 102, 0.09); }
+.audio-badge.bad { color: #ff9b9b; border-color: rgba(255, 155, 155, 0.5); background: rgba(255, 155, 155, 0.09); }
+.audio-detail { font-size: 12px; line-height: 1.4; color: var(--dim); opacity: 0.85; }
+
 .result { margin-top: 16px; border-top: 1.5px dashed var(--line); padding-top: 14px; }
 .done-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 10px; font-size: 19px; font-weight: 800; color: #8ff7c9; }
 .finfo { font-size: 14px; font-weight: 600; color: var(--dim); }
+.result-audio { margin: -2px 0 10px; font-size: 14px; font-weight: 800; color: var(--dim); }
+.result-audio.ok { color: #8ff7c9; }
+.result-audio.warn { color: #ffd166; }
+.result-audio.bad { color: #ff9b9b; }
 .result-video {
   display: block;
   max-width: 100%;
