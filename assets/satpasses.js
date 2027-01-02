@@ -659,6 +659,7 @@
     var b = scrubBounds(p);
     st.scrubFree = true;
     st.scrubT = clamp(tv, b.t0, b.t1);
+    syncAutoUi();
     if (el.range) el.range.value = String(Math.round((st.scrubT - b.t0) / (b.t1 - b.t0) * 1000));
     renderReadout();
     draw();
@@ -1957,11 +1958,11 @@
   var autoUiState = null;
   function syncAutoUi() {
     if (!el.auto) return;
-    var on = !st.pinUntil;
+    var on = !st.pinUntil && !st.scrubFree;
     if (autoUiState === on) return;
     autoUiState = on;
     el.auto.classList.toggle('is-on', on);
-    el.auto.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (el.auto) { el.auto.setAttribute('aria-pressed', on ? 'true' : 'false'); }
     if (el.autoK) el.autoK.textContent = t(on ? 'sp.autoLive' : 'sp.autoBack');
     el.auto.title = t(on ? 'sp.autoTipOn' : 'sp.autoTipOff');
   }
