@@ -1,9 +1,12 @@
 /* ── 조종석(cockpit) 화면 전환 ──────────────────────────────────────
    · 한 화면 홈(계기판)에서 실물 버튼을 누르면 그 장만 열린다.
-   · 남은 장은 넷 — 교신 일지(#logbook), 받은 QSL 카드(#qslbox),
-     구역 정복(#areas), CW 수신(#cwlog). 교신 일지 맨 위에는 매일 07:00~08:00 · 17:00~18:00(KST)
-     유튜브 생방을 담은 라이브 관측소(#live-station)가 있고, #live-station으로 바로 올 수도 있다.
+   · 남은 장은 다섯 — 교신 일지(#logbook), 받은 QSL 카드(#qslbox),
+     구역 정복(#areas), CW 수신(#cwlog), 위성 통과(#satpasses).
+     교신 일지 맨 위에는 가끔 올리는 유튜브 영상(#live-station)이 있고,
+     #live-station으로 바로 올 수도 있다.
      교신 일지 안에 전파 지도(#wmap)와 춘천 QTH(#qth-wall)가 있다.
+   · #satpasses는 위성 통과 시간표·궤적 지도·사전 알림만 있는 독립된 전용 화면이다.
+     주소 끝에 #satpasses를 붙이면 그 화면으로 바로 열린다(즐겨찾기용).
    · 폭 901px 이상(PC)에서는 왼쪽 조종석 + 오른쪽 교신 일지의 2단 대시보드로
      자동 전환되고, 처음 들어오면 교신 일지가 오른쪽에 떠 있다.
    ────────────────────────────────────────────────────────────────── */
@@ -16,7 +19,8 @@
     logbook: 'logbook',
     qslbox: 'qslbox',
     areas: 'areas',
-    cwlog: 'cwlog'
+    cwlog: 'cwlog',
+    satpasses: 'satpasses'
   };
   var TITLES = {
     home: 'COCKPIT',
@@ -24,7 +28,8 @@
     logbook: '01 · LOGBOOK',
     qslbox: '02 · RECEIVED QSL',
     areas: '03 · ZONES',
-    cwlog: '04 · CW RX'
+    cwlog: '04 · CW RX',
+    satpasses: '05 · SAT PASSES'
   };
   var nameEl = document.getElementById('ck-view-name');
   var navEl = document.querySelector('.nav');

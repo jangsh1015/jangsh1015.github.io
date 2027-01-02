@@ -51,7 +51,7 @@
 
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="assets/style.css?v=131">
+<link rel="stylesheet" href="assets/style.css?v=132">
 </head>
 <body>
 <a class="skip" href="#main" data-i18n="a11y.skip">본문으로 건너뛰기</a>
@@ -173,6 +173,13 @@
               <span class="ck-btn-ico" aria-hidden="true">📡</span>
               <span class="ck-btn-name" data-i18n="ck.cwrx">CW 수신</span>
               <span class="ck-btn-sub" data-i18n="ck.cwrxSub">40m CW · 7.022 MHz</span>
+            </a>
+            <a class="ck-btn" href="#satpasses" data-view="satpasses">
+              <span class="ck-btn-no">05</span>
+              <span class="ck-btn-led" aria-hidden="true"></span>
+              <span class="ck-btn-ico" aria-hidden="true">🛰️</span>
+              <span class="ck-btn-name" data-i18n="ck.sat">위성 통과</span>
+              <span class="ck-btn-sub" data-i18n="ck.satSub">5형제 · 48시간</span>
             </a>
           </nav>
         </div>
@@ -3157,9 +3164,149 @@
       </div>
     </section>
 
+
+    <!-- ══ 05 위성 통과 (#satpasses) — 다른 화면과 섞지 않는 독립 전용 뷰 ══
+         ISS · RS-44 · AO-123 · SO-50 · SO-131 의 48시간 통과 시간표, 개활지 기준
+         수신 확률, 한반도·동북아 궤적 지도, 홈페이지 자체 사전 알림.
+         위치 표기는 춘천 PM37(37.85°N, 127.73°E)만 쓴다. -->
+    <section class="section" id="satpasses">
+      <div class="wrap">
+        <a class="sp-back" href="#logbook"><span aria-hidden="true">←</span> <span data-i18n="sp.back">01 교신 일지</span></a>
+
+        <header class="sec-head sp-head">
+          <p class="eyebrow">05 — Sat Passes</p>
+          <h2 data-i18n="sp.h2">위성 5형제 통과 시간표 <span class="mono">SAT PASSES</span></h2>
+          <p class="sec-desc" data-i18n="sp.desc">ISS · RS-44 · AO-123 · SO-50 · SO-131 다섯 위성이 춘천 PM37(37.85°N, 127.73°E) 위로 최소 5° 이상 올라오는 패스를 앞으로 48시간치 KST로 계산합니다. 패스마다 최고 앙각·경사거리·통과 시간과 개활지 기준 수신 확률을 매기고, 한반도와 동북아를 지나는 궤적을 지도에 그립니다.</p>
+          <p class="sp-src" id="sp-src">TLE 불러오는 중…</p>
+        </header>
+
+        <section class="glass sp-alert" id="sp-alert" aria-labelledby="sp-alert-h">
+          <div class="sp-alert-top">
+            <div>
+              <h3 class="sp-alert-h" id="sp-alert-h" data-i18n="sp.alertH">사전 알림 <span class="mono">ALERT</span></h3>
+              <p class="sp-alert-sub" data-i18n="sp.alertSub">통과가 시작되기 몇 분 전에 이 페이지에서 소리·배너·브라우저 알림으로 미리 알려 줍니다. 브라우저를 닫으면 울리지 않습니다.</p>
+            </div>
+            <button class="sp-toggle" id="sp-alert-on" type="button" aria-pressed="false" aria-label="사전 알림 켜기 또는 끄기" data-i18n-aria="sp.alertAria">
+              <span class="sp-toggle-dot" aria-hidden="true"></span>
+              <span class="sp-toggle-k" data-i18n="sp.alertOn">알림 켜기</span>
+              <span class="sp-toggle-v" id="sp-alert-state">꺼짐</span>
+            </button>
+          </div>
+
+          <p class="sp-next" id="sp-next" role="status" aria-live="polite">—</p>
+
+          <div class="sp-alert-grid">
+            <div class="sp-field">
+              <span class="sp-field-k" data-i18n="sp.leadK">사전 알림 시점 (여러 개 선택)</span>
+              <div class="sp-chips" id="sp-leads" role="group" aria-label="사전 알림 시점" data-i18n-aria="sp.leadAria">
+                <button class="sp-chip" type="button" data-lead="10" aria-pressed="false"><b>10</b><span data-i18n="sp.min">분 전</span></button>
+                <button class="sp-chip" type="button" data-lead="5" aria-pressed="true"><b>5</b><span data-i18n="sp.min">분 전</span></button>
+                <button class="sp-chip" type="button" data-lead="1" aria-pressed="false"><b>1</b><span data-i18n="sp.min">분 전</span></button>
+              </div>
+            </div>
+            <div class="sp-field">
+              <span class="sp-field-k" data-i18n="sp.soundK">소리 (짧은 차임)</span>
+              <div class="sp-line">
+                <button class="sp-chip" id="sp-sound" type="button" aria-pressed="true"><span class="sp-chip-dot" aria-hidden="true"></span><span class="sp-chip-label">소리 켜짐</span></button>
+                <button class="sp-btn" id="sp-test" type="button" data-i18n="sp.test">미리듣기 · 테스트</button>
+              </div>
+            </div>
+            <div class="sp-field">
+              <span class="sp-field-k" data-i18n="sp.notifK">브라우저 알림</span>
+              <div class="sp-line">
+                <button class="sp-btn" id="sp-notif" type="button" data-i18n="sp.notifBtn">알림 권한 요청</button>
+                <span class="sp-notif-state" id="sp-notif-state">—</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="sp-alert-foot" data-i18n="sp.alertFoot">알림 대상은 아래에서 고른 위성과 '최고 앙각 20°+만' 토글을 따릅니다. 같은 패스·같은 시점은 한 번만 울립니다.</p>
+        </section>
+
+        <div class="sp-filters">
+          <div class="sp-satchips" id="sp-sats" role="group" aria-label="위성 선택" data-i18n-aria="sp.satAria">
+            <button class="sp-satchip is-on" type="button" data-sat="" aria-pressed="true"><span data-i18n="sp.satAll">전체</span></button>
+            <button class="sp-satchip" type="button" data-sat="ISS" style="--sc:#58c7ff;--sc-rgb:88,199,255">ISS</button>
+            <button class="sp-satchip" type="button" data-sat="RS-44" style="--sc:#b58cff;--sc-rgb:181,140,255">RS-44</button>
+            <button class="sp-satchip" type="button" data-sat="AO-123" style="--sc:#ffb454;--sc-rgb:255,180,84">AO-123</button>
+            <button class="sp-satchip" type="button" data-sat="SO-50" style="--sc:#4ade80;--sc-rgb:74,222,128">SO-50</button>
+            <button class="sp-satchip" type="button" data-sat="SO-131" style="--sc:#ff6b9d;--sc-rgb:255,107,157">SO-131</button>
+          </div>
+          <label class="sp-check"><input type="checkbox" id="sp-el20"><span class="sp-switch" aria-hidden="true"></span><span data-i18n="sp.el20">최고 앙각 20°+만 보기</span></label>
+        </div>
+
+        <section class="glass sp-list-card" aria-labelledby="sp-list-h">
+          <div class="sp-list-head">
+            <h3 id="sp-list-h" data-i18n="sp.listH">앞으로 48시간 통과 시간표 <span class="mono">KST</span></h3>
+            <span class="sp-count mono" id="sp-count">—</span>
+          </div>
+          <div class="sp-cols" aria-hidden="true">
+            <span data-i18n="sp.colSat">위성</span>
+            <span data-i18n="sp.colTime">AOS — TCA — LOS (KST)</span>
+            <span data-i18n="sp.colDur">지속</span>
+            <span data-i18n="sp.colEl">최고 앙각</span>
+            <span data-i18n="sp.colAz">방위</span>
+            <span data-i18n="sp.colRange">경사거리</span>
+            <span data-i18n="sp.colFreq">다운링크</span>
+            <span data-i18n="sp.colProb">개활지 수신 확률</span>
+          </div>
+          <ol class="sp-list" id="sp-list" aria-live="off"></ol>
+          <p class="sp-empty" id="sp-empty" hidden data-i18n="sp.empty">조건에 맞는 패스가 없습니다.</p>
+        </section>
+
+        <section class="glass sp-map-card" id="sp-map-card" aria-labelledby="sp-map-h">
+          <div class="sp-map-head">
+            <div>
+              <h3 id="sp-map-h" data-i18n="sp.mapH">궤적 지도 <span class="mono">GROUND TRACK</span></h3>
+              <p class="sp-map-sub" data-i18n="sp.mapSub">선택한 패스의 지상 궤적을 AOS 2분 전부터 LOS 2분 뒤까지 3초 간격으로 이어 그렸습니다. 궤적에 마우스를 올리거나 아래 막대를 움직이면 그 시점의 위도·경도·고도·앙각·방위·경사거리·도플러 보정 주파수가 바뀝니다.</p>
+            </div>
+            <div class="sp-map-ctl" role="group" aria-label="지도 범위">
+              <button class="sp-zbtn is-on" id="sp-z-ea" type="button" data-i18n="sp.zoomEa">동북아</button>
+              <button class="sp-zbtn" id="sp-z-kr" type="button" data-i18n="sp.zoomKr">한반도 근접</button>
+              <button class="sp-zbtn sp-zbtn-sq" id="sp-z-in" type="button" aria-label="확대" data-i18n-aria="sp.zoomIn">＋</button>
+              <button class="sp-zbtn sp-zbtn-sq" id="sp-z-out" type="button" aria-label="축소" data-i18n-aria="sp.zoomOut">−</button>
+            </div>
+          </div>
+          <div class="sp-map-wrap">
+            <canvas id="sp-canvas" class="sp-canvas" role="img" aria-label="위성 지상 궤적 지도 — 한반도와 동북아 해안선" data-i18n-aria="sp.canvasAria"></canvas>
+            <div class="sp-map-badge" id="sp-map-badge">—</div>
+            <div class="sp-legend" aria-hidden="true">
+              <span><i class="lg-aos"></i><span data-i18n="sp.lgAos">AOS 진입</span></span>
+              <span><i class="lg-tca"></i><span data-i18n="sp.lgTca">TCA 최고점</span></span>
+              <span><i class="lg-los"></i><span data-i18n="sp.lgLos">LOS 이탈</span></span>
+              <span><i class="lg-now"></i><span data-i18n="sp.lgNow">현재 위치</span></span>
+              <span><i class="lg-foot"></i><span data-i18n="sp.lgFoot">가시권</span></span>
+              <span><i class="lg-ring"></i><span data-i18n="sp.lgRing">방위 링</span></span>
+            </div>
+          </div>
+          <div class="sp-scrub">
+            <button class="sp-play" id="sp-play" type="button" aria-label="궤적 따라 재생" data-i18n-aria="sp.playAria">▶</button>
+            <input class="sp-range" id="sp-range" type="range" min="0" max="1000" value="0" step="1" aria-label="패스 시각 이동" data-i18n-aria="sp.rangeAria">
+            <span class="sp-range-k mono" id="sp-range-k">—</span>
+          </div>
+          <dl class="sp-read" id="sp-read">
+            <div><dt data-i18n="sp.rTime">KST 시각</dt><dd class="mono" id="sp-r-time">—</dd></div>
+            <div><dt data-i18n="sp.rLatLon">위도 · 경도</dt><dd class="mono" id="sp-r-latlon">—</dd></div>
+            <div><dt data-i18n="sp.rAlt">고도 (km)</dt><dd class="mono" id="sp-r-alt">—</dd></div>
+            <div><dt data-i18n="sp.rEl">앙각 (°)</dt><dd class="mono" id="sp-r-el">—</dd></div>
+            <div><dt data-i18n="sp.rAz">방위 (°)</dt><dd class="mono" id="sp-r-az">—</dd></div>
+            <div><dt data-i18n="sp.rRange">경사거리 (km)</dt><dd class="mono" id="sp-r-range">—</dd></div>
+            <div class="sp-read-freq"><dt data-i18n="sp.rFreq">도플러 보정 다운링크 (MHz)</dt><dd class="mono sp-freqv" id="sp-r-freq">—</dd></div>
+          </dl>
+          <div class="sp-map-foot">
+            <label class="sp-check"><input type="checkbox" id="sp-multi"><span class="sp-switch" aria-hidden="true"></span><span data-i18n="sp.multi">다음 주요 5개 패스 동시 보기</span></label>
+            <p class="sp-map-tip" data-i18n="sp.mapTip">궤적에 마우스를 올리면 그 시점을 읽습니다. 손가락으로는 아래 막대를 밀어 주세요.</p>
+          </div>
+        </section>
+
+        <p class="sp-model" data-i18n="sp.model">산정 기준(추정치) — 최고 앙각·최소 경사거리·통과 시간과 위성 특성(RS-44 리니어 고출력, FM 중계기 혼잡도, ISS 스케줄, SO-50 개통 톤, SO-131 텔레메트리·수요일 디지털)을 합성한 개활지(야외·고지대·이동 중) 기준 추정치입니다. 5° 근처는 지평선이라 낮고 30° 이상은 높게 봅니다. 실제 수신은 지형·건물·안테나 편파에 따라 달라지며, 수직 안테나는 80° 이상 천정 부근에서 이득이 꺾이고(null) FM 위성은 도플러(70cm에서 ±10 kHz 안팎)를 따라가야 들립니다.</p>
+      </div>
+    </section>
     </div>
   </div>
 </main>
+
+<div class="sp-toasts" id="sp-toasts" role="region" aria-live="assertive" aria-label="위성 통과 알림" data-i18n-aria="sp.toastsAria"></div>
 
 <div class="lightbox" id="qsl-lb" role="dialog" aria-modal="true" aria-labelledby="qsl-lb-title" tabindex="-1" hidden>
   <button class="lightbox-btn lightbox-close" type="button" data-qsl-close aria-label="닫기" data-i18n-aria="qslwall.close">
@@ -4295,11 +4442,11 @@
   }
 })();
 </script>
-<script src="assets/i18n-en.js?v=181"></script>
-<script src="assets/i18n-ja.js?v=181"></script>
-<script src="assets/i18n-zh.js?v=181"></script>
-<script src="assets/i18n-ru.js?v=181"></script>
-<script src="assets/i18n.js?v=22"></script>
+<script src="assets/i18n-en.js?v=182"></script>
+<script src="assets/i18n-ja.js?v=182"></script>
+<script src="assets/i18n-zh.js?v=182"></script>
+<script src="assets/i18n-ru.js?v=182"></script>
+<script src="assets/i18n.js?v=23"></script>
 <script src="assets/qrz-confirmed.js?v=qrz0102"></script>
 <script src="assets/logbook.js?v=log1222"></script>
 <script src="assets/qsl-cards.js?v=16"></script>
@@ -4309,7 +4456,10 @@
 <script src="assets/heardmap.js?v=wm3"></script>
 <script src="assets/dxstats.js?v=dx2"></script>
 <script src="assets/solar.js?v=2"></script>
-<script src="assets/cockpit.js?v=12"></script>
+<script src="assets/cockpit.js?v=13"></script>
+<script src="assets/vendor/satellite.min.js?v=1"></script>
+<script src="assets/sat-geo.js?v=1"></script>
+<script src="assets/satpasses.js?v=1"></script>
 <script src="assets/bgm.js?v=11"></script>
 </body>
 </html>
